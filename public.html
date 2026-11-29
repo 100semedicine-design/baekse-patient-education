@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>백세 교육서재 | 환자 교육자료</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;color:#173b35;background:#f5f8f5;line-height:1.65}*{box-sizing:border-box}body{margin:0}header,main,footer{width:min(100% - 2rem,52rem);margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0;border-bottom:1px solid #d6e3da}header>a{font-size:1.1rem;font-weight:750;text-decoration:none;color:inherit}nav{display:flex;gap:.3rem;flex-wrap:wrap}nav a{display:block;padding:.35rem .65rem;border-radius:.5rem;color:#225d4c;text-decoration:none}nav a[aria-current]{background:#dcece1;font-weight:700}main{padding:2.5rem 0}h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.2;margin:0 0 .7rem}h2{font-size:1.35rem;margin:0 0 .75rem}.intro{margin:0 0 2rem;color:#4b6058}section{margin-bottom:2rem}details,.empty{background:white;border:1px solid #d6e3da;border-radius:.7rem;margin:0 0 .65rem;padding:1rem}summary{cursor:pointer;font-weight:700}.content{white-space:pre-wrap;overflow-wrap:anywhere;color:#344b42;margin:1rem 0}a{color:#16634f}a:focus-visible,summary:focus-visible{outline:2px solid #16634f;outline-offset:3px}footer{border-top:1px solid #d6e3da;padding:1rem 0 2rem;color:#4b6058;font-size:.9rem}@media(max-width:27rem){header{align-items:flex-start;flex-direction:column;gap:.35rem}main{padding-top:1.5rem}}
+</style>
+</head>
+<body>
+<header><a href="/">백세 교육서재</a><nav aria-label="교육자료"><a href="/#diet">식단</a><a href="/#exercise">운동</a><a href="/research" id="research-link">논문 요약</a></nav></header>
+<main>
+<h1 id="heading">환자 교육자료</h1>
+<p class="intro" id="intro">진료 후 집에서 다시 볼 수 있는 식단과 운동 안내입니다.</p>
+<div id="status" role="status">교육자료를 불러오는 중입니다.</div>
+<div id="materials"></div>
+</main>
+<footer>백세내과의원 · 개인별 식사와 운동 계획은 진료 시 의료진과 상의하세요.</footer>
+<script>
+const research=location.pathname==='/research';
+const groups=research?[['research','논문']]:[['diet','식단'],['exercise','운동']];
+if(research){
+ document.title='논문 요약 | 백세 교육서재';
+ document.getElementById('heading').textContent='논문 요약';
+ document.getElementById('intro').textContent='연구의 주요 결과와 한계를 확인할 수 있습니다.';
+ document.getElementById('research-link').setAttribute('aria-current','page');
+}
+function element(tag,text){
+ const node=document.createElement(tag);
+ if(text)node.textContent=text;
+ return node;
+}
+function link(href,text){
+ const url=new URL(href);
+ if(url.protocol!=='https:'&&url.protocol!=='http:')throw Error('Invalid link');
+ const a=element('a',text);
+ a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';
+ return a;
+}
+function article(item){
+ const details=element('details'),body=element('div');
+ body.className='content';
+ for(const [index,line] of item.content.split('\n').entries()){
+  if(index)body.append('\n');
+  if(/^https?:\/\/\S+$/i.test(line)){
+   try{body.append(link(line,'원문 또는 참고 자료 열기'));continue}catch{}
+  }
+  body.append(line);
+ }
+ details.append(element('summary',item.title),body);
+ if(item.url){try{details.append(link(item.url,item.category==='논문'?'PubMed에서 확인':'참고 자료 열기'))}catch{}}
+ return details;
+}
+async function load(){
+ const status=document.getElementById('status');
+ try{
+  const response=await fetch('/api/public');
+  if(!response.ok)throw Error();
+  const items=await response.json();
+  const container=document.getElementById('materials');
+  for(const [id,category] of groups){
+   const section=element('section');
+   section.id=id;
+   if(!research)section.append(element('h2',category));
+   const matches=items.filter(item=>item.category===category);
+   if(matches.length)section.append(...matches.map(article));
+   else {
+    const empty=element('p','공개된 자료가 아직 없습니다.');
+    empty.className='empty';section.append(empty);
+   }
+   container.append(section);
+  }
+  status.textContent='';
+  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+ }catch{
+  status.textContent='교육자료를 불러오지 못했습니다. 잠시 후 페이지를 새로고침해 주세요.';
+ }
+}
+load();
+</script>
+</body>
+</html>
