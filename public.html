@@ -21,6 +21,11 @@ main{width:100%;padding:0}
 .panels{padding-block:clamp(1.5rem,4vw,2.75rem);min-height:18rem}
 .site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem}
 @media(max-width:360px){.shell{width:calc(100% - 1.25rem)}.tabs a{font-size:.9375rem}}
+.meal-guide{background:#fff;border:1px solid #d6e3da;border-radius:.75rem;margin:0 0 .75rem;padding:1rem}
+.meal-guide h3{margin:0 0 .65rem;font-size:1.125rem}
+.meal-guide a{display:inline-block;background:#16634f;color:#fff;border-radius:.45rem;padding:.55rem .9rem;font-weight:700;text-decoration:none}
+.meal-guide a:hover{background:#104d3e}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -44,6 +49,10 @@ main{width:100%;padding:0}
  <div class="shell panels">
   <section id="panel-diet" aria-labelledby="diet-title">
    <h2 id="diet-title">식단</h2>
+   <article class="meal-guide">
+    <h3>체중 관리를 위한 한 끼 식사 안내</h3>
+    <a href="/materials/weight-management-meal.pdf" target="_blank" rel="noopener">PDF 바로 보기<span class="visually-hidden"> (새 창)</span></a>
+   </article>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
   </section>
   <section id="panel-exercise" aria-labelledby="exercise-title" hidden>
@@ -161,6 +170,7 @@ async function load() {
    const container = panel.querySelector('[data-materials]');
    const matches = items.filter(item => item.category === category);
    if (matches.length) container.replaceWith(...matches.map(article));
+   else if (category === '식단') container.remove();
    else {
     const empty = element('p', '공개된 자료가 아직 없습니다.');
     empty.className = 'empty';

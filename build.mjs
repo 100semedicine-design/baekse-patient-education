@@ -6,6 +6,7 @@ const materials=fs.readFileSync('worker/clinic-materials.js','utf8').replace('ex
 const api=fs.readFileSync('worker/api.js','utf8').replace(/^import[^\n]*\n/,'').replace('export async function api','async function api');
 const adminHtml=fs.readFileSync('index.html','utf8');
 const publicHtml=fs.readFileSync('public.html','utf8');
+const mealGuidePdf=fs.readFileSync('materials/weight-management-meal.pdf').toString('base64');
 const router=`
 const headers={"Content-Type":"text/html; charset=utf-8","X-Content-Type-Options":"nosniff","Cache-Control":"no-store"};
 export default {
@@ -13,6 +14,15 @@ export default {
   const url=new URL(req.url);
   if(url.pathname.startsWith('/api/'))return api(req,env);
   if(req.method!=='GET'&&req.method!=='HEAD')return new Response(null,{status:405});
+  if(url.pathname==='/materials/weight-management-meal.pdf'){
+   const bytes=Uint8Array.from(atob(MEAL_GUIDE_PDF), character=>character.charCodeAt(0));
+   return new Response(req.method==='HEAD'?null:bytes,{headers:{
+    'Content-Type':'application/pdf',
+    'Content-Disposition':'inline; filename="weight-management-meal.pdf"',
+    'Content-Length':String(bytes.byteLength),
+    'X-Content-Type-Options':'nosniff'
+   }});
+  }
   let status=200, page=PUBLIC_HTML;
   if(url.pathname==='/manage'){
    if(!req.headers.get('oai-authenticated-user-id')){
@@ -28,5 +38,5 @@ export default {
  }
 };
 `;
-fs.writeFileSync('dist/server/index.js',materials+'\n'+api+'\nconst ADMIN_HTML='+JSON.stringify(adminHtml)+';\nconst PUBLIC_HTML='+JSON.stringify(publicHtml)+';\n'+router);
+fs.writeFileSync('dist/server/index.js',materials+'\n'+api+'\nconst ADMIN_HTML='+JSON.stringify(adminHtml)+';\nconst PUBLIC_HTML='+JSON.stringify(publicHtml)+';\nconst MEAL_GUIDE_PDF='+JSON.stringify(mealGuidePdf)+';\n'+router);
 fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');
