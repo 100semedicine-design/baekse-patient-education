@@ -1,11 +1,21 @@
 import fs from 'node:fs';
+import { clinicMaterials } from './worker/clinic-materials.js';
 
 fs.mkdirSync('dist/server',{recursive:true});
 fs.mkdirSync('dist/.openai',{recursive:true});
 const materials=fs.readFileSync('worker/clinic-materials.js','utf8').replace('export const','const');
 const api=fs.readFileSync('worker/api.js','utf8').replace(/^import[^\n]*\n/,'').replace('export async function api','async function api');
 const adminHtml=fs.readFileSync('index.html','utf8');
-const publicHtml=fs.readFileSync('public.html','utf8');
+const exerciseGuideIds = ['clinic-education-activity', 'clinic-education-strength'];
+const exerciseGuides = exerciseGuideIds.map(id => {
+ const guide = clinicMaterials.find(item => item.id === id && item.category === '운동');
+ if (!guide) throw new Error('Missing exercise guide: ' + id);
+ const { title, content, url } = guide;
+ return { id, title, content, url };
+});
+const exerciseGuideJson = JSON.stringify(exerciseGuides).replaceAll('<', '\\u003c');
+const publicHtml=fs.readFileSync('public.html','utf8')
+ .replace('[/* PUBLIC_EXERCISE_GUIDES */]', () => exerciseGuideJson);
 const mealGuidePdf=fs.readFileSync('materials/weight-management-meal.pdf').toString('base64');
 const router=`
 const headers={"Content-Type":"text/html; charset=utf-8","X-Content-Type-Options":"nosniff","Cache-Control":"no-store"};

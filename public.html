@@ -57,6 +57,7 @@ main{width:100%;padding:0}
   </section>
   <section id="panel-exercise" aria-labelledby="exercise-title" hidden>
    <h2 id="exercise-title">운동</h2>
+   <div id="exercise-guides"></div>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
   </section>
   <section id="panel-research" aria-label="논문 요약" hidden>
@@ -158,6 +159,12 @@ function article(item){
  if(item.url){try{details.append(link(item.url,item.category==='논문'?'PubMed에서 확인':'참고 자료 열기'))}catch{}}
  return details;
 }
+const exerciseGuides = [/* PUBLIC_EXERCISE_GUIDES */];
+const exerciseGuideIds = new Set(exerciseGuides.map(item => item.id));
+if (!research) {
+ document.getElementById('exercise-guides').append(...exerciseGuides.map(article));
+}
+
 async function load() {
  const groups = research
   ? [[researchPanel, '논문']]
@@ -168,9 +175,9 @@ async function load() {
   const items = await response.json();
   for (const [panel, category] of groups) {
    const container = panel.querySelector('[data-materials]');
-   const matches = items.filter(item => item.category === category);
+   const matches = items.filter(item => item.category === category && !exerciseGuideIds.has(item.id));
    if (matches.length) container.replaceWith(...matches.map(article));
-   else if (category === '식단') container.remove();
+   else if (category === '식단' || (category === '운동' && exerciseGuides.length)) container.remove();
    else {
     const empty = element('p', '공개된 자료가 아직 없습니다.');
     empty.className = 'empty';
