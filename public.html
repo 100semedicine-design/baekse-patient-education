@@ -53,12 +53,12 @@ main{width:100%;padding:0}
 .meal-figure li+li{margin-top:.55rem}
 @media(max-width:34rem){.meal-figure{grid-template-columns:1fr}}
 @media print{.meal-figure{grid-template-columns:44mm 1fr}.meal-plate{width:42mm}}
-.glucose-steps{list-style:none;padding:0;margin:.75rem 0 1.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
-.glucose-steps li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.75rem;align-items:center;padding:.75rem;border:1px solid #d6e3da;background:#f5f8f5;border-radius:.55rem;break-inside:avoid}
-.glucose-steps svg{width:100%;height:auto}
-.glucose-steps p{margin:.25rem 0 0}
-@media(max-width:38rem){.glucose-steps{grid-template-columns:1fr}}
-@media print{.glucose-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.glucose-steps li{grid-template-columns:13mm 1fr;print-color-adjust:exact}}
+.measurement-steps{list-style:none;padding:0;margin:.75rem 0 1.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.measurement-steps li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.75rem;align-items:center;padding:.75rem;border:1px solid #d6e3da;background:#f5f8f5;border-radius:.55rem;break-inside:avoid}
+.measurement-steps svg{width:100%;height:auto}
+.measurement-steps p{margin:.25rem 0 0}
+@media(max-width:38rem){.measurement-steps{grid-template-columns:1fr}}
+@media print{.measurement-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.measurement-steps li{grid-template-columns:13mm 1fr;print-color-adjust:exact}}
 .serotype-comparison{white-space:normal;margin-top:1.5rem}.serotype-comparison h3,.serotype-comparison h4{margin:1rem 0 .5rem}.serotype-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.6rem}.serotype-group{border:1px solid #a7bab5;padding:.65rem;border-radius:.6rem}.serotype-group h4{margin:0 0 .45rem}.serotype-group ul{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:0;gap:.3rem}.serotype-group li{border:1px solid #a7bab5;border-radius:.35rem;padding:.1rem .38rem;background:#edf6f2}.serotype-bars{list-style:none;padding:0}.serotype-bars li{display:grid;grid-template-columns:5rem minmax(2rem,1fr) minmax(7rem, 40%);align-items:center;gap:.4rem;margin:.4rem 0}.serotype-track{display:block;background:#e1e9e7;height:.65rem;border-radius:.25rem}.serotype-track>span{display:block;height:100%;background:#227563;border-radius:inherit}@media print{.serotype-track,.serotype-track>span{print-color-adjust:exact;-webkit-print-color-adjust:exact}.serotype-group,.serotype-bars li{break-inside:avoid}}
 .glucose-video{display:block;width:100%;max-width:36rem;aspect-ratio:16/9;border:0;border-radius:.55rem;background:#f5f8f5}@media print{.glucose-video{display:none}}
 </style>
@@ -156,15 +156,19 @@ main{width:100%;padding:0}
    <details id="topic-hypertension-measure" hidden open>
     <summary>집에서 혈압 재기</summary>
     <div class="guide-body">
-     <p>팔에 감는 자동혈압계를 사용하고 팔 둘레에 맞는 커프를 고르세요.</p>
-     <p>재기 전 30분은 카페인, 흡연, 운동을 피하세요. 화장실을 다녀온 뒤 의자에 기대어 5분간 조용히 쉬세요.</p>
-     <p>발을 바닥에 붙이고 다리를 꼬지 마세요. 맨팔을 탁자에 올려 커프를 심장 높이에 맞추세요. 재는 동안 말을 하지 마세요.</p>
-     <p>1분 간격으로 두 번 재고 두 수치를 모두 적으세요. 아침과 저녁에 재는 경우 구체적인 시간과 기록 기간은 진료 때 확인하세요.</p>
+     <h3>그림으로 따라 하는 가정혈압 측정</h3>
+     <ol class="measurement-steps">
+      <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="37" height="37" rx="6" fill="#ceeadc"/><rect x="14" y="20" width="25" height="14" rx="2" fill="#fff"/><path d="M19 27h15m-9 15h4M26 51v7c0 11 31 9 31-3V47"/><rect x="49" y="19" width="17" height="29" rx="5" fill="#d9eaf5"/><path d="M55 23v21"/></svg><div><strong>1. 위팔 혈압계 준비</strong><p>검증된 위팔 자동혈압계와 내 팔 둘레에 맞는 커프를 준비하세요. 측정 전 30분은 커피 같은 카페인 음료, 흡연, 운동을 피하세요.</p></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="13" r="7" fill="#f5cbbb"/><path d="M15 25v26h31m-29 0v16m26-16v16M24 24v18h17l8 7v16h12m-49 3h53" stroke-width="3"/><circle cx="56" cy="23" r="12" fill="#f3d898"/><path d="M56 16v7l4 3"/></svg><div><strong>2. 등을 기대고 5분 쉬기</strong><p>화장실에 다녀온 뒤 등을 의자에 기대고 앉으세요. 두 발을 바닥에 붙이고 다리를 꼬지 않은 채 조용히 5분간 쉬세요.</p></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="13" r="7" fill="#f5cbbb"/><path d="M12 56V29c0-8 11-11 16-3l9 13h25a4 4 0 0 1 0 8H32L21 35" fill="#f5cbbb"/><path d="m25 29 6-4 10 13-7 5z" fill="#d9eaf5"/><path d="M36 48h32m-6 0v18"/><path d="M16 34h47" stroke-dasharray="3 4" stroke="#ad5549"/><path d="M18 33c-4-5-9 0 0 6 9-6 4-11 0-6z" fill="#f29189" stroke="#ad5549"/></svg><div><strong>3. 맨 위팔에 커프 감기</strong><p>커프 아래쪽이 팔꿈치 접히는 곳에서 약 2~3 cm 위에 오게 감으세요. 팔을 탁자에 받쳐 커프를 심장 높이에 두고, 재는 동안 말하거나 움직이지 마세요.</p></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="13" width="38" height="51" rx="5" fill="#ceeadc"/><rect x="23" y="9" width="18" height="11" rx="3" fill="#fff"/><path d="m20 31 3 3 5-6m-8 18 3 3 5-6m5-10h10m-10 15h10"/><circle cx="54" cy="53" r="13" fill="#f3d898"/><path d="M54 46v7h5"/></svg><div><strong>4. 1분 간격으로 두 번 재기</strong><p>1분 정도 기다렸다가 같은 자세로 한 번 더 재세요. 두 번의 수치와 날짜·시간을 모두 적어 다음 진료 때 가져오세요.</p></div></li>
+     </ol>
+     <p><strong>아침·저녁에 재는 경우</strong> · 아침에는 일어나 소변을 본 뒤 식사와 혈압약 복용 전에, 저녁에는 잠들기 전에 재세요. 진료팀에서 정해 준 시간과 기록 기간이 있으면 그 계획을 따르세요.</p>
      <p>혈압 기록<br>
 날짜 ______  시간 ______  1차 ______ / ______  2차 ______ / ______ mmHg<br>
 맥박 ______  증상이나 약을 먹은 시간 ____________________<br>
 다음 진료 때 기록을 가져오세요.</p>
-     <p><a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-high-blood-pressure/monitoring-your-blood-pressure-at-home/" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+     <p><a href="https://kdca.go.kr/bbs/kdca/42/307093/download.do#page=12" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
     </div>
    </details>
    <details id="topic-hypertension-medicine" hidden open>
@@ -228,7 +232,7 @@ main{width:100%;padding:0}
     <summary>집에서 혈당 재기</summary>
     <div class="guide-body">
      <h3>혈당 재는 법</h3>
-     <ol class="glucose-steps">
+     <ol class="measurement-steps">
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21h18v-6h15c7 0 12 4 12 11v4H44v-4H29v3H11z" fill="#c8e1ea"/><path d="M32 15V8m-8 0h16M49 35c-4 7-5 9-1 11 4 2 7-1 6-4z" fill="#82c4e2"/><path d="M15 52l13-4 10 5c2 2 1 4-2 4h-5l5 3 16-7c5-2 7 1 3 4l-13 8H25l-10-4z" fill="#f5cbbb"/></svg><div><strong>1. 손 씻고 말리기</strong><p>비누와 물로 손을 씻고 물기를 완전히 닦으세요.</p></div></li>
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="8" width="36" height="47" rx="8" fill="#ceeadc"/><rect x="22" y="16" width="24" height="15" rx="2" fill="#fff"/><path d="M27 22h14m-14 4h9"/><circle cx="34" cy="42" r="4" fill="#fff"/><path d="M30 55h8v10h-8z" fill="#f3d898"/></svg><div><strong>2. 측정기 준비하기</strong><p>기기에 맞는 유효기간 내 시험지를 끼우고 새 채혈침을 준비하세요.</p></div></li>
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 51h19c8 0 12-5 12-11V23c0-5-8-5-8 0v7h-1v-5c0-7-10-7-10 0v8h-2c-5 0-9 5-10 11z" fill="#f5cbbb"/><path d="M52 30l11-11 5 5-11 11z" fill="#c8e1ea"/><path d="M53 34l-6 6m-1 5c-6 7-5 11-1 12 4 0 6-4 1-12z" fill="#f29189"/></svg><div><strong>3. 손끝 옆쪽 채혈하기</strong><p>손가락 끝의 옆쪽을 찌르고, 세게 쥐어짜지 말고 시험지에 피를 대세요.</p></div></li>
@@ -238,7 +242,7 @@ main{width:100%;padding:0}
      <iframe class="glucose-video" src="https://www.youtube-nocookie.com/embed/2fKh70kh9tM" title="삼성서울병원 교육 영상 · 자가혈당측정 똑똑하게 활용하기" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
      <p><a href="https://www.youtube.com/watch?v=2fKh70kh9tM" target="_blank" rel="noopener noreferrer">삼성서울병원 교육 영상 유튜브에서 보기</a></p>
      <h3>이럴 때 재면 도움이 돼요</h3>
-     <ul class="glucose-steps">
+     <ul class="measurement-steps">
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 53h56M17 51a20 20 0 0 1 40 0M37 11v11M14 23l7 8m39-8-7 8" fill="#f3d898"/></svg><div><strong>아침 공복</strong><p>일어나서 음식이나 열량이 있는 음료를 먹기 전에 확인하세요.</p></div></li>
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="36" r="22" fill="#d9eaf5"/><circle cx="32" cy="36" r="12"/><circle cx="55" cy="54" r="14" fill="#fff"/><path d="M55 46v8h6"/></svg><div><strong>식사 직전과 식후 2시간</strong><p>식후 2시간은 첫 숟가락부터 셉니다. 같은 끼니의 전후 수치를 비교해 보세요.</p></div></li>
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 59h55M12 59V33m0 15h49v11m-46-11v-8h15c11 0 15 4 15 8M52 10a16 16 0 1 0 14 20A15 15 0 0 1 52 10z" fill="#d9eaf5"/></svg><div><strong>잠들기 전이나 운동 전후</strong><p>인슐린이나 저혈당을 일으킬 수 있는 약을 쓴다면 진료팀과 정한 시간에 재세요.</p></div></li>
