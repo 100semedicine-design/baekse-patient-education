@@ -74,6 +74,7 @@ main{width:100%;padding:0}
 .gastric-depth-diagram svg,.gastric-shape-diagram svg{width:100%;display:block;height:auto}
 .gastric-depth-diagram svg{max-width:18rem}.gastric-depth-diagram svg text{font-size:13px;fill:#292520}.gastric-depth-diagram p,.gastric-shape-diagram p{margin:.35rem 0 0}
 .gastric-shape-diagram{margin:1rem 0}.gastric-shape-diagram ul{grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:.5rem 0}.gastric-shape-diagram li{min-width:0}.gastric-shape-diagram svg{max-width:9rem}
+.gastric-borrmann-diagram ul{grid-template-columns:repeat(2,minmax(0,1fr))}.gastric-borrmann-diagram svg{max-width:15rem}
 @media screen and (max-width:36rem){.gastric-shape-diagram ul{grid-template-columns:repeat(2,minmax(0,1fr))}.gastric-depth-diagram figure{padding:.45rem}.gastric-depth-diagram svg text{font-size:15px}}
 @media print{.gastric-depth-diagram,.gastric-shape-diagram{break-inside:avoid}.gastric-depth-diagram svg,.gastric-shape-diagram svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .gastric-stage-gallery{margin:1rem 0}.gastric-stage-gallery img{display:block;width:100%;height:auto;border-radius:.45rem}.gastric-stage-gallery figcaption{font-size:.85rem;margin-top:.4rem}.kimura-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.kimura-types ul{list-style:none;margin:0;padding:0}.kimura-types li{padding:.55rem .65rem;margin:.35rem 0;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}.kimura-types h4{margin:.3rem 0}.kimura-types p{margin:.15rem 0 0}@media(max-width:32rem){.kimura-types{grid-template-columns:1fr}}@media print{.gastric-stage-gallery{break-inside:avoid}.gastric-stage-gallery img{max-height:100mm;object-fit:contain}}
@@ -254,7 +255,7 @@ main{width:100%;padding:0}
      <section aria-labelledby="hypertension-drug-classes">
       <h3 id="hypertension-drug-classes">혈압약의 종류와 작용 원리</h3>
       <p>혈압약은 혈관을 이완시키거나, 소금과 물의 배출을 늘리거나, 심장의 부담을 덜어 혈압을 낮춥니다. 의료진은 혈압과 맥박, 동반 질환, 혈액검사 결과에 따라 약을 하나 또는 여러 계열 조합으로 처방합니다.</p>
-      <section class="hypertension-drug-class">
+      <section class="hypertension-drug-class" data-drug-class="arb" data-drug-tab="ARB">
        <h4>안지오텐신 II 수용체 차단제 (ARB)</h4>
        <ul>
         <li><strong>대표 성분</strong> · 로사르탄, 발사르탄, 텔미사르탄</li>
@@ -263,7 +264,7 @@ main{width:100%;padding:0}
         <li><strong>단점과 주의점</strong> · 혈중 칼륨이나 크레아티닌이 오를 수 있어 혈액검사가 필요할 수 있습니다. 임신 중에는 사용하지 않습니다.</li>
        </ul>
       </section>
-      <section class="hypertension-drug-class">
+      <section class="hypertension-drug-class" data-drug-class="acei" data-drug-tab="ACEI">
        <h4>안지오텐신 전환효소 억제제 (ACE 억제제)</h4>
        <ul>
         <li><strong>대표 성분</strong> · 에날라프릴, 라미프릴, 페린도프릴</li>
@@ -272,7 +273,7 @@ main{width:100%;padding:0}
         <li><strong>단점과 주의점</strong> · 마른기침이 생길 수 있고 칼륨과 콩팥 기능 확인이 필요할 수 있습니다. 임신 중에는 사용하지 않습니다. 드물게 입술·혀가 붓거나 숨쉬기 힘들면 즉시 119에 연락하세요.</li>
        </ul>
       </section>
-      <section class="hypertension-drug-class">
+      <section class="hypertension-drug-class" data-drug-class="ccb" data-drug-tab="CCB">
        <h4>칼슘통로차단제 (CCB, 혈관에 주로 작용하는 계열)</h4>
        <ul>
         <li><strong>대표 성분</strong> · 암로디핀, 펠로디핀, 니페디핀 서방형</li>
@@ -281,7 +282,7 @@ main{width:100%;padding:0}
         <li><strong>단점과 주의점</strong> · 발목 붓기, 얼굴 화끈거림, 두통이 생길 수 있습니다.</li>
        </ul>
       </section>
-      <section class="hypertension-drug-class">
+      <section class="hypertension-drug-class" data-drug-class="diuretics" data-drug-tab="이뇨제">
        <h4>티아지드·티아지드 유사 이뇨제</h4>
        <ul>
         <li><strong>대표 성분</strong> · 히드로클로로티아지드, 클로르탈리돈, 인다파미드</li>
@@ -838,6 +839,45 @@ main{width:100%;padding:0}
   <p><a href="https://oncohemakey.com/gastric-cancer-endoscopic-diagnosis-and-staging/" target="_blank" rel="noopener noreferrer">깊은 함몰형과 혼합형 사례 보기 · 원문 그림 6~7</a></p>
 
   <h3>진행성 위암 · 보만(Borrmann) 분류</h3>
+  <figure class="gastric-shape-diagram gastric-borrmann-diagram">
+    <figcaption><strong>모식도로 보는 진행성 위암의 모양</strong></figcaption>
+    <ul aria-label="진행성 위암 보만 분류 모식도">
+      <li><strong>I형 융기형</strong>
+        <svg viewBox="0 0 140 72" aria-hidden="true">
+          <path d="M8 36H37C38 26 41 15 54 12C68 8 80 12 88 20C94 26 94 32 99 36H132V69H8Z" fill="#f5c5b2"/>
+          <path d="M37 36C38 26 41 15 54 12C68 8 80 12 88 20C94 26 94 32 99 36L99 44C85 53 57 55 37 45Z" fill="#a02e46"/>
+          <path d="M8 36H37C38 26 41 15 54 12C68 8 80 12 88 20C94 26 94 32 99 36H132" fill="none" stroke="#752037" stroke-width="1.8"/>
+        </svg>
+        <p>혹처럼 돌출되고 경계가 뚜렷합니다.</p>
+      </li>
+      <li><strong>II형 궤양형</strong>
+        <svg viewBox="0 0 140 72" aria-hidden="true">
+          <path d="M8 36H29Q34 17 45 20Q52 20 56 33Q61 44 70 45Q79 44 84 32Q89 19 97 20Q106 20 111 36H132V69H8Z" fill="#f5c5b2"/>
+          <path d="M29 36Q34 17 45 20Q52 20 56 33Q61 44 70 45Q79 44 84 32Q89 19 97 20Q106 20 111 36L111 45Q92 57 70 58Q48 57 29 45Z" fill="#a02e46"/>
+          <path d="M8 36H29Q34 17 45 20Q52 20 56 33Q61 44 70 45Q79 44 84 32Q89 19 97 20Q106 20 111 36H132" fill="none" stroke="#752037" stroke-width="1.8"/>
+        </svg>
+        <p>가운데가 패이고 솟은 가장자리의 바깥 경계가 뚜렷합니다.</p>
+      </li>
+      <li><strong>III형 궤양침윤형</strong>
+        <svg viewBox="0 0 140 72" aria-hidden="true">
+          <path d="M8 36Q24 36 34 31Q47 24 53 31Q65 46 72 46Q80 45 90 33Q96 26 110 32Q124 36 132 36V69H8Z" fill="#f5c5b2"/>
+          <path d="M8 40Q22 37 33 32Q47 24 53 31Q65 46 72 46Q80 45 90 33Q96 26 110 32Q124 39 132 39Q119 48 106 53Q92 64 72 63Q46 60 33 52Q20 45 8 40Z" fill="#a02e46"/>
+          <path d="M8 36Q24 36 34 31Q47 24 53 31Q65 46 72 46Q80 45 90 33Q96 26 110 32Q124 36 132 36" fill="none" stroke="#752037" stroke-width="1.8"/>
+        </svg>
+        <p>가운데가 패이고, 주변으로 퍼져 경계가 흐립니다.</p>
+      </li>
+      <li><strong>IV형 미만침윤형</strong>
+        <svg viewBox="0 0 140 72" aria-hidden="true">
+          <path d="M8 36Q20 34 32 29Q51 23 69 24Q90 22 112 29Q125 33 132 36V69H8Z" fill="#f5c5b2"/>
+          <path d="M8 40Q20 37 32 33Q51 27 69 28Q90 26 112 33Q125 37 132 40L132 56Q111 62 95 66Q71 70 47 66Q25 63 8 56Z" fill="#a02e46"/>
+          <path d="M8 36Q20 34 32 29Q51 23 69 24Q90 22 112 29Q125 33 132 36" fill="none" stroke="#752037" stroke-width="1.8"/>
+        </svg>
+        <p>위벽을 따라 넓게 퍼져 벽이 두꺼워집니다.</p>
+      </li>
+    </ul>
+    <p>연한 분홍색은 위벽, 진한 붉은색은 암이 퍼진 범위를 나타냅니다. 네 유형은 위암이 자라는 모양을 구분합니다.</p>
+  </figure>
+  <h4>진행성 위암 실제 내시경 사진</h4>
   <figure class="gastric-stage-gallery">
     <a href="https://www.frontiersin.org/files/Articles/1829364/xml-images/fonc-16-1829364-g002.webp" target="_blank" rel="noopener noreferrer">
       <img src="https://www.frontiersin.org/files/Articles/1829364/xml-images/fonc-16-1829364-g002.webp" width="2253" height="1906" alt="보만 IV형 사례. D와 E는 위 안쪽이 좁아지고 벽이 뻣뻣해진 모습을 보여주는 위내시경 사진입니다.">
@@ -1679,6 +1719,14 @@ const lipidMedicines = [
   ]
  }
 ];
+const hypertensionMedicines = [...document.querySelectorAll('#topic-hypertension-medicine [data-drug-class]')].map(section => ({
+ id: section.dataset.drugClass,
+ name: section.dataset.drugTab,
+ title: section.querySelector('h4').textContent,
+ desc: [...section.querySelectorAll('li')].map(item => item.textContent.trim()).join('\n\n'),
+ url: 'https://www.koreanhypertension.org/reference/guide?idno=10081&mode=read'
+}));
+productGuides.push(['hypertension-medicine', hypertensionMedicines]);
 productGuides.push(['diabetes-medicine', diabetesMedicines], ['dyslipidemia-medicine', lipidMedicines], ['injection', weightInjections]);
 
 const gastroscopyGuides = [
@@ -1749,7 +1797,7 @@ for (const [topic, products] of productGuides) {
  menu.className = 'condition-nav product-nav';
  const isGastroscopy = topic === 'endoscopy-gastroscopy';
  const isLipidResult = topic === 'dyslipidemia-results';
- menu.setAttribute('aria-label', isGastroscopy ? '위내시경 하위 메뉴' : isLipidResult ? '지질검사 항목' : overview.querySelector('summary').textContent + (products.some(product => product.medicines) ? ' 계열별 안내' : ' 상품별 안내'));
+ menu.setAttribute('aria-label', isGastroscopy ? '위내시경 하위 메뉴' : isLipidResult ? '지질검사 항목' : overview.querySelector('summary').textContent + ((topic === 'hypertension-medicine' || products.some(product => product.medicines)) ? ' 계열별 안내' : ' 상품별 안내'));
  menu.hidden = true;
  const overviewLabel = isGastroscopy ? '검사 후 주의사항' : isLipidResult ? '한눈에 보기' : topic.startsWith('vaccination-') ? '접종 안내' : '약물 안내';
  const overviewLink = element('a', overviewLabel);
@@ -1764,7 +1812,7 @@ for (const [topic, products] of productGuides) {
   itemLink.href = '/#' + route;
   if (isGastroscopy && product.id === 'preparation') menu.prepend(itemLink);
   else menu.append(itemLink);
-  const guide = article({ title: product.name, content: product.desc, url: product.url });
+  const guide = article({ title: product.title ?? product.name, content: product.desc, url: product.url });
   if (isGastroscopy && product.id === 'helicobacter') {
    const illustrations = document.getElementById('helicobacter-illustrations');
    guide.querySelector('.content').prepend(illustrations.content.cloneNode(true));
