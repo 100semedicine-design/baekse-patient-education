@@ -68,6 +68,8 @@ main{width:100%;padding:0}
 .emergency-guide h3{display:flex;align-items:center;gap:.45rem;color:#8d2341}.emergency-guide h3 svg{flex:none}.emergency-call{border-left:4px solid #a84650;background:#fcf1f2;padding:.55rem .75rem;break-inside:avoid}
 .helicobacter-visual{white-space:normal}.helicobacter-visual figure{margin-top:.5rem}.helicobacter-visual h3{margin-bottom:.5rem}
 .gastric-photo-comparison{white-space:normal}.gastric-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.gastric-photo-grid figure{margin:0;border:1px solid #d6e3da;border-radius:.6rem;overflow:hidden;background:#f5f8f5;break-inside:avoid}.gastric-photo-grid figcaption{padding:.65rem}.gastric-photo-grid p{margin:.3rem 0 0}.gastric-normal,.gastric-single{width:100%;aspect-ratio:550/490;position:relative;overflow:hidden;background:#fff}.gastric-normal img{position:absolute;width:308.77%;max-width:none;height:auto;left:-3.02%;top:-3.39%}.gastric-single img{display:block;width:100%;height:100%;object-fit:contain}.gastric-credit{font-size:.85rem}@media print{.gastric-photo-grid{max-width:145mm}}
+.kimura-gallery{margin:1rem 0}.kimura-gallery img{display:block;width:100%;height:auto;border-radius:.45rem}.kimura-gallery figcaption{font-size:.85rem;margin-top:.4rem}.kimura-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.kimura-types ul{list-style:none;margin:0;padding:0}.kimura-types li{padding:.55rem .65rem;margin:.35rem 0;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}.kimura-types h4{margin:.3rem 0}.kimura-types p{margin:.15rem 0 0}@media(max-width:32rem){.kimura-types{grid-template-columns:1fr}}@media print{.kimura-gallery{break-inside:avoid}.kimura-gallery img{max-height:100mm;object-fit:contain}}
+.diet-comparison table{table-layout:fixed;min-width:0;line-height:1.45}.diet-comparison th:first-child{width:19%}.diet-comparison td:nth-child(2){white-space:normal}.diet-comparison th,.diet-comparison td{padding:.45rem .55rem;overflow-wrap:break-word}@media(max-width:36rem){.diet-comparison th,.diet-comparison td{font-size:.86rem;padding:.38rem .35rem}}
 </style>
 </head>
 <body>
@@ -102,17 +104,18 @@ main{width:100%;padding:0}
    <details id="diet-patterns" open>
     <summary>지중해식과 저탄수화물·고지방식 비교</summary>
     <div class="guide-body">
-     <div class="injection-comparison" role="region" aria-label="지중해식과 저탄수화물·고지방식 비교표" tabindex="0">
+     <div class="injection-comparison diet-comparison" role="region" aria-label="지중해식과 저탄수화물·고지방식 비교표" tabindex="0">
       <table><caption>체중 관리를 위한 두 가지 식사 방식</caption>
        <thead><tr><th scope="col">비교 항목</th><th scope="col">지중해식</th><th scope="col">저탄수화물·고지방식(LCHF)</th></tr></thead>
        <tbody>
-        <tr><th scope="row">어떻게 먹나요?</th><td>채소, 통곡물, 콩, 과일, 견과류를 먹고, 생선과 올리브유 같은 불포화지방을 활용합니다. 가공육과 단 음료는 줄입니다.</td><td>밥·빵·면과 단 음료의 양을 줄이고 식사에서 지방의 비중을 높입니다. 탄수화물을 매우 엄격히 제한하는 방식은 케토제닉 식단이라고 합니다.</td></tr>
-        <tr><th scope="row">장점</th><td>식이섬유를 챙기기 쉽고, 심혈관 위험이 높은 성인을 대상으로 한 연구에서 심혈관질환 예방에 도움이 됐습니다.</td><td>일부 성인에서 단기간 체중과 중성지방, 제2형 당뇨병의 혈당 개선에 도움이 될 수 있습니다.</td></tr>
-        <tr><th scope="row">단점과 주의점</th><td>기름과 견과류를 많이 먹으면 섭취 열량이 늘 수 있습니다. 외식할 때는 채소·생선 선택이나 소스 양을 조절하기 어려울 수 있습니다.</td><td>장기간 유지가 어렵고, 장기 감량에서 다른 식사법보다 우월하다는 근거는 제한적입니다. 통곡물·과일을 많이 줄이면 식이섬유가 부족해질 수 있고, 버터·삼겹살 등 포화지방을 많이 먹으면 LDL이 오를 수 있습니다.</td></tr>
-        <tr><th scope="row">한국식 한 끼</th><td>잡곡밥 + 고등어구이 + 채소·콩 샐러드에 올리브유를 조금 곁들이기</td><td>평소보다 밥을 적게 담고, 두부·달걀과 채소를 충분히 곁들인 뒤 들기름을 조금 더하기</td></tr>
+        <tr><th scope="row">구성</th><td>채소·통곡물·콩·생선 중심. 올리브유나 견과류를 곁들여요.</td><td>밥·빵·면과 단 음료를 줄이고 지방 비중을 높여요.</td></tr>
+        <tr><th scope="row">장점</th><td>식이섬유를 챙기기 쉬워요. 심혈관질환 예방 근거가 있어요.</td><td>단기간 체중·중성지방·혈당 개선에 도움이 될 수 있어요.</td></tr>
+        <tr><th scope="row">주의점</th><td>기름·견과류 양이 많으면 섭취 열량이 늘어요.</td><td>오래 유지하기 어렵고, 식이섬유가 부족하거나 LDL이 오를 수 있어요.</td></tr>
+        <tr><th scope="row">한 끼</th><td>잡곡밥 + 고등어 + 채소·콩 샐러드</td><td>밥은 평소보다 적게 + 두부·달걀 + 채소</td></tr>
        </tbody>
       </table>
      </div>
+     <p>지중해식은 가공육과 단 음료를 줄이는 방식입니다. 저탄수화물식의 단기 감량 효과가 장기에도 더 크다는 근거는 제한적입니다. 탄수화물을 매우 엄격하게 제한하는 방식은 케토제닉 식단이라고 합니다.</p>
      <p>체중을 줄이는 데는 전체 섭취량과 오래 이어갈 수 있는지가 중요합니다. LCHF를 선택한다면 단 음료와 정제 탄수화물부터 줄이고, 지방은 견과류·들기름·생선 등 불포화지방이 많은 식품을 고르세요.</p>
      <p>인슐린이나 설포닐우레아를 사용하면 탄수화물을 갑자기 줄일 때 저혈당 위험이 있습니다. SGLT2 억제제를 복용하는 분은 케토산증 위험 때문에 케토제닉 식단을 피하고 식단 변경 전에 진료팀과 상의하세요.</p>
      <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6547">질병관리청 체중조절 식사 안내</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29897866/">지중해식 심혈관 연구</a> · <a href="https://www.bmj.com/content/372/bmj.m4743">저탄수화물식 연구 종합</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690188/">당뇨병 영양 치료 지침</a></p>
@@ -702,15 +705,23 @@ main{width:100%;padding:0}
   </section>
  </div>
 </main>
-<template id="gastric-photo-atrophic-gastritis"><section class="gastric-photo-comparison">
-<h3>실제 내시경 사진으로 비교하기</h3>
-<div class="gastric-photo-grid">
-<figure><div class="gastric-normal"><img src="https://mdpi-res.com/cancers/cancers-18-01846/article_deploy/html/images/cancers-18-01846-g002.png" alt="정상 위 몸통 점막의 백색광 내시경 사진" width="2254" height="3270"></div><figcaption><strong>정상 위 점막</strong><p>위 몸통 점막이 비교적 고른 분홍빛을 띱니다.</p></figcaption></figure>
-<figure><div class="gastric-single"><img src="https://mdpi-res.com/cancers/cancers-13-06242/article_deploy/html/images/cancers-13-06242-g003-550.jpg" alt="위축성 위염의 백색광 내시경 사진" width="550" height="490"></div><figcaption><strong>위축성 위염</strong><p>점막이 옅고 얇아지면서 그 아래 혈관이 더 잘 비치거나 위 주름이 줄어들 수 있습니다.</p></figcaption></figure>
-</div>
-<p>서로 다른 검사에서 찍은 예시입니다. 조명과 촬영 위치에 따라 다르게 보일 수 있습니다. 의료진은 전체 내시경 소견을 살피고 필요한 경우 조직검사로 확인합니다.</p>
-<p class="gastric-credit">사진 출처 · <a href="https://www.mdpi.com/2072-6694/18/11/1846">Banks와 Graham, Cancers (2026), 그림 2 Ai 발췌</a> · <a href="https://www.mdpi.com/2072-6694/13/24/6242">Kohoutova 등, Cancers (2021), 그림 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-</section></template>
+<template id="gastric-photo-atrophic-gastritis">
+ <section class="gastric-photo-comparison">
+  <h3>기무라–다케모토 분류를 실제 내시경 사진으로 보기</h3>
+  <p>이 분류는 위 점막이 위축된 <strong>범위</strong>를 여섯 유형으로 나눕니다. 사진 속 <strong>점선은 위축된 점막과 주변 점막이 만나는 경계</strong>입니다.</p>
+  <figure class="kimura-gallery">
+   <a href="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/88e6/7015719/9b1837bd123e/WJG-26-466-g001.jpg" target="_blank" rel="noopener noreferrer" aria-label="기무라–다케모토 내시경 사진 원본 확대">
+    <img src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/88e6/7015719/9b1837bd123e/WJG-26-466-g001.jpg" width="796" height="472" alt="기무라–다케모토 위축성 위염 실제 내시경 사진 6장. 위쪽 A, B, C는 C-1, C-2, C-3이며 아래쪽 D, E, F는 O-1, O-2, O-3입니다. 각 사진에 위축 경계가 점선으로 표시되어 있습니다.">
+   </a>
+   <figcaption><a href="https://www.wjgnet.com/1007-9327/full/v26/i5/WJG-26-466-g001.htm">논문 그림 설명 보기</a> · Toyoshima, Nishizawa, Koike, <em>World Journal of Gastroenterology</em> (2020), 그림 1 · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></figcaption>
+  </figure>
+  <div class="kimura-types">
+   <section><h4>폐쇄형 C-1~C-3</h4><ul><li><strong>A · C-1</strong><p>위 아래쪽인 전정부에 위축이 머물러 있습니다.</p></li><li><strong>B · C-2</strong><p>전정부에서 위 몸통의 안쪽 굽이(소만) 아래쪽까지 위축이 보입니다.</p></li><li><strong>C · C-3</strong><p>위 몸통의 안쪽 굽이를 따라 더 위쪽까지 이어지지만 위 입구(분문)를 넘지는 않습니다.</p></li></ul></section>
+   <section><h4>개방형 O-1~O-3</h4><ul><li><strong>D · O-1</strong><p>위축이 위 입구를 넘어 위의 윗부분까지 이어집니다. 몸통의 위축 경계는 안쪽 굽이와 앞벽 사이에 보입니다.</p></li><li><strong>E · O-2</strong><p>위축 경계가 위 몸통의 앞벽까지 넓어져 있습니다.</p></li><li><strong>F · O-3</strong><p>위축이 넓게 퍼져 위 몸통 앞벽과 바깥쪽 굽이(대만) 사이까지 경계가 보입니다.</p></li></ul></section>
+  </div>
+  <p>각 사진은 유형별 예시입니다. 내시경 결과에 C-2나 O-2처럼 적혀 있다면, 진료 때 위축 범위와 장상피화생·헬리코박터 검사 결과를 함께 확인하세요.</p>
+ </section>
+</template>
 <template id="gastric-photo-intestinal-metaplasia"><section class="gastric-photo-comparison">
 <h3>실제 내시경 사진으로 비교하기</h3>
 <div class="gastric-photo-grid">
