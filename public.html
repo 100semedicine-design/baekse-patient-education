@@ -68,6 +68,13 @@ main{width:100%;padding:0}
 .emergency-guide h3{display:flex;align-items:center;gap:.45rem;color:#8d2341}.emergency-guide h3 svg{flex:none}.emergency-call{border-left:4px solid #a84650;background:#fcf1f2;padding:.55rem .75rem;break-inside:avoid}
 .helicobacter-visual{white-space:normal}.helicobacter-visual figure{margin-top:.5rem}.helicobacter-visual h3{margin-bottom:.5rem}
 .gastric-photo-comparison{white-space:normal}
+.gastric-depth-diagram,.gastric-shape-diagram ul{display:grid;gap:.65rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gastric-depth-diagram figure,.gastric-shape-diagram li{margin:0;padding:.65rem .75rem;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}
+.gastric-depth-diagram svg,.gastric-shape-diagram svg{width:100%;display:block;height:auto}
+.gastric-depth-diagram svg{max-width:18rem}.gastric-depth-diagram svg text{font-size:13px;fill:#292520}.gastric-depth-diagram p,.gastric-shape-diagram p{margin:.35rem 0 0}
+.gastric-shape-diagram{margin:1rem 0}.gastric-shape-diagram ul{grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:.5rem 0}.gastric-shape-diagram li{min-width:0}.gastric-shape-diagram svg{max-width:9rem}
+@media screen and (max-width:36rem){.gastric-shape-diagram ul{grid-template-columns:repeat(2,minmax(0,1fr))}.gastric-depth-diagram figure{padding:.45rem}.gastric-depth-diagram svg text{font-size:15px}}
+@media print{.gastric-depth-diagram,.gastric-shape-diagram{break-inside:avoid}.gastric-depth-diagram svg,.gastric-shape-diagram svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .gastric-stage-gallery{margin:1rem 0}.gastric-stage-gallery img{display:block;width:100%;height:auto;border-radius:.45rem}.gastric-stage-gallery figcaption{font-size:.85rem;margin-top:.4rem}.kimura-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.kimura-types ul{list-style:none;margin:0;padding:0}.kimura-types li{padding:.55rem .65rem;margin:.35rem 0;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}.kimura-types h4{margin:.3rem 0}.kimura-types p{margin:.15rem 0 0}@media(max-width:32rem){.kimura-types{grid-template-columns:1fr}}@media print{.gastric-stage-gallery{break-inside:avoid}.gastric-stage-gallery img{max-height:100mm;object-fit:contain}}
 .diet-comparison table{table-layout:fixed;min-width:0;line-height:1.45}.diet-comparison th:first-child{width:19%}.diet-comparison td:nth-child(2){white-space:normal}.diet-comparison th,.diet-comparison td{padding:.45rem .55rem;overflow-wrap:break-word}@media(max-width:36rem){.diet-comparison th,.diet-comparison td{font-size:.86rem;padding:.38rem .35rem}}
 .metaplasia-grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;list-style:none;padding:0}.metaplasia-grades li{border:1px solid #d6e3da;border-radius:.45rem;padding:.55rem .65rem;break-inside:avoid}.metaplasia-grades p{margin:.25rem 0 0}@media(max-width:35rem){.metaplasia-grades{grid-template-columns:1fr}}
@@ -709,7 +716,48 @@ main{width:100%;padding:0}
 <template id="gastric-photo-gastric-cancer">
 <section class="gastric-photo-comparison" aria-labelledby="gastric-cancer-photos-title">
   <h2 id="gastric-cancer-photos-title">실제 내시경 사진으로 보는 위암의 모양</h2>
+  <h3>위벽을 어디까지 침범했나요?</h3>
+  <div class="gastric-depth-diagram">
+    <figure>
+      <figcaption><strong>조기위암</strong></figcaption>
+      <svg viewBox="0 0 255 132" role="img" aria-label="암이 점막하층에 머무르는 위벽 단면">
+        <text x="10" y="16">위 안쪽</text>
+        <path d="M10 23H140V45H10Z" fill="#f8cfc4"/><path d="M10 45H140V68H10Z" fill="#f9e8b6"/>
+        <path d="M10 68H140V94H10Z" fill="#dceade"/><path d="M10 94H140V114H10Z" fill="#e6eaef"/>
+        <path d="M10 45H140M10 68H140M10 94H140" stroke="#726f6a" stroke-dasharray="3 2"/>
+        <path d="M42 23Q53 10 68 20Q81 16 99 23Q104 42 91 47Q87 57 76 57Q65 64 56 55Q43 54 42 23Z" fill="#a02e46" stroke="#752037"/>
+        <text x="149" y="38">점막</text><text x="149" y="60">점막하층</text><text x="149" y="85">근육층</text><text x="149" y="109">더 바깥층</text>
+      </svg>
+      <p>점막이나 점막하층에 머무르는 경우</p>
+    </figure>
+    <figure>
+      <figcaption><strong>진행성 위암</strong></figcaption>
+      <svg viewBox="0 0 255 132" role="img" aria-label="암이 근육층까지 들어간 위벽 단면">
+        <text x="10" y="16">위 안쪽</text>
+        <path d="M10 23H140V45H10Z" fill="#f8cfc4"/><path d="M10 45H140V68H10Z" fill="#f9e8b6"/>
+        <path d="M10 68H140V94H10Z" fill="#dceade"/><path d="M10 94H140V114H10Z" fill="#e6eaef"/>
+        <path d="M10 45H140M10 68H140M10 94H140" stroke="#726f6a" stroke-dasharray="3 2"/>
+        <path d="M42 23Q53 10 68 20Q81 16 99 23Q104 43 92 54Q92 64 82 69Q77 76 80 82Q73 91 64 84Q57 88 54 80Q53 72 47 65Q38 53 42 23Z" fill="#a02e46" stroke="#752037"/>
+        <text x="149" y="38">점막</text><text x="149" y="60">점막하층</text><text x="149" y="85">근육층</text><text x="149" y="109">더 바깥층</text>
+      </svg>
+      <p>근육층까지 들어갔거나 그보다 깊이 퍼진 경우</p>
+    </figure>
+  </div>
+  <p>붉은 부분은 암이 침범한 범위를 보여줍니다. 조기위암과 진행성 위암은 위벽 침범 깊이로 구분합니다.</p>
   <h3>조기위암 · 파리 분류</h3>
+  <figure class="gastric-shape-diagram">
+    <figcaption><strong>모식도로 보는 조기위암의 모양</strong></figcaption>
+    <ul aria-label="조기위암 모양 모식도">
+      <li><strong>0-I 돌출형</strong><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M4 25H26C28 25 30 22 30 18C20 14 23 5 32 4C43 2 51 7 50 13C50 16 47 18 43 19C43 23 45 25 48 25H96V55H4Z" fill="#f5c5b2"/><path d="M4 25H26C28 25 30 22 30 18C20 14 23 5 32 4C43 2 51 7 50 13C50 16 47 18 43 19C43 23 45 25 48 25H96" fill="none" stroke="#843b38" stroke-width="2.4"/><path d="M5 25H95" fill="none" stroke="#63544e" stroke-width=".9" stroke-dasharray="3 3"/></svg></li>
+      <li><strong>0-IIa 얕은 융기형</strong><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M4 25H26Q31 25 35 19Q40 14 51 14Q63 14 68 19Q72 25 77 25H96V55H4Z" fill="#f5c5b2"/><path d="M4 25H26Q31 25 35 19Q40 14 51 14Q63 14 68 19Q72 25 77 25H96" fill="none" stroke="#843b38" stroke-width="2.4"/><path d="M5 25H95" fill="none" stroke="#63544e" stroke-width=".9" stroke-dasharray="3 3"/></svg></li>
+      <li><strong>0-IIb 평탄형</strong><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M4 25H96V55H4Z" fill="#f5c5b2"/><path d="M4 25H96" fill="none" stroke="#843b38" stroke-width="2.4"/><path d="M5 25H95" fill="none" stroke="#63544e" stroke-width=".9" stroke-dasharray="3 3"/><path d="M32 25H67" stroke="#bf576a" stroke-width="4" stroke-linecap="round"/></svg></li>
+      <li><strong>0-IIc 얕은 함몰형</strong><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M4 25H26Q33 25 38 30Q43 34 52 34Q61 34 66 30Q71 25 78 25H96V55H4Z" fill="#f5c5b2"/><path d="M4 25H26Q33 25 38 30Q43 34 52 34Q61 34 66 30Q71 25 78 25H96" fill="none" stroke="#843b38" stroke-width="2.4"/><path d="M5 25H95" fill="none" stroke="#63544e" stroke-width=".9" stroke-dasharray="3 3"/></svg></li>
+      <li><strong>0-III 깊은 함몰형</strong><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M4 25H26Q32 25 37 36L43 46Q49 51 56 46L65 31Q68 25 75 25H96V55H4Z" fill="#f5c5b2"/><path d="M4 25H26Q32 25 37 36L43 46Q49 51 56 46L65 31Q68 25 75 25H96" fill="none" stroke="#843b38" stroke-width="2.4"/><path d="M5 25H95" fill="none" stroke="#63544e" stroke-width=".9" stroke-dasharray="3 3"/></svg></li>
+      <li><strong>0-IIa+IIc 혼합형</strong><svg viewBox="0 0 100 56" aria-hidden="true"><path d="M4 25H19Q23 25 28 17Q31 13 38 13H53Q58 13 61 21L65 29Q69 33 75 30L82 25H96V55H4Z" fill="#f5c5b2"/><path d="M4 25H19Q23 25 28 17Q31 13 38 13H53Q58 13 61 21L65 29Q69 33 75 30L82 25H96" fill="none" stroke="#843b38" stroke-width="2.4"/><path d="M5 25H95" fill="none" stroke="#63544e" stroke-width=".9" stroke-dasharray="3 3"/></svg></li>
+    </ul>
+    <p>점선은 주변 점막의 높이입니다. 평탄형의 짙은 선은 높이 변화가 거의 없는 병변을 나타냅니다.</p>
+  </figure>
+  <h4>조기위암 실제 내시경 사진</h4>
   <figure class="gastric-stage-gallery">
     <a href="https://mdpi-res.com/cancers/cancers-14-00100/article_deploy/html/images/cancers-14-00100-g001.png" target="_blank" rel="noopener noreferrer">
       <img src="https://mdpi-res.com/cancers/cancers-14-00100/article_deploy/html/images/cancers-14-00100-g001.png" width="3559" height="1709" alt="왼쪽부터 돌출형 0-I, 얕은 융기형 0-IIa, 평탄형 0-IIb, 얕은 함몰형 0-IIc. 위는 일반 내시경, 아래는 같은 병변의 색소 내시경">
