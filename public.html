@@ -74,7 +74,7 @@ main{width:100%;padding:0}
 .gastric-depth-diagram svg,.gastric-shape-diagram svg{width:100%;display:block;height:auto}
 .gastric-depth-diagram svg{max-width:18rem}.gastric-depth-diagram svg text{font-size:13px;fill:#292520}.gastric-depth-diagram p,.gastric-shape-diagram p{margin:.35rem 0 0}
 .gastric-shape-diagram{margin:1rem 0}.gastric-shape-diagram ul{grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:.5rem 0}.gastric-shape-diagram li{min-width:0}.gastric-shape-diagram svg{max-width:9rem}
-.borrmann-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.85rem}.borrmann-photo-grid figure{margin:.35rem 0}.borrmann-photo-grid figcaption{margin:.3rem 0}.borrmann-crop{position:relative;overflow:hidden;border-radius:.45rem}.borrmann-crop img{position:absolute;max-width:none;max-height:none;object-fit:fill;border-radius:0}.borrmann-photo-grid .borrmann-crop img{max-height:none;object-fit:fill}
+.borrmann-photo-grid{display:grid;grid-template-columns:minmax(0,38rem);gap:1rem}.borrmann-photo-grid figure{margin:.35rem 0}.borrmann-photo-grid figcaption{margin:.3rem 0}.borrmann-photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.borrmann-photo-pair span{display:block;font-size:.85rem;margin-top:.25rem}.borrmann-photo-grid>figure>img{max-width:29.5rem}.borrmann-crop{position:relative;overflow:hidden;border-radius:.45rem}.borrmann-crop img{position:absolute;max-width:none;max-height:none;object-fit:fill;border-radius:0}.borrmann-photo-grid .borrmann-crop img{max-height:none;object-fit:fill}
 .gastric-treatment-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style-position:inside;padding:0}.gastric-treatment-steps li{margin:0;padding:.65rem;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}.gastric-treatment-steps svg{display:block;width:100%;height:auto}.gastric-treatment-steps p{margin:.25rem 0 0}@media screen and (max-width:34rem){.gastric-treatment-steps{grid-template-columns:1fr}.gastric-treatment-steps svg{max-width:15rem}}@media print{.gastric-treatment-steps svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .gastric-borrmann-diagram ul{grid-template-columns:repeat(2,minmax(0,1fr))}.gastric-borrmann-diagram svg{max-width:15rem}
 @media screen and (max-width:36rem){.gastric-shape-diagram ul{grid-template-columns:repeat(2,minmax(0,1fr))}.gastric-depth-diagram figure{padding:.45rem}.gastric-depth-diagram svg text{font-size:15px}}
@@ -883,6 +883,10 @@ main{width:100%;padding:0}
       <p>점막하층을 따라 박리해 병변을 한 조각으로 떼어냅니다.</p>
     </li>
   </ol>
+  <h4>동영상으로 보는 ESD</h4>
+  <p>세림병원 소화기내과에서 조기위암의 내시경 점막하 박리술 과정과 시술 후 주의사항을 설명합니다.</p>
+  <iframe class="glucose-video" src="https://www.youtube-nocookie.com/embed/PQgeO-sV_1o" title="세림병원 교육 영상 · 조기 위암의 내시경 점막하 박리술(ESD)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  <p><a href="https://www.youtube.com/watch?v=PQgeO-sV_1o" target="_blank" rel="noopener noreferrer">YouTube에서 ESD 영상 보기</a></p>
   <h4>치료 후 무엇을 확인하나요?</h4>
   <p>떼어낸 조직에서 암의 깊이, 절제 가장자리, 림프관·혈관 침범 여부를 확인합니다. 결과에 따라 추가 내시경 치료나 수술이 필요할 수 있으며, 치료가 끝난 뒤에도 정기 위내시경 일정을 확인하세요.</p>
   <p>출혈과 위벽 천공은 두 시술 모두에서 생길 수 있습니다. ESD는 EMR보다 시간이 오래 걸릴 수 있습니다. 시술 후 피를 토하거나 검은 변과 함께 어지럽거나 배가 심하게 아프면 즉시 응급 진료를 받으세요.</p>
@@ -934,8 +938,11 @@ main{width:100%;padding:0}
   <div class="borrmann-photo-grid">
     <figure class="gastric-stage-gallery">
       <p><strong>II형 궤양형</strong> · 중앙 궤양을 둘러싼 가장자리가 솟아 있습니다.</p>
-      <div class="borrmann-crop" style="aspect-ratio:359/327"><img src="https://f6publishing.blob.core.windows.net/fe41c125-a674-4fe5-8bd5-fc977f95a4f9/WJG-23-7047-g001.jpg" alt="보만 II형 위암 내시경. 중앙 궤양과 솟은 경계" style="width:308.635%;left:0.000%;top:0.000%"></div>
-      <figcaption><a href="https://www.wjgnet.com/1007-9327/full/v23/i38/7047.htm" target="_blank" rel="noopener noreferrer">Manabe 등, 그림 1A만 발췌</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a></figcaption>
+      <div class="borrmann-photo-pair">
+        <div><div class="borrmann-crop" style="aspect-ratio:361/306"><img src="https://f6publishing.blob.core.windows.net/27061087-c9cd-4e2a-a172-233b404817f0/WJG-20-9621-g001.jpg" alt="보만 II형 원경. 위 내강과 주변 주름, 가운데 패인 병변" style="width:205.540%;left:-1.939%;top:-2.288%"></div><span>원경 · 위 내강과 주변 주름</span></div>
+        <div><div class="borrmann-crop" style="aspect-ratio:358/306"><img src="https://f6publishing.blob.core.windows.net/27061087-c9cd-4e2a-a172-233b404817f0/WJG-20-9621-g001.jpg" alt="같은 보만 II형 병변의 근접 사진. 궤양 가장자리가 솟아 있음" style="width:207.263%;left:-105.307%;top:-2.288%"></div><span>근접 · 패인 부분과 솟은 가장자리</span></div>
+      </div>
+      <figcaption><a href="https://www.wjgnet.com/1007-9327/full/v20/i28/9621.htm" target="_blank" rel="noopener noreferrer">Hur 등, 그림 1A·B 발췌</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a></figcaption>
     </figure>
     <figure class="gastric-stage-gallery">
       <p><strong>III형 궤양침윤형</strong> · 불규칙하게 패인 병변과 주변 점막의 변화가 함께 보입니다.</p>
@@ -944,8 +951,11 @@ main{width:100%;padding:0}
     </figure>
     <figure class="gastric-stage-gallery">
       <p><strong>IV형 미만침윤형</strong> · 위벽이 두꺼워지고 위 안쪽 공간이 좁아져 있습니다.</p>
-      <div class="borrmann-crop" style="aspect-ratio:684/645"><img src="https://www.frontiersin.org/files/Articles/1829364/xml-images/fonc-16-1829364-g002.webp" alt="보만 IV형 위암 내시경. 두꺼워진 위벽에 둘러싸인 좁은 위 내강" style="width:329.386%;left:-1.316%;top:-82.326%"></div>
-      <figcaption><a href="https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1829364/full#f2" target="_blank" rel="noopener noreferrer">Lin 등, 그림 2D만 발췌</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption>
+      <div class="borrmann-photo-pair">
+        <div><div class="borrmann-crop" style="aspect-ratio:660/645"><img src="https://www.frontiersin.org/files/Articles/1829364/xml-images/fonc-16-1829364-g002.webp" alt="보만 IV형 위암 내시경. 불규칙하고 두꺼운 위 주름과 위 안쪽 공간" style="width:341.364%;left:-106.970%;top:-82.326%"></div><span>넓은 시야 · 두꺼워진 위 주름</span></div>
+        <div><div class="borrmann-crop" style="aspect-ratio:684/645"><img src="https://www.frontiersin.org/files/Articles/1829364/xml-images/fonc-16-1829364-g002.webp" alt="보만 IV형 위암 내시경. 위벽에 둘러싸인 좁은 내강" style="width:329.386%;left:-1.316%;top:-82.326%"></div><span>좁아진 위 안쪽 공간</span></div>
+      </div>
+      <figcaption><a href="https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1829364/full#f2" target="_blank" rel="noopener noreferrer">Lin 등, 그림 2D·E 발췌</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption>
     </figure>
   </div>
   <p>진행성 위암은 암이 위벽의 <strong>근육층 또는 그보다 깊은 층</strong>까지 침범한 경우입니다. 보만 분류는 병변의 모양과 주변으로 퍼지는 양상을 네 가지로 설명합니다.</p>
