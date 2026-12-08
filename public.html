@@ -11,10 +11,12 @@
 .site-header{position:sticky;top:0;z-index:2;width:100%;padding:0;display:block;background:#fff}
 .brand-row{display:flex;align-items:center;min-height:3.25rem}
 .brand{font-size:1.125rem;font-weight:750;color:inherit;text-decoration:none}
-.tabs{display:grid;grid-template-columns:repeat(6,minmax(max-content,1fr));gap:.25rem;overflow-x:auto}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr));gap:.25rem;overflow-x:auto}
 .tabs a{display:grid;place-items:center;min-height:3rem;padding:.3rem .2rem;border-radius:0;border-bottom:3px solid transparent;text-align:center;font-weight:650;white-space:nowrap;padding-inline:.7rem}
 .tabs a:hover,.tabs a[aria-current]{background:#eaf4ed}
 .tabs a[aria-current]{border-bottom-color:#16634f;color:#143f33}
+.diet-nav{gap:.5rem;padding:.4rem 0 .55rem;border-top:1px solid #e4ebe6}
+.diet-nav a{display:flex;align-items:center;min-height:2.75rem;padding-inline:1rem}
 main{width:100%;padding:0}
 .hero{background:#e5f1e9;border-bottom:1px solid #d6e3da;padding:clamp(1.65rem,5vw,3.5rem) 0}
 .hero .intro{margin:0}
@@ -47,12 +49,15 @@ main{width:100%;padding:0}
  <div class="shell">
   <div class="brand-row"><a class="brand" href="/">백세 교육서재</a></div>
   <nav class="tabs" aria-label="환자 교육자료">
-   <a href="/#diet" data-section="diet">식단</a>
-   <a href="/#exercise" data-section="exercise">운동</a>
+   <a href="/#diet" id="diet-tab">다이어트</a>
    <a href="/#colonoscopy" data-section="colonoscopy">검사 후 안내</a>
    <a href="/#hypertension" data-section="hypertension">고혈압</a>
    <a href="/#diabetes" data-section="diabetes">당뇨</a>
    <a href="/#dyslipidemia" data-section="dyslipidemia">고지혈증</a>
+  </nav>
+  <nav id="diet-nav" class="diet-nav" aria-label="다이어트 하위 메뉴" hidden>
+   <a href="/#diet" data-section="diet">식단</a>
+   <a href="/#exercise" data-section="exercise">운동</a>
   </nav>
  </div>
 </header>
@@ -135,8 +140,11 @@ main{width:100%;padding:0}
 <article id="print-material"></article>
 <script>
 const research = location.pathname === '/research';
-const tabs = [...document.querySelectorAll('[data-section]')];
-const sections = new Map(tabs.map(tab => [
+const sectionLinks = [...document.querySelectorAll('[data-section]')];
+const primaryLinks = [...document.querySelectorAll('.tabs a')];
+const dietTab = document.getElementById('diet-tab');
+const dietNav = document.getElementById('diet-nav');
+const sections = new Map(sectionLinks.map(tab => [
  tab.dataset.section,
  document.getElementById('panel-' + tab.dataset.section)
 ]));
@@ -145,18 +153,24 @@ const researchPanel = document.getElementById('panel-research');
 function showSection() {
  const hash = location.hash.slice(1);
  const selected = research ? 'research' : sections.has(hash) ? hash : 'diet';
- for (const tab of tabs) {
-  const active = selected === tab.dataset.section;
-  if (active) {
-   tab.setAttribute('aria-current', 'location');
-   const nav = tab.parentElement;
-   const bounds = nav.getBoundingClientRect();
-   const activeBounds = tab.getBoundingClientRect();
-   if (activeBounds.left < bounds.left) nav.scrollLeft += activeBounds.left - bounds.left;
-   else if (activeBounds.right > bounds.right) nav.scrollLeft += activeBounds.right - bounds.right;
-  }
-  else tab.removeAttribute('aria-current');
-  sections.get(tab.dataset.section).hidden = !active;
+ const showDiet = selected === 'diet' || selected === 'exercise';
+ dietNav.hidden = !showDiet;
+ for (const link of sectionLinks) {
+  const active = selected === link.dataset.section;
+  if (active) link.setAttribute('aria-current', 'location');
+  else link.removeAttribute('aria-current');
+  sections.get(link.dataset.section).hidden = !active;
+ }
+ if (showDiet) dietTab.setAttribute('aria-current', 'location');
+ else dietTab.removeAttribute('aria-current');
+
+ const activeTab = primaryLinks.find(link => link.hasAttribute('aria-current'));
+ if (activeTab) {
+  const nav = activeTab.parentElement;
+  const bounds = nav.getBoundingClientRect();
+  const activeBounds = activeTab.getBoundingClientRect();
+  if (activeBounds.left < bounds.left) nav.scrollLeft += activeBounds.left - bounds.left;
+  else if (activeBounds.right > bounds.right) nav.scrollLeft += activeBounds.right - bounds.right;
  }
  if (selected === 'colonoscopy') {
   sections.get(selected).querySelector('details').open = true;
@@ -319,7 +333,7 @@ if (!research) {
 async function load() {
  const groups = research
   ? [[researchPanel, '논문']]
-  : tabs.filter(tab => tab.dataset.section !== 'colonoscopy')
+  : sectionLinks.filter(tab => tab.dataset.section !== 'colonoscopy')
     .map(tab => [sections.get(tab.dataset.section), tab.textContent.trim()]);
  try {
   const response = await fetch('/api/public');
