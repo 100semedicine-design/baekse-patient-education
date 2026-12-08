@@ -67,9 +67,10 @@ main{width:100%;padding:0}
 .artery-visual{max-width:34rem;margin:1rem auto 1.3rem}.artery-visual svg{display:block;width:100%;height:auto}.artery-visual figcaption{font-size:.92rem;text-align:center}@media print{.artery-visual{break-inside:avoid;print-color-adjust:exact}.artery-visual svg{max-height:61mm}}
 .emergency-guide h3{display:flex;align-items:center;gap:.45rem;color:#8d2341}.emergency-guide h3 svg{flex:none}.emergency-call{border-left:4px solid #a84650;background:#fcf1f2;padding:.55rem .75rem;break-inside:avoid}
 .helicobacter-visual{white-space:normal}.helicobacter-visual figure{margin-top:.5rem}.helicobacter-visual h3{margin-bottom:.5rem}
-.gastric-photo-comparison{white-space:normal}.gastric-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.gastric-photo-grid figure{margin:0;border:1px solid #d6e3da;border-radius:.6rem;overflow:hidden;background:#f5f8f5;break-inside:avoid}.gastric-photo-grid figcaption{padding:.65rem}.gastric-photo-grid p{margin:.3rem 0 0}.gastric-normal,.gastric-single{width:100%;aspect-ratio:550/490;position:relative;overflow:hidden;background:#fff}.gastric-normal img{position:absolute;width:308.77%;max-width:none;height:auto;left:-3.02%;top:-3.39%}.gastric-single img{display:block;width:100%;height:100%;object-fit:contain}.gastric-credit{font-size:.85rem}@media print{.gastric-photo-grid{max-width:145mm}}
-.kimura-gallery{margin:1rem 0}.kimura-gallery img{display:block;width:100%;height:auto;border-radius:.45rem}.kimura-gallery figcaption{font-size:.85rem;margin-top:.4rem}.kimura-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.kimura-types ul{list-style:none;margin:0;padding:0}.kimura-types li{padding:.55rem .65rem;margin:.35rem 0;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}.kimura-types h4{margin:.3rem 0}.kimura-types p{margin:.15rem 0 0}@media(max-width:32rem){.kimura-types{grid-template-columns:1fr}}@media print{.kimura-gallery{break-inside:avoid}.kimura-gallery img{max-height:100mm;object-fit:contain}}
+.gastric-photo-comparison{white-space:normal}
+.gastric-stage-gallery{margin:1rem 0}.gastric-stage-gallery img{display:block;width:100%;height:auto;border-radius:.45rem}.gastric-stage-gallery figcaption{font-size:.85rem;margin-top:.4rem}.kimura-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.kimura-types ul{list-style:none;margin:0;padding:0}.kimura-types li{padding:.55rem .65rem;margin:.35rem 0;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}.kimura-types h4{margin:.3rem 0}.kimura-types p{margin:.15rem 0 0}@media(max-width:32rem){.kimura-types{grid-template-columns:1fr}}@media print{.gastric-stage-gallery{break-inside:avoid}.gastric-stage-gallery img{max-height:100mm;object-fit:contain}}
 .diet-comparison table{table-layout:fixed;min-width:0;line-height:1.45}.diet-comparison th:first-child{width:19%}.diet-comparison td:nth-child(2){white-space:normal}.diet-comparison th,.diet-comparison td{padding:.45rem .55rem;overflow-wrap:break-word}@media(max-width:36rem){.diet-comparison th,.diet-comparison td{font-size:.86rem;padding:.38rem .35rem}}
+.metaplasia-grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;list-style:none;padding:0}.metaplasia-grades li{border:1px solid #d6e3da;border-radius:.45rem;padding:.55rem .65rem;break-inside:avoid}.metaplasia-grades p{margin:.25rem 0 0}@media(max-width:35rem){.metaplasia-grades{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -709,7 +710,7 @@ main{width:100%;padding:0}
  <section class="gastric-photo-comparison">
   <h3>기무라–다케모토 분류를 실제 내시경 사진으로 보기</h3>
   <p>이 분류는 위 점막이 위축된 <strong>범위</strong>를 여섯 유형으로 나눕니다. 사진 속 <strong>점선은 위축된 점막과 주변 점막이 만나는 경계</strong>입니다.</p>
-  <figure class="kimura-gallery">
+  <figure class="gastric-stage-gallery">
    <a href="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/88e6/7015719/9b1837bd123e/WJG-26-466-g001.jpg" target="_blank" rel="noopener noreferrer" aria-label="기무라–다케모토 내시경 사진 원본 확대">
     <img src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/88e6/7015719/9b1837bd123e/WJG-26-466-g001.jpg" width="796" height="472" alt="기무라–다케모토 위축성 위염 실제 내시경 사진 6장. 위쪽 A, B, C는 C-1, C-2, C-3이며 아래쪽 D, E, F는 O-1, O-2, O-3입니다. 각 사진에 위축 경계가 점선으로 표시되어 있습니다.">
    </a>
@@ -722,15 +723,28 @@ main{width:100%;padding:0}
   <p>각 사진은 유형별 예시입니다. 내시경 결과에 C-2나 O-2처럼 적혀 있다면, 진료 때 위축 범위와 장상피화생·헬리코박터 검사 결과를 함께 확인하세요.</p>
  </section>
 </template>
-<template id="gastric-photo-intestinal-metaplasia"><section class="gastric-photo-comparison">
-<h3>실제 내시경 사진으로 비교하기</h3>
-<div class="gastric-photo-grid">
-<figure><div class="gastric-normal"><img src="https://mdpi-res.com/cancers/cancers-18-01846/article_deploy/html/images/cancers-18-01846-g002.png" alt="정상 위 몸통 점막의 백색광 내시경 사진" width="2254" height="3270"></div><figcaption><strong>정상 위 점막</strong><p>위 몸통 점막이 비교적 고른 분홍빛을 띱니다.</p></figcaption></figure>
-<figure><div class="gastric-single"><img src="https://mdpi-res.com/cancers/cancers-13-06242/article_deploy/html/images/cancers-13-06242-g005-550.jpg" alt="장상피화생의 백색광 내시경 사진" width="550" height="490"></div><figcaption><strong>장상피화생</strong><p>작은 회백색 반점이 약간 도드라지고 주변 점막이 얼룩덜룩해 보일 수 있습니다. 변화가 미세하면 일반 내시경에서는 잘 보이지 않을 수 있습니다.</p></figcaption></figure>
-</div>
-<p>서로 다른 검사에서 찍은 예시입니다. 조명과 촬영 위치에 따라 다르게 보일 수 있습니다. 의료진은 전체 내시경 소견을 살피고 필요한 경우 조직검사로 확인합니다.</p>
-<p class="gastric-credit">사진 출처 · <a href="https://www.mdpi.com/2072-6694/18/11/1846">Banks와 Graham, Cancers (2026), 그림 2 Ai 발췌</a> · <a href="https://www.mdpi.com/2072-6694/13/24/6242">Kohoutova 등, Cancers (2021), 그림 5</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
-</section></template>
+<template id="gastric-photo-intestinal-metaplasia">
+ <section class="gastric-photo-comparison">
+  <h3>장상피화생의 범위를 실제 내시경 사진으로 보기</h3>
+  <p>내시경에서는 위 점막에서 장상피화생이 의심되는 부분이 <strong>얼마나 넓게 보이는지</strong> 살핍니다. 아래 사진은 좁은 파장의 빛을 써서 점막 무늬를 자세히 보는 특수 내시경(NBI) 사진입니다.</p>
+  <figure class="gastric-stage-gallery">
+   <a href="https://mdpi-res.com/diagnostics/diagnostics-12-03012/article_deploy/html/images/diagnostics-12-03012-g001.png" target="_blank" rel="noopener noreferrer" aria-label="장상피화생 내시경 사진 원본 확대">
+    <img src="https://mdpi-res.com/diagnostics/diagnostics-12-03012/article_deploy/html/images/diagnostics-12-03012-g001.png" alt="NBI 내시경 사진 6장. 위 줄 왼쪽부터 a 정상 점막, b 국소 장상피화생, c 넓게 보이는 장상피화생. 아래 줄 d, e, f는 각각에 해당하는 확대 내시경 예시입니다.">
+   </a>
+   <figcaption>위 줄(a~c)은 확대하지 않은 사진이고, 아래 줄(d~f)은 확대 내시경 예시입니다. <a href="https://www.mdpi.com/2075-4418/12/12/3012">Kawamura 등, <em>Diagnostics</em> (2022), 그림 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+  </figure>
+  <h4>내시경에서 본 한 부위의 범위</h4>
+  <ul class="metaplasia-grades">
+   <li><strong>0점 · 보이지 않음 (a, d)</strong><p>해당 부위에서 장상피화생을 시사하는 변화가 보이지 않습니다.</p></li>
+   <li><strong>1점 · 국소 범위 (b, e)</strong><p>의심되는 변화가 해당 부위 점막의 30% 이하에 보입니다.</p></li>
+   <li><strong>2점 · 넓은 범위 (c, f)</strong><p>의심되는 변화가 해당 부위 점막의 30%를 넘게 보입니다.</p></li>
+  </ul>
+  <h4>검사 결과에 적힌 점수는 어떻게 읽나요?</h4>
+  <p><strong>EGGIM</strong>은 내시경에서 위 아래쪽(전정부), 위가 꺾이는 부위(위각), 위 몸통(체부)의 다섯 지점을 각각 평가한 점수를 더해 0~10점으로 나타냅니다. 위 사진의 0·1·2점은 <strong>한 부위의 범위</strong>를 보여주는 예시입니다.</p>
+  <p><strong>OLGIM</strong>은 여러 부위의 조직검사를 바탕으로 범위를 평가하는 분류입니다. 추적 검사 시기는 장상피화생이 어디까지 보이는지, 조직검사 결과, 위암 가족력, 헬리코박터 감염 여부를 함께 보고 정합니다.</p>
+  <p><a href="https://pubmed.ncbi.nlm.nih.gov/40112834/">장상피화생 내시경 평가 지침(MAPS III)</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10070048/">국내 위염 진료지침</a></p>
+ </section>
+</template>
 <template id="helicobacter-illustrations">
  <section class="helicobacter-visual">
   <h3>헬리코박터는 위 어디에 있나요?</h3>
