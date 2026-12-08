@@ -62,6 +62,8 @@ main{width:100%;padding:0}
 .serotype-comparison{white-space:normal;margin-top:1.5rem}.serotype-comparison h3,.serotype-comparison h4{margin:1rem 0 .5rem}.serotype-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.6rem}.serotype-group{border:1px solid #a7bab5;padding:.65rem;border-radius:.6rem}.serotype-group h4{margin:0 0 .45rem}.serotype-group ul{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:0;gap:.3rem}.serotype-group li{border:1px solid #a7bab5;border-radius:.35rem;padding:.1rem .38rem;background:#edf6f2}.serotype-bars{list-style:none;padding:0}.serotype-bars li{display:grid;grid-template-columns:5rem minmax(2rem,1fr) minmax(7rem, 40%);align-items:center;gap:.4rem;margin:.4rem 0}.serotype-track{display:block;background:#e1e9e7;height:.65rem;border-radius:.25rem}.serotype-track>span{display:block;height:100%;background:#227563;border-radius:inherit}@media print{.serotype-track,.serotype-track>span{print-color-adjust:exact;-webkit-print-color-adjust:exact}.serotype-group,.serotype-bars li{break-inside:avoid}}
 .glucose-video{display:block;width:100%;max-width:36rem;aspect-ratio:16/9;border:0;border-radius:.55rem;background:#f5f8f5}@media print{.glucose-video{display:none}}
 .injection-comparison{overflow-x:auto;margin:1rem 0}.injection-comparison table{width:100%;min-width:29rem;border-collapse:collapse;font-size:.95rem}.injection-comparison caption{text-align:left;font-size:1.15rem;font-weight:750;margin-bottom:.5rem}.injection-comparison th,.injection-comparison td{border:1px solid #cbdcd3;padding:.55rem .65rem;text-align:left;vertical-align:top}.injection-comparison thead th{background:#e4f0e8}.injection-comparison tbody th{background:#f3f8f5}.injection-comparison tbody th span{font-size:.85rem;font-weight:400}.injection-comparison td:nth-child(2){white-space:nowrap}@media print{.injection-comparison{overflow:visible}.injection-comparison table{min-width:0}.injection-comparison tr{break-inside:avoid}}
+.injection-media{white-space:normal;margin-bottom:1rem}.injection-media figure{margin:0}.injection-media img{display:block;width:auto;max-width:100%;max-height:15rem;object-fit:contain}.injection-media figcaption{font-size:.85rem;margin-top:.35rem}.injection-media p{margin:.55rem 0}@media print{.injection-media figure{break-inside:avoid}}
+.artery-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;gap:.75rem;padding:0}.artery-stages li{padding:.8rem;border:1px solid #d6e3da;border-radius:.6rem;background:#fcf8f7;break-inside:avoid}.artery-stages svg{display:block;width:100%;max-width:14rem;margin:0 auto .5rem}.artery-stages p{margin:.35rem 0 0}@media(max-width:36rem){.artery-stages{grid-template-columns:1fr}}@media print{.artery-stages{grid-template-columns:repeat(2,minmax(0,1fr));print-color-adjust:exact}}
 </style>
 </head>
 <body>
@@ -93,6 +95,25 @@ main{width:100%;padding:0}
  <div class="shell panels">
   <section id="panel-diet" aria-labelledby="diet-title">
    <h2 id="diet-title">식단</h2>
+   <details id="diet-patterns" open>
+    <summary>지중해식과 저탄수화물·고지방식 비교</summary>
+    <div class="guide-body">
+     <div class="injection-comparison" role="region" aria-label="지중해식과 저탄수화물·고지방식 비교표" tabindex="0">
+      <table><caption>체중 관리를 위한 두 가지 식사 방식</caption>
+       <thead><tr><th scope="col">비교 항목</th><th scope="col">지중해식</th><th scope="col">저탄수화물·고지방식(LCHF)</th></tr></thead>
+       <tbody>
+        <tr><th scope="row">어떻게 먹나요?</th><td>채소, 통곡물, 콩, 과일, 견과류를 먹고, 생선과 올리브유 같은 불포화지방을 활용합니다. 가공육과 단 음료는 줄입니다.</td><td>밥·빵·면과 단 음료의 양을 줄이고 식사에서 지방의 비중을 높입니다. 탄수화물을 매우 엄격히 제한하는 방식은 케토제닉 식단이라고 합니다.</td></tr>
+        <tr><th scope="row">장점</th><td>식이섬유를 챙기기 쉽고, 심혈관 위험이 높은 성인을 대상으로 한 연구에서 심혈관질환 예방에 도움이 됐습니다.</td><td>일부 성인에서 단기간 체중과 중성지방, 제2형 당뇨병의 혈당 개선에 도움이 될 수 있습니다.</td></tr>
+        <tr><th scope="row">단점과 주의점</th><td>기름과 견과류를 많이 먹으면 섭취 열량이 늘 수 있습니다. 외식할 때는 채소·생선 선택이나 소스 양을 조절하기 어려울 수 있습니다.</td><td>장기간 유지가 어렵고, 장기 감량에서 다른 식사법보다 우월하다는 근거는 제한적입니다. 통곡물·과일을 많이 줄이면 식이섬유가 부족해질 수 있고, 버터·삼겹살 등 포화지방을 많이 먹으면 LDL이 오를 수 있습니다.</td></tr>
+        <tr><th scope="row">한국식 한 끼</th><td>잡곡밥 + 고등어구이 + 채소·콩 샐러드에 올리브유를 조금 곁들이기</td><td>평소보다 밥을 적게 담고, 두부·달걀과 채소를 충분히 곁들인 뒤 들기름을 조금 더하기</td></tr>
+       </tbody>
+      </table>
+     </div>
+     <p>체중을 줄이는 데는 전체 섭취량과 오래 이어갈 수 있는지가 중요합니다. LCHF를 선택한다면 단 음료와 정제 탄수화물부터 줄이고, 지방은 견과류·들기름·생선 등 불포화지방이 많은 식품을 고르세요.</p>
+     <p>인슐린이나 설포닐우레아를 사용하면 탄수화물을 갑자기 줄일 때 저혈당 위험이 있습니다. SGLT2 억제제를 복용하는 분은 케토산증 위험 때문에 케토제닉 식단을 피하고 식단 변경 전에 진료팀과 상의하세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6547">질병관리청 체중조절 식사 안내</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/29897866/">지중해식 심혈관 연구</a> · <a href="https://www.bmj.com/content/372/bmj.m4743">저탄수화물식 연구 종합</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12690188/">당뇨병 영양 치료 지침</a></p>
+    </div>
+   </details>
    <details id="meal-guide">
     <summary>체중 관리를 위한 한 끼 식사 안내</summary>
     <div class="guide-body">
@@ -118,7 +139,39 @@ main{width:100%;padding:0}
   </section>
   <section id="panel-exercise" aria-labelledby="exercise-title" hidden>
    <h2 id="exercise-title">운동</h2>
-   <div id="exercise-guides"></div>
+
+   <nav class="condition-nav" aria-label="운동 종류">
+    <a href="/#exercise-aerobic" data-topic="exercise-aerobic" data-topic-group="exercise">유산소 운동</a>
+    <a href="/#exercise-strength" data-topic="exercise-strength" data-topic-group="exercise">근력운동</a>
+   </nav>
+   <details id="topic-exercise-aerobic" hidden open>
+    <summary>유산소 운동</summary>
+    <div class="guide-body">
+     <h3>말하기로 강도를 확인하세요</h3>
+     <ul>
+      <li><strong>낮은 강도 · 대화가 편안해요</strong><br>평지에서 천천히 걷거나 실내 자전거를 가볍게 타세요. 처음이라면 한 번에 5~10분부터 시작합니다.</li>
+      <li><strong>중간 강도 · 말은 할 수 있지만 노래는 어려워요</strong><br>빠르게 걷기, 자전거 타기, 물속 걷기 중 하나를 고르세요. 익숙해지면 한 번에 20~30분까지 늘려 보세요.</li>
+      <li><strong>높은 강도 · 숨을 고르지 않으면 몇 마디 하기도 어려워요</strong><br>중강도 운동에 익숙하다면 짧게 조깅하거나 자전거를 빠르게 타고, 사이에 천천히 움직이며 쉬세요.</li>
+     </ul>
+     <p>성인은 일주일에 중강도 150분 또는 고강도 75분을 목표로 삼을 수 있습니다. 운동을 쉬어 왔다면 가능한 시간부터 시작하세요. 흉통, 어지럼, 평소와 다른 숨참이 생기면 운동을 멈추세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6251">질병관리청 성인 신체활동 안내</a></p>
+    </div>
+   </details>
+   <div id="exercise-aerobic-guides"></div>
+   <details id="topic-exercise-strength" hidden open>
+    <summary>근력운동</summary>
+    <div class="guide-body">
+     <h3>자세를 유지할 수 있는 강도로 운동하세요</h3>
+     <ul>
+      <li><strong>낮은 강도 · 반복을 마쳐도 여유가 있어요</strong><br>높은 의자에서 천천히 일어나기, 벽 밀기, 의자를 잡고 뒤꿈치 들기. 동작마다 6~10회씩 1세트부터 시작하세요.</li>
+      <li><strong>중간 강도 · 마지막 몇 번이 힘들지만 자세를 유지할 수 있어요</strong><br>의자에 앉았다 일어서기, 안정된 탁자에 손을 짚고 팔굽혀펴기, 밴드 당기기. 동작마다 8~12회씩 1~2세트 해 보세요.</li>
+      <li><strong>높은 강도 · 자세를 지키면서 끝에 1~2회 더 할 여유가 있어요</strong><br>동작이 익숙하면 아령을 들고 의자 스쿼트, 아령 당기기, 지지대를 잡고 스플릿 스쿼트를 해 보세요. 8~12회씩 2~3세트를 예시로 삼고, 무게와 반복 횟수를 한꺼번에 늘리지 마세요.</li>
+     </ul>
+     <p>다리·엉덩이·등·가슴·팔 등 큰 근육을 주 2회 이상 운동하세요. 힘을 줄 때 숨을 내쉬고, 같은 근육은 하루 쉬고 다시 운동하세요. 날카로운 관절 통증이 생기는 동작은 멈추세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6251">질병관리청 성인 신체활동 안내</a></p>
+    </div>
+   </details>
+   <div id="exercise-strength-guides"></div>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
   </section>
   <section id="panel-injection" aria-labelledby="injection-title" hidden>
@@ -385,7 +438,24 @@ main{width:100%;padding:0}
    <details id="topic-dyslipidemia-followup" hidden open>
     <summary>합병증과 정기검사</summary>
     <div class="guide-body">
-     <p>LDL이 높으면 혈관에 지방이 쌓여 심근경색이나 뇌경색 위험이 커질 수 있습니다. 중성지방이 매우 높으면 급성 췌장염 위험도 높아집니다.</p>
+     <h3>LDL이 높을 때 혈관에서 일어나는 변화</h3>
+     <p>동맥을 옆에서 잘라 본 그림입니다. 연분홍은 혈관벽, 노란색은 쌓인 지방과 플라크, 자주색은 혈전입니다. 화살표는 혈액이 흐르는 방향입니다.</p>
+     <ol class="artery-stages">
+      <li><svg aria-hidden="true" viewBox="0 0 165 86"><rect x="4" y="12" width="157" height="62" rx="13" fill="#f3c6cb" stroke="#a95b63" stroke-width="2"/><rect x="5" y="23" width="155" height="40" rx="3" fill="#fff3f2"/><path d="M15 43h132m-8-6 8 6-8 6" fill="none" stroke="#b84654" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>1. 혈액이 지나갈 공간이 넓어요</strong><p>혈관 안쪽 표면이 매끄럽고 혈액이 원활하게 흐릅니다.</p></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 165 86"><rect x="4" y="12" width="157" height="62" rx="13" fill="#f3c6cb" stroke="#a95b63" stroke-width="2"/><rect x="5" y="23" width="155" height="40" rx="3" fill="#fff3f2"/><path d="M35 24h86" stroke="#db9519" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/><path d="M15 43h132m-8-6 8 6-8 6" fill="none" stroke="#b84654" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>2. LDL이 혈관벽 안으로 들어가요</strong><p>LDL이 높은 상태가 오래 지속되면 일부 LDL이 동맥벽 안에 남습니다. 면역세포가 모여 염증이 생기고 지방이 쌓이기 시작합니다.</p></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 165 86"><rect x="4" y="12" width="157" height="62" rx="13" fill="#f3c6cb" stroke="#a95b63" stroke-width="2"/><rect x="5" y="23" width="155" height="40" rx="3" fill="#fff3f2"/><path d="M26 22H137Q116 27 101 43Q81 56 61 43Q47 29 26 22" fill="#f2bf55" stroke="#a76a14" stroke-width="2"/><path d="M14 53h40m-8-6 8 6-8 6M111 51h39m-8-6 8 6-8 6" fill="none" stroke="#b84654" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>3. 플라크가 자라 혈관이 좁아져요</strong><p>지방과 염증세포가 쌓인 덩어리인 플라크가 커지면 혈액이 지나갈 공간이 줄어듭니다. 초기에는 증상이 없을 수 있고, 좁아지면 운동할 때 가슴이나 다리가 아플 수 있습니다.</p></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 165 86"><rect x="4" y="12" width="157" height="62" rx="13" fill="#f3c6cb" stroke="#a95b63" stroke-width="2"/><rect x="5" y="23" width="155" height="40" rx="3" fill="#fff3f2"/><path d="M26 22H137Q116 27 101 43Q81 56 61 43Q47 29 26 22" fill="#f2bf55" stroke="#a76a14" stroke-width="2"/><path d="M64 44Q59 51 69 58Q65 68 77 69Q86 76 95 66Q110 66 105 55Q111 48 99 44Q90 51 84 38Q77 49 64 44Z" fill="#8d2341" stroke="#62172c" stroke-width="2"/><path d="M13 51h35m-8-6 8 6-8 6" fill="none" stroke="#b84654" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>4. 혈전이 혈류를 막을 수 있어요</strong><p>플라크 표면이 손상되면 그 위에 혈전이 생길 수 있습니다. 혈전이 혈관을 막으면 산소 공급이 갑자기 줄어 심근경색이나 뇌경색이 생길 수 있습니다.</p></div></li>
+     </ol>
+     <h3>어느 혈관이 좁아지거나 막혔나요?</h3>
+     <ul>
+      <li><strong>심장</strong> · 관상동맥이 좁아지면 걸을 때 가슴이 조일 수 있고, 갑자기 막히면 심근경색이 생길 수 있습니다.</li>
+      <li><strong>뇌</strong> · 뇌에 피를 보내는 동맥이 막히면 뇌경색이 생길 수 있습니다. 갑자기 한쪽 얼굴이나 팔다리에 힘이 빠지거나 말이 어눌해지는 것이 대표 증상입니다.</li>
+      <li><strong>다리</strong> · 다리 동맥이 좁아지면 걸을 때 종아리가 아프고 쉬면 나아질 수 있습니다. 발의 상처가 잘 낫지 않을 수도 있습니다.</li>
+     </ul>
+     <p><strong>갑작스러운 가슴 압박감·호흡곤란, 한쪽 마비, 말이 어눌해지는 증상이 나타나면 즉시 119에 연락하세요.</strong></p>
+     <p>LDL을 낮추고 혈압·혈당을 관리하고 금연하면 이런 합병증의 위험을 줄일 수 있습니다. <a href="/#dyslipidemia-medicine">콜레스테롤약의 효과와 안전성 보기</a></p>
+     <p>중성지방이 매우 높으면 급성 췌장염 위험도 높아집니다.</p>
+     <p><a href="https://www.nhlbi.nih.gov/health/atherosclerosis/living-with">미국 국립심장·폐·혈액연구소 동맥경화 안내</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?cntnts_sn=176">질병관리청 심뇌혈관질환 안내</a></p>
      <p>약을 시작하거나 변경한 뒤에는 혈액검사로 치료 효과를 확인합니다. 다음 검사 날짜와 금식이 필요한지 미리 확인하세요.</p>
      <p>다음 지질검사일 ______   금식 안내 ____________________</p>
      <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6715" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
@@ -607,6 +677,39 @@ main{width:100%;padding:0}
 <li><strong>35B</strong><span class="serotype-track" aria-hidden="true"><span style="width:38.666666666666664%"></span></span><span>5.8% · 캡박시브</span></li>
 <li><strong>11A</strong><span class="serotype-track" aria-hidden="true"><span style="width:34%"></span></span><span>5.1% · 둘 다</span></li></ul>
 <p><a href="https://pubmed.ncbi.nlm.nih.gov/36045056/">2017~2019년 국내 다기관 연구</a></p><h3>내 접종 일정 확인하기</h3><p>대한감염학회는 65세 이상 및 위험요인이 있는 19~64세 성인에게 접종 이력에 따라 PCV20 1회, PCV21 1회 또는 PCV15와 PPSV23을 순서대로 접종하는 선택지를 제시합니다. 국가예방접종사업의 65세 이상 지원 백신은 PPSV23입니다. 접종 후 팔 통증, 피로, 근육통 등이 생길 수 있습니다.</p><p><a href="https://m.icjournal.org/search.php?code=0086IC&amp;id=10.3947%2Fic.2026.0063&amp;vmode=FULL&amp;where=aview">대한감염학회 성인 접종 지침</a> · <a href="https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=135&amp;menuLv=1">질병관리청 국가예방접종 안내</a></p></section></template>
+<template id="injection-media-wegovy">
+ <section class="injection-media">
+  <h3>주사기 사진과 사용법 영상</h3>
+  <figure><img src="https://img.etoday.co.kr/pto_db/2023/09/20230905150423_1924140_1200_900.jpg" alt="위고비 프리필드펜 제품 사진" loading="lazy">
+   <figcaption>위고비 프리필드펜 · <a href="https://www.etoday.co.kr/news/view/2281403" target="_blank" rel="noopener noreferrer">사진 출처 이투데이</a></figcaption>
+  </figure>
+  <p>사진은 해외 포장의 용량 조절식 펜 예시입니다. 받은 펜의 제품명과 용량은 처방전에서 확인하세요.</p>
+
+  <p><a href="https://www.novonordisk.co.kr/patient/how-to-use-injectables-for-obesity-products.html" target="_blank" rel="noopener noreferrer">노보 노디스크 공식 사용법 영상 보기</a></p>
+ </section>
+</template>
+<template id="injection-media-mounjaro">
+ <section class="injection-media">
+  <h3>주사기 사진과 사용법 영상</h3>
+  <figure><img src="https://dimg.donga.com/wps/NEWS/IMAGE/2025/09/16/132400135.1.jpg" alt="마운자로 1회용 프리필드펜주 제품 사진" loading="lazy">
+   <figcaption>마운자로 1회용 프리필드펜주 · <a href="https://www.donga.com/news/Society/article/all/20250916/132400134/1" target="_blank" rel="noopener noreferrer">사진 출처 동아일보</a></figcaption>
+  </figure>
+  <p>사진과 영상은 1회용 프리필드펜에 해당합니다. 퀵펜이나 바이알을 받았다면 해당 제품의 설명서를 따르세요.</p>
+  <iframe class="glucose-video" src="https://delivery-p137454-e1438138.adobeaemcloud.com/adobe/assets/urn:aaid:aem:b5201b5f-d845-4bde-af6c-5a8cf8ab8fd3/play?assetname=kr-mounjaro-injection-guide-2-v1.mp4" title="마운자로 1회용 프리필드펜주 사용법 영상" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <p><a href="https://www.lilly.com/kr/medicines/current/video-mounjaro" target="_blank" rel="noopener noreferrer">한국릴리 영상 전체 보기</a></p>
+ </section>
+</template>
+<template id="injection-media-epe">
+ <section class="injection-media">
+  <h3>주사기 사진과 사용법 영상</h3>
+  <figure><img src="https://common.hanmi.co.kr/upfile/ces/product/a2966dad-0026-4ec0-9494-6a546e18aa95.jpg" alt="에페오토인젝터주 제품 사진" loading="lazy">
+   <figcaption>에페오토인젝터주 · <a href="https://www.hanmi.co.kr/business/product/finder/detail-8044.hm?prodSeq=8044" target="_blank" rel="noopener noreferrer">사진 출처 한미약품</a></figcaption>
+  </figure>
+  <p>일회용 자동주사기입니다. 처음 사용하기 전에 의료진에게 사용 교육을 받으세요.</p>
+  <iframe class="glucose-video" src="https://media.hanmi.co.kr/hvp/player.php?ucc_=9afaad0a&amp;9afaad0a&amp;v=3" title="에페오토인젝터주 사용법 영상" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <p><a href="https://media.hanmi.co.kr/hvp/player.php?ucc_=9afaad0a&amp;9afaad0a&amp;v=3" target="_blank" rel="noopener noreferrer">한미약품 사용법 영상 열기</a></p>
+ </section>
+</template>
 <footer class="shell site-footer"><span>백세내과의원</span><a href="/research" id="research-link">논문 요약</a></footer>
 <article id="print-material"></article>
 <script>
@@ -958,6 +1061,10 @@ for (const [topic, products] of productGuides) {
    const comparison = document.getElementById('pneumococcal-comparison');
    guide.querySelector('.content').append(comparison.content.cloneNode(true));
   }
+  if (topic === 'injection') {
+   const media = document.getElementById('injection-media-' + product.id);
+   if (media) guide.querySelector('.content').prepend(media.content.cloneNode(true));
+  }
   guide.hidden = true;
   overview.before(guide);
   productRoutes.set(route, { topic, guide, itemLink });
@@ -991,6 +1098,10 @@ function showSection() {
   document.getElementById('topic-' + link.dataset.topic).hidden = !active || Boolean(product);
  }
  document.getElementById('weight-injection-guide').hidden = product?.topic === 'injection';
+ for (const guide of document.querySelectorAll('[data-exercise-topic]')) {
+  guide.hidden = guide.dataset.exerciseTopic !== selectedTopic;
+  if (!guide.hidden) guide.querySelector('details').open = true;
+ }
  const showDiet = selected === 'diet' || selected === 'exercise' || selected === 'injection';
  dietNav.hidden = !showDiet;
  for (const link of sectionLinks) {
@@ -1141,16 +1252,16 @@ async function downloadMaterial(title, body) {
   const href = ref.getAttribute('href');
   ref.replaceWith(document.createTextNode(ref.textContent + ' (' + href + ')'));
  }
- const comparison = printable.querySelector('.injection-comparison');
- if (comparison) {
+ for (const comparison of printable.querySelectorAll('.injection-comparison')) {
   const table = comparison.querySelector('table');
+  const columns = Array.from(table.tHead.rows[0].cells, cell => cell.textContent);
   const heading = element('h3', table.caption.textContent);
   const rows = Array.from(table.tBodies[0].rows, row => {
    const cells = Array.from(row.cells, cell => {
     for (const lineBreak of cell.querySelectorAll('br')) lineBreak.replaceWith(' · ');
     return cell.textContent.trim();
    });
-   return element('p', [cells[0], cells[1], '감량 ' + cells[2], '부작용 ' + cells[3]].join(' / '));
+   return element('p', [cells[0], ...cells.slice(1).map((cell, index) => columns[index + 1] + ' · ' + cell)].join(' / '));
   });
   comparison.replaceWith(heading, ...rows);
  }
@@ -1201,6 +1312,9 @@ const colonoscopy = document.querySelector('#panel-colonoscopy details');
 const colonoscopyBody = colonoscopy.querySelector('.guide-body');
 colonoscopy.append(materialActions(colonoscopy.querySelector('summary').textContent, colonoscopyBody));
 
+const dietPatterns = document.getElementById('diet-patterns');
+dietPatterns.append(materialActions(dietPatterns.querySelector('summary').textContent, dietPatterns.querySelector('.guide-body')));
+
 const mealGuide = document.getElementById('meal-guide');
 mealGuide.append(materialActions(
  mealGuide.querySelector('summary').textContent,
@@ -1222,7 +1336,15 @@ for (const topic of topicLinks) {
 const exerciseGuides = [/* PUBLIC_EXERCISE_GUIDES */];
 const exerciseGuideIds = new Set(exerciseGuides.map(item => item.id));
 if (!research) {
- document.getElementById('exercise-guides').append(...exerciseGuides.map(article));
+ for (const item of exerciseGuides) {
+  const type = item.id === 'clinic-education-strength' ? 'strength' : 'aerobic';
+  const container = document.getElementById('exercise-' + type + '-guides');
+  container.dataset.exerciseTopic = 'exercise-' + type;
+  container.hidden = type !== (location.hash === '#exercise-strength' ? 'strength' : 'aerobic');
+  const guide = article(item);
+  guide.open = true;
+  container.append(guide);
+ }
 }
 
 async function load() {
