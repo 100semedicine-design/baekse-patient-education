@@ -1,7 +1,7 @@
 import { clinicMaterials } from './clinic-materials.js';
 const clinicById = new Map(clinicMaterials.map(item => [item.id, item]));
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
-const publicCategories = ['식단', '운동', '논문'];
+const publicCategories = ['식단', '운동', '논문', '고혈압', '당뇨', '고지혈증'];
 function isReviewer(req, env){
  const email=req.headers.get('oai-authenticated-user-email');
  return Boolean(req.headers.get('oai-authenticated-user-id') && email && env.LIBRARY_REVIEWER_EMAIL &&
@@ -68,7 +68,7 @@ export async function api(req,env){
    }
    const itemKey=base+'items/'+id,item=await readObject(env.BUCKET,itemKey);
    if(!item||item.status!=='사용 가능'||!item.reviewVersion||!publicCategories.includes(item.category))
-     return json({error:'식단·운동·논문 자료를 사용 가능 상태로 저장한 뒤 공개할 수 있습니다.'},400);
+     return json({error:'공개 가능한 분류의 자료를 사용 가능 상태로 저장한 뒤 공개할 수 있습니다.'},400);
    await env.BUCKET.put(key,JSON.stringify({itemKey,reviewVersion:item.reviewVersion}));
    return json({ok:true});
  }
@@ -77,7 +77,7 @@ export async function api(req,env){
  if(p==='/api/items'&&req.method==='POST'){
  if(Number(req.headers.get('content-length'))>16*1024*1024)return json({error:'첨부파일은 15MB 이하로 등록해 주세요.'},413);
  const form=await req.formData(),raw=form.get('item');if(typeof raw!=='string'||raw.length>150000)return json({error:'자료가 너무 큽니다.'},400);
- const x=JSON.parse(raw);if(!x.title?.trim()||x.title.length>150||!['식단','운동','논문','생활습관','기타'].includes(x.category)||!['검토 전','사용 가능'].includes(x.status))return json({error:'제목과 분류를 확인해 주세요.'},400);
+ const x=JSON.parse(raw);if(!x.title?.trim()||x.title.length>150||![...publicCategories,'생활습관','기타'].includes(x.category)||!['검토 전','사용 가능'].includes(x.status))return json({error:'제목과 분류를 확인해 주세요.'},400);
  if(x.url&&!/^https?:\/\//i.test(x.url))return json({error:'http 또는 https 링크만 등록할 수 있습니다.'},400);
  const id=x.id&&/^[a-zA-Z0-9-]+$/.test(x.id)?x.id:crypto.randomUUID();const prior=await env.BUCKET.get(base+'items/'+id),old=prior?await prior.json():clinicById.get(id)||{};
  const item={id,title:x.title.trim(),category:x.category,status:x.status,content:String(x.content||'').slice(0,100000),url:String(x.url||'').slice(0,3000),tags:String(x.tags||'').slice(0,500),favorite:!!x.favorite,updated:new Date().toISOString(),created:old.created||new Date().toISOString(),file:old.file||null,fileName:old.fileName||null};

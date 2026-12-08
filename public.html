@@ -11,8 +11,8 @@
 .site-header{position:sticky;top:0;z-index:2;width:100%;padding:0;display:block;background:#fff}
 .brand-row{display:flex;align-items:center;min-height:3.25rem}
 .brand{font-size:1.125rem;font-weight:750;color:inherit;text-decoration:none}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem}
-.tabs a{display:grid;place-items:center;min-height:3rem;padding:.3rem .2rem;border-radius:0;border-bottom:3px solid transparent;text-align:center;font-weight:650}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(max-content,1fr));gap:.25rem;overflow-x:auto}
+.tabs a{display:grid;place-items:center;min-height:3rem;padding:.3rem .2rem;border-radius:0;border-bottom:3px solid transparent;text-align:center;font-weight:650;white-space:nowrap;padding-inline:.7rem}
 .tabs a:hover,.tabs a[aria-current]{background:#eaf4ed}
 .tabs a[aria-current]{border-bottom-color:#16634f;color:#143f33}
 main{width:100%;padding:0}
@@ -50,6 +50,9 @@ main{width:100%;padding:0}
    <a href="/#diet" data-section="diet">식단</a>
    <a href="/#exercise" data-section="exercise">운동</a>
    <a href="/#colonoscopy" data-section="colonoscopy">검사 후 안내</a>
+   <a href="/#hypertension" data-section="hypertension">고혈압</a>
+   <a href="/#diabetes" data-section="diabetes">당뇨</a>
+   <a href="/#dyslipidemia" data-section="dyslipidemia">고지혈증</a>
   </nav>
  </div>
 </header>
@@ -75,6 +78,18 @@ main{width:100%;padding:0}
   <section id="panel-exercise" aria-labelledby="exercise-title" hidden>
    <h2 id="exercise-title">운동</h2>
    <div id="exercise-guides"></div>
+   <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
+  </section>
+  <section id="panel-hypertension" aria-labelledby="hypertension-title" hidden>
+   <h2 id="hypertension-title">고혈압</h2>
+   <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
+  </section>
+  <section id="panel-diabetes" aria-labelledby="diabetes-title" hidden>
+   <h2 id="diabetes-title">당뇨</h2>
+   <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
+  </section>
+  <section id="panel-dyslipidemia" aria-labelledby="dyslipidemia-title" hidden>
+   <h2 id="dyslipidemia-title">고지혈증</h2>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
   </section>
   <section id="panel-research" aria-label="논문 요약" hidden>
@@ -132,7 +147,14 @@ function showSection() {
  const selected = research ? 'research' : sections.has(hash) ? hash : 'diet';
  for (const tab of tabs) {
   const active = selected === tab.dataset.section;
-  if (active) tab.setAttribute('aria-current', 'location');
+  if (active) {
+   tab.setAttribute('aria-current', 'location');
+   const nav = tab.parentElement;
+   const bounds = nav.getBoundingClientRect();
+   const activeBounds = tab.getBoundingClientRect();
+   if (activeBounds.left < bounds.left) nav.scrollLeft += activeBounds.left - bounds.left;
+   else if (activeBounds.right > bounds.right) nav.scrollLeft += activeBounds.right - bounds.right;
+  }
   else tab.removeAttribute('aria-current');
   sections.get(tab.dataset.section).hidden = !active;
  }
@@ -297,7 +319,8 @@ if (!research) {
 async function load() {
  const groups = research
   ? [[researchPanel, '논문']]
-  : [[sections.get('diet'), '식단'], [sections.get('exercise'), '운동']];
+  : tabs.filter(tab => tab.dataset.section !== 'colonoscopy')
+    .map(tab => [sections.get(tab.dataset.section), tab.textContent.trim()]);
  try {
   const response = await fetch('/api/public');
   if (!response.ok) throw Error('Could not load public materials');
