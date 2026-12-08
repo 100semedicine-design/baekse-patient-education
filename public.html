@@ -23,10 +23,6 @@ main{width:100%;padding:0}
 .panels{padding-block:clamp(1.5rem,4vw,2.75rem);min-height:18rem}
 .site-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1rem}
 @media(max-width:360px){.shell{width:calc(100% - 1.25rem)}.tabs a{font-size:.9375rem}}
-.meal-guide{background:#fff;border:1px solid #d6e3da;border-radius:.75rem;margin:0 0 .75rem;padding:1rem}
-.meal-guide h3{margin:0 0 .65rem;font-size:1.125rem}
-.meal-guide a{display:inline-block;background:#16634f;color:#fff;border-radius:.45rem;padding:.55rem .9rem;font-weight:700;text-decoration:none}
-.meal-guide a:hover{background:#104d3e}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
  .material-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
 .material-actions button,.material-actions a{background:#fff;color:#16634f;border:1px solid #16634f;border-radius:.45rem;padding:.5rem .8rem;font:inherit;font-weight:650;cursor:pointer}
@@ -71,13 +67,27 @@ main{width:100%;padding:0}
  <div class="shell panels">
   <section id="panel-diet" aria-labelledby="diet-title">
    <h2 id="diet-title">식단</h2>
-   <article class="meal-guide">
-    <h3>체중 관리를 위한 한 끼 식사 안내</h3>
-    <a href="/materials/weight-management-meal.pdf" target="_blank" rel="noopener">PDF 보기 · 인쇄<span class="visually-hidden"> (새 창)</span></a>
-    <div class="material-actions">
-     <a href="/materials/weight-management-meal.pdf" download="체중 관리를 위한 한 끼 식사 안내.pdf">PDF 다운로드</a>
+   <details id="meal-guide">
+    <summary>체중 관리를 위한 한 끼 식사 안내</summary>
+    <div class="guide-body">
+     <p>오늘 한 끼에 채소, 단백질 반찬, 밥을 함께 담아보세요.</p>
+     <h3>한 끼 식사 비율</h3>
+     <ul>
+      <li><strong>채소 1/2</strong> · 시금치, 양배추, 오이, 버섯</li>
+      <li><strong>단백질 반찬 1/4</strong> · 두부, 달걀, 생선, 닭고기</li>
+      <li><strong>밥 등 1/4</strong> · 밥, 감자, 고구마</li>
+     </ul>
+     <h3>이렇게 차려보세요</h3>
+     <ul>
+      <li><strong>집에서</strong> · 잡곡밥 + 구운 두부 + 시금치나물과 오이</li>
+      <li><strong>편의점에서</strong> · 즉석밥 + 삶은 달걀 + 채소 샐러드</li>
+     </ul>
+     <p>음료는 물이나 무가당 차를 골라보세요.</p>
+     <p>오늘 실천할 한 끼를 골라보세요. 아침, 점심, 저녁 중 한 끼부터 시작해 보세요.</p>
+     <p>의료진에게 식사량이나 식품 선택을 안내받았다면 그 계획을 따르세요.</p>
+     <p>참고 자료 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6694">질병관리청 국가건강정보포털</a> · <a href="https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html">미국 CDC 당뇨병 식사 계획</a></p>
     </div>
-   </article>
+   </details>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
   </section>
   <section id="panel-exercise" aria-labelledby="exercise-title" hidden>
@@ -293,17 +303,24 @@ async function downloadMaterial(title, body) {
  pdf.save(title.replace(/[<>:"/\\|?*]/g, '-') + '.pdf');
 }
 
-function materialActions(title, body) {
+function materialActions(title, body, originalPdf) {
  const actions = element('div');
  actions.className = 'material-actions';
  const print = element('button', '인쇄');
- const download = element('button', 'PDF 다운로드');
+ const download = element(originalPdf ? 'a' : 'button', 'PDF 다운로드');
  const status = element('span');
  status.setAttribute('role', 'status');
- print.type = download.type = 'button';
+ print.type = 'button';
  print.setAttribute('aria-label', title + ' 인쇄');
  download.setAttribute('aria-label', title + ' PDF 다운로드');
  print.addEventListener('click', () => printMaterial(title, body));
+ if (originalPdf) {
+  download.href = originalPdf;
+  download.download = title + '.pdf';
+  actions.append(print, download);
+  return actions;
+ }
+ download.type = 'button';
  download.addEventListener('click', async () => {
   download.disabled = true;
   status.textContent = 'PDF 준비 중…';
@@ -323,6 +340,13 @@ function materialActions(title, body) {
 const colonoscopy = document.querySelector('#panel-colonoscopy details');
 const colonoscopyBody = colonoscopy.querySelector('.guide-body');
 colonoscopy.append(materialActions(colonoscopy.querySelector('summary').textContent, colonoscopyBody));
+
+const mealGuide = document.getElementById('meal-guide');
+mealGuide.append(materialActions(
+ mealGuide.querySelector('summary').textContent,
+ mealGuide.querySelector('.guide-body'),
+ '/materials/weight-management-meal.pdf'
+));
 
 const exerciseGuides = [/* PUBLIC_EXERCISE_GUIDES */];
 const exerciseGuideIds = new Set(exerciseGuides.map(item => item.id));
