@@ -85,6 +85,8 @@ main{width:100%;padding:0}
 .gastric-stage-gallery{margin:1rem 0}.gastric-stage-gallery img{display:block;width:100%;height:auto;border-radius:.45rem}.gastric-stage-gallery figcaption{font-size:.85rem;margin-top:.4rem}.kimura-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.kimura-types ul{list-style:none;margin:0;padding:0}.kimura-types li{padding:.55rem .65rem;margin:.35rem 0;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}.kimura-types h4{margin:.3rem 0}.kimura-types p{margin:.15rem 0 0}@media(max-width:32rem){.kimura-types{grid-template-columns:1fr}}@media print{.gastric-stage-gallery{break-inside:avoid}.gastric-stage-gallery img{max-height:100mm;object-fit:contain}}
 .diet-comparison table{table-layout:fixed;min-width:0;line-height:1.45}.diet-comparison th:first-child{width:19%}.diet-comparison td:nth-child(2){white-space:normal}.diet-comparison th,.diet-comparison td{padding:.45rem .55rem;overflow-wrap:break-word}@media(max-width:36rem){.diet-comparison th,.diet-comparison td{font-size:.86rem;padding:.38rem .35rem}}
 .metaplasia-grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;list-style:none;padding:0}.metaplasia-grades li{border:1px solid #d6e3da;border-radius:.45rem;padding:.55rem .65rem;break-inside:avoid}.metaplasia-grades p{margin:.25rem 0 0}@media(max-width:35rem){.metaplasia-grades{grid-template-columns:1fr}}
+
+.lipid-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.lipid-fields label{display:grid;gap:.3rem}.lipid-form input,.lipid-form select{font:inherit;max-width:100%;min-width:0;padding:.5rem;border:1px solid #9aafa5;border-radius:.4rem;background:white;color:inherit}.lipid-form fieldset{margin:1rem 0;border:1px solid #cbdcd3;border-radius:.5rem;padding:1rem}.lipid-question{display:grid;grid-template-columns:minmax(0,1fr) 7rem;align-items:center;gap:.7rem;margin:.7rem 0}.lipid-result{padding:1rem;background:#eaf4ed;border-left:4px solid #16634f;white-space:pre-line}.lipid-form button{font:inherit;padding:.55rem 1rem;border:1px solid #16634f;color:#16634f;background:white;border-radius:.4rem;cursor:pointer}@media(max-width:30rem){.lipid-fields{grid-template-columns:1fr}.lipid-question{grid-template-columns:1fr}}@media print{.lipid-form{display:none}}
 </style>
 </head>
 <body>
@@ -522,6 +524,7 @@ main{width:100%;padding:0}
   <section id="panel-dyslipidemia" aria-labelledby="dyslipidemia-title" hidden>
    <h2 id="dyslipidemia-title">고지혈증</h2>
    <nav class="condition-nav" aria-label="고지혈증 하위 메뉴">
+<a href="/#dyslipidemia-interview" data-topic="dyslipidemia-interview" data-topic-group="dyslipidemia">문진과 LDL 목표</a>
     <a href="/#dyslipidemia-results" data-topic="dyslipidemia-results" data-topic-group="dyslipidemia">검사 결과 읽기</a>
     <a href="/#dyslipidemia-medicine" data-topic="dyslipidemia-medicine" data-topic-group="dyslipidemia">콜레스테롤약 복용</a>
     <a href="/#dyslipidemia-food" data-topic="dyslipidemia-food" data-topic-group="dyslipidemia">식단</a>
@@ -529,6 +532,42 @@ main{width:100%;padding:0}
     <a href="/#dyslipidemia-urgent" data-topic="dyslipidemia-urgent" data-topic-group="dyslipidemia">언제 병원에 가나요?</a>
     <a href="/#dyslipidemia-followup" data-topic="dyslipidemia-followup" data-topic-group="dyslipidemia">합병증과 정기검사</a>
    </nav>
+
+<details id="topic-dyslipidemia-interview" hidden open>
+ <summary>환자 문진과 나의 LDL 목표</summary>
+ <div class="guide-body">
+ <p><strong>이상지질혈증</strong>은 LDL·중성지방 등이 높거나 HDL이 낮은 상태입니다. 대개 증상이 없어 혈액검사로 확인합니다. LDL이 혈관벽에 쌓이면 죽상경화반이 생기고, 혈관이 좁아지거나 혈전이 생겨 심근경색·뇌경색 위험이 높아질 수 있습니다.</p>
+ <p>검사 수치만으로 실제 혈관의 좁아진 정도를 알 수는 없습니다. <a href="/#dyslipidemia-followup">혈관 변화와 합병증 그림 보기</a></p>
+ <form id="lipid-interview" class="lipid-form" autocomplete="off">
+ <p>진료 중 함께 확인하는 문진표입니다. 이름·주민번호는 입력하지 않습니다. 입력 내용은 서버나 브라우저 저장소에 저장되지 않으며, 새로고침하면 지워집니다.</p>
+ <fieldset><legend>검사 수치 (mg/dL)</legend><div class="lipid-fields">
+<label>총콜레스테롤 (TC)<input name="tc" type="number" min="1" step="any" inputmode="decimal" placeholder="검사 결과 입력"></label><label>중성지방 (TG)<input name="tg" type="number" min="1" step="any" inputmode="decimal" placeholder="검사 결과 입력"></label><label>HDL 콜레스테롤<input name="hdl" type="number" min="1" step="any" inputmode="decimal" placeholder="검사 결과 입력"></label><label>LDL 콜레스테롤<input name="ldl" type="number" min="1" step="any" inputmode="decimal" placeholder="검사 결과 입력"></label></div></fieldset>
+ <fieldset><legend>주요 위험인자</legend><label class="lipid-question">연령: 남자 45세 이상 또는 여자 55세 이상인가요?<select name="age"><option value="">미확인</option><option value="yes">예</option><option value="no">아니요</option></select></label><label class="lipid-question">부모·형제자매 중 남자 55세 미만, 여자 65세 미만에 관상동맥질환이 발생한 분이 있나요?<select name="family"><option value="">미확인</option><option value="yes">예</option><option value="no">아니요</option></select></label><label class="lipid-question">혈압이 140/90 mmHg 이상이거나 혈압약을 복용하나요? (둘 중 한 수치만 높아도 해당)<select name="bp"><option value="">미확인</option><option value="yes">예</option><option value="no">아니요</option></select></label><label class="lipid-question">현재 담배를 피우나요?<select name="smoke"><option value="">미확인</option><option value="yes">예</option><option value="no">아니요</option></select></label><p>저HDL 여부는 위 검사값으로 확인합니다: HDL &lt;40이면 1개 가산, 60~100이면 1개 감산. 100 초과에서는 감산하지 않습니다.</p></fieldset>
+ <fieldset><legend>별도로 확인할 병력</legend><label class="lipid-question">협심증·심근경색·관상동맥 시술 병력<select name="cad"><option value="">미확인</option><option value="yes">있음</option><option value="no">없음</option></select></label><label class="lipid-question">죽상경화성 뇌경색·일과성 뇌허혈발작, 말초동맥질환, 유의한 경동맥질환 또는 복부대동맥류<select name="vascular"><option value="">미확인</option><option value="yes">있음</option><option value="no">없음</option></select></label><label class="lipid-question">당뇨병 (유형·진단 시기·유병기간도 확인)<select name="dm"><option value="">미확인</option><option value="yes">있음</option><option value="no">없음</option></select></label><label class="lipid-question">알부민뇨·eGFR 60 미만·망막병증·신경병증·좌심실비대<select name="organ"><option value="">미확인</option><option value="yes">있음</option><option value="no">없음</option></select></label><label class="lipid-question">가족성 고콜레스테롤혈증 진단 또는 의심<select name="fh"><option value="">미확인</option><option value="yes">있음</option><option value="no">없음</option></select></label><p>복용약·복약 누락·근육 증상, 음주량·식사·운동, 갑상선·간·콩팥질환, 임신 여부·계획도 함께 확인하세요. 비만·신체활동 부족·조기폐경 등 위험강화인자는 치료 강도 판단에 참고하며 아래 개수에는 더하지 않습니다.</p></fieldset>
+ <label class="lipid-question">의료진이 정한 LDL 목표<select name="target"><option value="">진료 후 선택</option><option value="160">160 미만</option><option value="130">130 미만</option><option value="100">100 미만</option><option value="70">70 미만</option><option value="55">55 미만</option></select></label>
+ <button type="reset">다음 환자 · 입력 초기화</button>
+ </form>
+ <h3>문진 요약</h3><p id="lipid-summary" class="lipid-result" aria-live="polite"></p>
+ <p><strong>위험인자 개수는 진료 보조 정보입니다.</strong> 병력이 있으면 개수와 관계없이 더 낮은 목표가 필요할 수 있습니다. 약물 시작·변경은 담당 의료진과 결정합니다.</p>
+ <div class="injection-comparison" role="region" aria-label="지질 분류표" tabindex="0"><table><caption>성인 지질 수치 분류 (mg/dL)</caption><thead><tr><th>검사</th><th>분류</th></tr></thead><tbody>
+ <tr><th>총콜레스테롤</th><td>200 미만 적정 · 200~239 경계 · 240 이상 높음</td></tr>
+ <tr><th>LDL</th><td>100 미만 적정 · 100~129 정상 · 130~159 경계 · 160~189 높음 · 190 이상 매우 높음</td></tr>
+ <tr><th>중성지방</th><td>150 미만 적정 · 150~199 경계 · 200~499 높음 · 500 이상 매우 높음</td></tr>
+ <tr><th>HDL</th><td>40 미만 낮음 · 60 이상 높음 (높다고 무조건 안전한 것은 아닙니다)</td></tr>
+ </tbody></table></div>
+ <div class="injection-comparison" role="region" aria-label="LDL 치료 목표 참고표" tabindex="0"><table><caption>위험도별 LDL 목표 참고 (mg/dL)</caption><thead><tr><th>상태</th><th>LDL 목표</th></tr></thead><tbody>
+ <tr><th>아래 고위험 질환이 없고 주요 위험인자 0~1개</th><td>160 미만</td></tr>
+ <tr><th>아래 고위험 질환이 없고 주요 위험인자 2개 이상</th><td>130 미만</td></tr>
+ <tr><th>당뇨병: 10년 미만, 주요 위험인자·표적장기손상 없음</th><td>100 미만</td></tr>
+ <tr><th>죽상경화성 뇌경색·일과성 뇌허혈발작, 말초동맥질환, 유의한 경동맥질환, 복부대동맥류</th><td>70 미만 + 치료 전보다 50% 이상 감소</td></tr>
+ <tr><th>당뇨병: 주요 위험인자 또는 표적장기손상, 혹은 2형 당뇨병 10년 이상</th><td>70 미만 + 치료 전보다 50% 이상 감소</td></tr>
+ <tr><th>관상동맥질환 또는 죽상경화성 심혈관질환을 동반한 당뇨병</th><td>55 미만 + 치료 전보다 50% 이상 감소</td></tr>
+ </tbody></table></div>
+ <p>표적장기손상 또는 주요 위험인자 3개 이상을 동반한 당뇨병, 재발성 죽상경화성 뇌경색 위험이 높은 경우에는 55 미만 목표를 선택적으로 고려합니다. 가족성 고콜레스테롤혈증은 별도 평가가 필요하며, 위험강화인자가 있으면 저·중등도 위험군에서도 목표를 낮출 수 있습니다.</p>
+ <p><strong>LDL 190 이상</strong>이면 이차 원인·가족성 고콜레스테롤혈증을 평가하고, <strong>중성지방 500 이상</strong>이면 췌장염 위험을 고려해 진료가 필요합니다. 갑작스러운 흉통·호흡곤란, 한쪽 마비·말 어눌함이 생기면 119에 연락하세요.</p>
+ <p>기준: <a href="https://lipid.or.kr/reference/guideline.php?boardid=guideline&amp;idx=1456&amp;mode=view" target="_blank" rel="noopener noreferrer">한국지질·동맥경화학회 이상지질혈증 진료지침 2026</a> 제2장 표 2-1, 2-3 및 치료 기준. 2026-12-09 확인. 제공하신 안내지의 내용을 환자 설명용으로 재구성하고 개정 기준을 반영했습니다.</p>
+ </div>
+</details>
    <details id="topic-dyslipidemia-results" hidden open>
     <summary>검사 결과 읽기</summary>
     <div class="guide-body">
@@ -2214,7 +2253,9 @@ function loadPdfDependencies() {
 
 function printMaterial(title, body) {
  const sheet = document.getElementById('print-material');
- sheet.replaceChildren(element('p', '백세내과의원'), element('h1', title), body.cloneNode(true));
+ const copy = body.cloneNode(true);
+ copy.querySelector('.lipid-form')?.remove();
+ sheet.replaceChildren(element('p', '백세내과의원'), element('h1', title), copy);
  document.body.classList.add('printing-material');
  window.print();
 }
@@ -2267,6 +2308,7 @@ async function downloadMaterial(title, body) {
   y += h + 7;
  }
  const printable = body.cloneNode(true);
+ printable.querySelector('.lipid-form')?.remove();
  printable.querySelectorAll('.helicobacter-visual svg').forEach(svg => svg.remove());
  printable.querySelector('[data-meal-plate]')?.remove();
  for (const ref of printable.querySelectorAll('a[href^="http"]')) {
@@ -2328,6 +2370,37 @@ function materialActions(title, body, originalPdf) {
  actions.append(print, download, status);
  return actions;
 }
+
+
+const lipidForm = document.getElementById('lipid-interview');
+function updateLipidInterview(){
+ const value = name => lipidForm.elements.namedItem(name).value;
+ const number = name => value(name) !== '' && Number(value(name)) > 0 ? Number(value(name)) : null;
+ const names = {tc:'총콜레스테롤',tg:'중성지방',hdl:'HDL',ldl:'LDL'};
+ const lines = Object.entries(names).map(([key,label])=>label+': '+(number(key)===null?'미입력':number(key)+' mg/dL'));
+ const keys = ['age','family','bp','smoke'];
+ const hdl=number('hdl');
+ const complete=keys.every(key=>value(key)!=='') && hdl!==null;
+ if(complete){
+  const raw=keys.filter(key=>value(key)==='yes').length+(hdl<40?1:0);
+  const deduction=hdl>=60&&hdl<=100?1:0;
+  lines.push('주요 위험인자: '+Math.max(0,raw-deduction)+'개 (해당 '+raw+'개, HDL 감산 '+deduction+'개)');
+ } else lines.push('주요 위험인자: 미확인 항목과 HDL 입력 후 계산');
+ const labels={age:'연령 기준',family:'조기 관상동맥질환 가족력',bp:'고혈압',smoke:'현재 흡연',cad:'관상동맥질환',vascular:'비심장성 혈관질환',dm:'당뇨병',organ:'표적장기손상',fh:'가족성 고콜레스테롤혈증'};
+ for(const [key,label] of Object.entries(labels)) lines.push(label+': '+(value(key)==='yes'?'해당':value(key)==='no'?'없음':'미확인'));
+ const target=number('target'),ldl=number('ldl');
+ lines.push('의료진이 정한 LDL 목표: '+(target?target+' mg/dL 미만':'미선택'));
+ if(target&&ldl)lines.push(ldl<target?'현재 LDL은 선택한 수치 목표 미만입니다.':'현재 LDL은 선택한 수치 목표에 도달하지 않았습니다.');
+ if(target&&target<=70)lines.push('치료 전 수치 대비 50% 이상 감소 여부는 별도로 확인합니다.');
+ if(ldl>=190)lines.push('LDL 190 이상: 이차 원인·가족성 고콜레스테롤혈증 평가 필요');
+ if(number('tg')>=500)lines.push('중성지방 500 이상: 췌장염 위험 평가 및 진료 필요');
+ document.getElementById('lipid-summary').textContent=lines.join('\n');
+}
+lipidForm.addEventListener('submit',event=>event.preventDefault());
+lipidForm.addEventListener('input',updateLipidInterview);
+lipidForm.addEventListener('change',updateLipidInterview);
+lipidForm.addEventListener('reset',()=>setTimeout(updateLipidInterview,0));
+updateLipidInterview();
 
 const dietPatterns = document.getElementById('diet-patterns');
 dietPatterns.append(materialActions(dietPatterns.querySelector('summary').textContent, dietPatterns.querySelector('.guide-body')));
