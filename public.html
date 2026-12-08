@@ -42,6 +42,17 @@ main{width:100%;padding:0}
  #print-material a{color:inherit}
  #print-material .content{color:inherit}
 }
+.meal-figure{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);align-items:center;gap:1.25rem;margin:1rem 0;padding:1rem;background:#f5f8f5;border-radius:.75rem;break-inside:avoid}
+.meal-plate{width:min(100%,16rem);aspect-ratio:1;margin-inline:auto;border:5px solid #fff;box-shadow:0 0 0 1px #aabdb3;border-radius:50%;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:#fff;print-color-adjust:exact}
+.meal-plate span{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:clamp(.85rem,3vw,1rem);line-height:1.25}
+.meal-plate strong{font-size:1.35rem}
+.meal-vegetables{grid-row:span 2;background:#cae7d3;color:#15482d}
+.meal-protein{background:#f6d9ce;color:#682f22}
+.meal-carbs{background:#f6e7b9;color:#564010}
+.meal-figure ul{padding-left:1.25rem;margin:.4rem 0}
+.meal-figure li+li{margin-top:.55rem}
+@media(max-width:34rem){.meal-figure{grid-template-columns:1fr}}
+@media print{.meal-figure{grid-template-columns:44mm 1fr}.meal-plate{width:42mm}}
 </style>
 </head>
 <body>
@@ -219,19 +230,49 @@ main{width:100%;padding:0}
    <details id="topic-diabetes-medicine" hidden open>
     <summary>당뇨약과 인슐린</summary>
     <div class="guide-body">
-     <p>약 이름, 복용 시간, 식사와의 관계를 확인하세요. 인슐린은 제품마다 주사하는 시간이 다릅니다. 용량을 임의로 바꾸지 마세요.</p>
-     <p>약을 잊었거나, 아파서 식사를 못 하거나, 검사 때문에 금식해야 한다면 약마다 대처가 다르므로 처방한 곳에 문의하세요.</p>
-     <p>인슐린이나 저혈당을 일으킬 수 있는 약을 쓰는 분은 저혈당 대처법과 휴대할 포도당을 미리 챙기세요.</p>
-     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6471" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+     <p>아래 성분명은 예시입니다. 두 가지 성분이 한 알에 든 약도 있으니, 약 봉투나 처방전에서 실제 성분을 확인하세요.</p>
+     <h3>메트포민(메트포르민)</h3>
+     <p>간에서 만들어지는 포도당을 줄이고 몸이 인슐린을 잘 쓰도록 돕는 먹는 약입니다. 초기에 속이 불편하거나 설사할 수 있습니다. 콩팥 기능이 나쁘거나 조영제 검사가 예정돼 있으면 의료진에게 알리세요.</p>
+     <h3>DPP-4 억제제</h3>
+     <p>시타글립틴, 리나글립틴 등이 있습니다. 혈당이 올라갈 때 몸에서 나오는 인슐린이 더 잘 분비되도록 돕습니다. 단독으로 사용할 때 저혈당이 드물며, 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.</p>
+     <h3>SGLT2 억제제</h3>
+     <p>다파글리플로진, 엠파글리플로진 등이 있습니다. 소변으로 포도당이 더 많이 빠져나가게 합니다. 환자에 따라 심부전과 콩팥병 관리에도 쓰입니다. 생식기 가려움이나 탈수가 생길 수 있습니다. 수술·금식이 예정돼 있거나 아파서 먹지 못할 때는 중단과 재개 시점을 의료진에게 확인하세요. 복통·구토와 함께 숨이 깊고 빨라지면 혈당이 아주 높지 않아도 응급 진료를 받으세요.</p>
+     <h3>GLP-1 수용체 작용제</h3>
+     <p>둘라글루티드, 세마글루티드 등이 있습니다. 혈당이 높을 때 인슐린 분비를 돕고 포만감을 높입니다. 제품에 따라 주사제 또는 먹는 약이 있습니다. 메스꺼움이 생길 수 있고, 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 수술이나 수면내시경 전에 사용 사실을 알리세요.</p>
+     <h3>GIP·GLP-1 이중 작용제</h3>
+     <p>터제파타이드는 두 수용체에 작용해 혈당 조절을 돕는 주사제입니다. 메스꺼움이나 구토가 생길 수 있습니다. 처방받은 제품과 용량을 지키고 다른 GLP-1 계열과 함께 쓰기 전에는 반드시 의료진에게 확인하세요.</p>
+     <h3>설포닐우레아(설폰요소제)</h3>
+     <p>글리메피리드 등이 있습니다. 췌장에서 인슐린 분비를 늘립니다. 식사를 거르면 저혈당 위험이 높아질 수 있으니, 약과 식사 시간을 어떻게 맞출지 확인하고 저혈당 대처법을 익혀 두세요.</p>
+     <h3>기타 먹는 약</h3>
+     <p>피오글리타존은 몸이 인슐린을 더 잘 쓰게 돕습니다. 붓거나 숨이 차면 의료진에게 알리세요. 아카보스 같은 약은 탄수화물의 소화와 흡수를 늦춰 식후 혈당이 급히 오르는 것을 줄입니다. 가스나 복부 불편감이 생길 수 있습니다.</p>
+     <h3>인슐린</h3>
+     <p>몸에 필요한 인슐린을 보충하는 주사입니다. 하루 동안 작용하는 기저 인슐린과 식사에 맞춰 쓰는 인슐린 등 종류가 있습니다. 주사 시간과 용량은 처방에 따르고, 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자는 아프거나 식사를 못 해도 인슐린을 임의로 끊지 말고 의료진에게 연락하세요.</p>
+     <p>약을 잊었거나 아파서 식사를 못 하거나 검사를 앞두고 금식해야 할 때는 약마다 대처가 다릅니다. 처방한 곳에 문의하세요.</p>
+     <p><a href="/#diabetes-urgent">저혈당과 응급 대처 보기</a></p>
+     <p>참고 자료 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6471" target="_blank" rel="noopener noreferrer">질병관리청 당뇨환자 약물요법</a> · <a href="https://www.diabetes.or.kr/bbs/?code=guide&amp;mode=view&amp;number=2099" target="_blank" rel="noopener noreferrer">대한당뇨병학회 진료지침</a></p>
     </div>
    </details>
    <details id="topic-diabetes-food" hidden open>
     <summary>식단</summary>
     <div class="guide-body">
-     <p>식사 시간을 가능한 일정하게 유지하고, 밥·면·빵의 양을 한 끼에 몰아 먹지 마세요.</p>
-     <p>채소와 두부·생선·살코기 같은 단백질 반찬을 곁들이고, 단 음료 대신 물이나 무가당 차를 고르세요. 과일은 주스보다 통과일로, 양은 나에게 맞게 정하세요.</p>
-     <p>콩팥병이 있거나 인슐린을 사용한다면 식사량과 간식은 의료진과 상의해 정하세요.</p>
-     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5305" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/#diet">다이어트 식단 자료</a></p>
+     <h3>한 접시로 보는 당뇨 식단</h3>
+     <figure class="meal-figure">
+      <div class="meal-plate" data-meal-plate aria-hidden="true">
+       <span class="meal-vegetables"><strong>½</strong>채소</span>
+       <span class="meal-protein"><strong>¼</strong>단백질</span>
+       <span class="meal-carbs"><strong>¼</strong>밥 등</span>
+      </div>
+      <figcaption>
+       <ul>
+        <li><strong>절반은 전분이 적은 채소</strong> · 시금치, 오이, 양배추, 브로콜리</li>
+        <li><strong>4분의 1은 단백질 반찬</strong> · 구운 생선, 두부, 달걀, 껍질을 뺀 닭고기</li>
+        <li><strong>4분의 1은 탄수화물 식품</strong> · 잡곡밥, 통곡물빵, 감자나 고구마</li>
+       </ul>
+      </figcaption>
+     </figure>
+     <p><strong>한 끼 예시</strong> · 시금치나물과 오이 + 구운 두부 + 잡곡밥. 음료는 물이나 무가당 차를 고르세요.</p>
+     <p>밥과 감자를 함께 먹는다면 같은 탄수화물 칸에 나눠 담아보세요. 이 그림은 음식의 비율을 보여줍니다. 한 끼 식사량과 간식은 혈당약, 활동량, 콩팥 상태에 맞춰 의료진과 정하세요.</p>
+     <p>참고 자료 · <a href="https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html" target="_blank" rel="noopener noreferrer">미국 CDC 한 접시 식단</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5305" target="_blank" rel="noopener noreferrer">질병관리청 당뇨병 안내</a></p>
     </div>
    </details>
    <details id="topic-diabetes-activity" hidden open>
@@ -907,7 +948,26 @@ async function downloadMaterial(title, body) {
  write('백세내과의원', 10, 7);
  write(title, 19, 10);
  y += 4;
+ const plate = body.querySelector('[data-meal-plate]');
+ if (plate) {
+  const x = 17;
+  const w = 45;
+  const h = 34;
+  const parts = [
+   [x, y, w, h, '#cae7d3', '1/2 채소'],
+   [x + w, y, w, h / 2, '#f6d9ce', '1/4 단백질'],
+   [x + w, y + h / 2, w, h / 2, '#f6e7b9', '1/4 밥 등']
+  ];
+  pdf.setFontSize(11);
+  for (const [left, top, width, height, color, text] of parts) {
+   pdf.setFillColor(color);
+   pdf.rect(left, top, width, height, 'F');
+   pdf.text(text, left + width / 2, top + height / 2 + 1, { align: 'center' });
+  }
+  y += h + 7;
+ }
  const printable = body.cloneNode(true);
+ printable.querySelector('[data-meal-plate]')?.remove();
  for (const ref of printable.querySelectorAll('a[href^="http"]')) {
   const href = ref.getAttribute('href');
   ref.replaceWith(document.createTextNode(ref.textContent + ' (' + href + ')'));
