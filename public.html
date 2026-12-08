@@ -66,6 +66,7 @@ main{width:100%;padding:0}
 .artery-stages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;gap:.75rem;padding:0}.artery-stages li{padding:.8rem;border:1px solid #d6e3da;border-radius:.6rem;background:#fcf8f7;break-inside:avoid}.artery-stages svg{display:block;width:100%;max-width:14rem;margin:0 auto .5rem}.artery-stages p{margin:.35rem 0 0}@media(max-width:36rem){.artery-stages{grid-template-columns:1fr}}@media print{.artery-stages{grid-template-columns:repeat(2,minmax(0,1fr));print-color-adjust:exact}}
 .artery-visual{max-width:34rem;margin:1rem auto 1.3rem}.artery-visual svg{display:block;width:100%;height:auto}.artery-visual figcaption{font-size:.92rem;text-align:center}@media print{.artery-visual{break-inside:avoid;print-color-adjust:exact}.artery-visual svg{max-height:61mm}}
 .emergency-guide h3{display:flex;align-items:center;gap:.45rem;color:#8d2341}.emergency-guide h3 svg{flex:none}.emergency-call{border-left:4px solid #a84650;background:#fcf1f2;padding:.55rem .75rem;break-inside:avoid}
+.helicobacter-visual{white-space:normal}.helicobacter-visual figure{margin-top:.5rem}.helicobacter-visual h3{margin-bottom:.5rem}
 </style>
 </head>
 <body>
@@ -695,6 +696,32 @@ main{width:100%;padding:0}
   </section>
  </div>
 </main>
+<template id="helicobacter-illustrations">
+ <section class="helicobacter-visual">
+  <h3>헬리코박터는 위 어디에 있나요?</h3>
+  <figure class="artery-visual">
+   <svg viewBox="0 0 460 220" role="img" aria-label="위 안쪽 표면을 확대한 모식도. 나선 모양의 헬리코박터가 위 점막을 덮는 점액층에 있습니다.">
+    <path d="M101 27v35c0 14-8 19-18 17-28-7-57 11-59 47-3 44 49 60 87 43 22-10 25-30 37-39 9-7 20-7 31-1l8-15c-11-12-23-10-32-8-13 2-25 9-31 2-5-6-3-16-3-27V27" fill="#f3c6cb" stroke="#a95b63" stroke-width="3" stroke-linecap="round"/>
+    <path d="M109 41v26c0 29-14 26-29 22-20-5-40 11-41 37-1 28 30 43 57 34" fill="none" stroke="#fff4ed" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="67" cy="116" r="15" fill="none" stroke="#215d50" stroke-width="3"/>
+    <path d="M82 112 229 51m-149 73 149 49" fill="none" stroke="#215d50" stroke-width="2" stroke-dasharray="5 5"/>
+    <rect x="230" y="35" width="218" height="147" rx="12" fill="#fff9ef" stroke="#a4bdb2" stroke-width="2"/>
+    <path d="M231 99q27-10 54 0t54 0t54 0t54 0v44H231z" fill="#f7dda0"/>
+    <path d="M231 139q27-8 54 0t54 0t54 0t54 0v31q0 11-12 11H242q-11 0-11-11Z" fill="#f3c6cb"/>
+    <g stroke="#2c735d" stroke-width="4" fill="none" stroke-linecap="round"><path d="M254 120c6-13 12 13 19 0s13 10 20 0"/><path d="M303 112c6-11 12 11 19 0s13 10 20 0"/></g>
+    <path d="M285 72v30l-9 11" fill="none" stroke="#215d50" stroke-width="2"/>
+    <g font-size="16" font-weight="700" fill="#173b35"><text x="244" y="63">헬리코박터</text><text x="363" y="125">점액층</text><text x="363" y="165">위 점막</text><text x="92" y="201">위</text></g>
+   </svg>
+   <figcaption>헬리코박터는 위 점막을 덮는 점액층에 사는 세균입니다. 오래 감염되면 위에 염증이 생길 수 있으며, 증상이 없는 사람도 있습니다.</figcaption>
+  </figure>
+  <h3>검사부터 치료 확인까지</h3>
+  <ol class="measurement-steps">
+   <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="31" cy="31" r="17" fill="#d9eaf5"/><path d="m44 44 15 15m-37-28c4-9 9 9 14 0s9 7 11 0"/></svg><div><strong>1. 감염 확인</strong><p>숨을 불어 하는 요소호기검사, 대변항원검사 또는 위내시경 조직검사로 확인합니다.</p></div></li>
+   <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="12" width="22" height="45" rx="11" transform="rotate(35 35 34)" fill="#f3d898"/><path d="m26 29 18 13"/><circle cx="55" cy="53" r="9" fill="#ceeadc"/></svg><div><strong>2. 제균치료</strong><p>처방받은 항생제와 위산을 줄이는 약을 정해진 기간 동안 복용합니다.</p></div></li>
+   <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="18" width="44" height="42" rx="5" fill="#d9eaf5"/><path d="M12 30h44M21 12v12m26-12v12"/><path d="m25 43 6 6 12-12" stroke-width="4"/></svg><div><strong>3. 치료를 마치고 최소 4주 뒤 확인</strong><p>요소호기검사나 대변항원검사로 균이 없어졌는지 확인합니다. 복용 중인 위산 억제제는 검사 전에 의료진에게 알리세요.</p></div></li>
+  </ol>
+ </section>
+</template>
 <template id="pneumococcal-comparison"><section class="serotype-comparison"><h3>어떤 폐렴구균을 예방하나요?</h3><p>혈청형은 폐렴구균을 표면의 특징에 따라 나눈 종류입니다. 아래 번호는 두 백신에 직접 들어 있는 혈청형입니다.</p><div class="serotype-groups"><div class="serotype-group"><h4>두 백신 모두 · 10종</h4><ul><li>3</li>
 <li>6A</li>
 <li>7F</li>
@@ -1510,6 +1537,10 @@ for (const [topic, products] of productGuides) {
   if (isGastroscopy && product.id === 'preparation') menu.prepend(itemLink);
   else menu.append(itemLink);
   const guide = article({ title: product.name, content: product.desc, url: product.url });
+  if (isGastroscopy && product.id === 'helicobacter') {
+   const illustrations = document.getElementById('helicobacter-illustrations');
+   guide.querySelector('.content').prepend(illustrations.content.cloneNode(true));
+  }
   if (topic === 'vaccination-pneumococcal' && ['prevenar20', 'capvaxive'].includes(product.id)) {
    const comparison = document.getElementById('pneumococcal-comparison');
    guide.querySelector('.content').append(comparison.content.cloneNode(true));
@@ -1729,6 +1760,7 @@ async function downloadMaterial(title, body) {
   y += h + 7;
  }
  const printable = body.cloneNode(true);
+ printable.querySelectorAll('.helicobacter-visual svg').forEach(svg => svg.remove());
  printable.querySelector('[data-meal-plate]')?.remove();
  for (const ref of printable.querySelectorAll('a[href^="http"]')) {
   const href = ref.getAttribute('href');
@@ -1751,7 +1783,7 @@ async function downloadMaterial(title, body) {
   item.prepend('• ');
   item.append('\n');
  }
- for (const block of printable.querySelectorAll('p, h3, ul')) block.append('\n');
+ for (const block of printable.querySelectorAll('p, h3, ul, figcaption')) block.append('\n');
  write(printable.textContent.replace(/\n{3,}/g, '\n\n').trim(), 12, 6);
  pdf.save(title.replace(/[<>:"/\\|?*]/g, '-') + '.pdf');
 }
