@@ -77,7 +77,6 @@ main{width:100%;padding:0}
    <a href="/#diabetes" data-section="diabetes">당뇨</a>
    <a href="/#dyslipidemia" data-section="dyslipidemia">고지혈증</a>
    <a href="/#diet" id="diet-tab">다이어트</a>
-   <a href="/#colonoscopy" data-section="colonoscopy">검사 후 안내</a>
    <a href="/#endoscopy" data-section="endoscopy">내시경</a>
    <a href="/#vaccination" data-section="vaccination">예방접종</a>
   </nav>
@@ -662,10 +661,7 @@ main{width:100%;padding:0}
      <p><a href="https://www.amc.seoul.kr/asan/healthinfo/management/managementDetail.do?managementId=44">서울아산병원 위내시경 안내</a> · <a href="https://www.amc.seoul.kr/health/personal/checkInformation.do?checkno=11">서울아산병원 수면 위내시경 안내</a></p>
     </div>
    </details>
-  </section>
-<section id="panel-colonoscopy" aria-labelledby="colonoscopy-title" hidden>
-<h2 id="colonoscopy-title">검사 후 안내</h2>
-<details>
+<details id="topic-endoscopy-colonoscopy" hidden open>
 <summary>대장내시경 검사 후 안내</summary>
 <div class="guide-body">
 <p><strong>심한 복통, 많은 출혈, 심한 어지러움이 있으면 바로 응급실로 가세요.</strong></p>
@@ -696,7 +692,7 @@ main{width:100%;padding:0}
 <p>참고 자료 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5254">질병관리청</a> · <a href="https://www.snuh.org/m/reservation/meddept/SLEG/cancerFaq.do">서울대학교병원</a> · <a href="https://bundanghealth.chamc.co.kr/mypage/after_mng.cha">분당차병원</a> · <a href="https://www.snubh.org/service/info/com/view.do?BNO=100&amp;Board_ID=B005">분당서울대학교병원</a></p>
 </div>
 </details>
-</section>
+  </section>
  </div>
 </main>
 <template id="pneumococcal-comparison"><section class="serotype-comparison"><h3>어떤 폐렴구균을 예방하나요?</h3><p>혈청형은 폐렴구균을 표면의 특징에 따라 나눈 종류입니다. 아래 번호는 두 백신에 직접 들어 있는 혈청형입니다.</p><div class="serotype-groups"><div class="serotype-group"><h4>두 백신 모두 · 10종</h4><ul><li>3</li>
@@ -791,12 +787,6 @@ const sections = new Map(sectionLinks.map(tab => [
  document.getElementById('panel-' + tab.dataset.section)
 ]));
 const researchPanel = document.getElementById('panel-research');
-const colonoscopyTopic = document.querySelector('#panel-colonoscopy details').cloneNode(true);
-colonoscopyTopic.id = 'topic-endoscopy-colonoscopy';
-colonoscopyTopic.open = true;
-colonoscopyTopic.hidden = true;
-sections.get('endoscopy').append(colonoscopyTopic);
-
 const topicLinks = [...document.querySelectorAll('[data-topic]')];
 const topics = new Map(topicLinks.map(link => [link.dataset.topic, link.dataset.topicGroup]));
 const vaccineProducts = {
@@ -1465,13 +1455,49 @@ const lipidMedicines = [
 ];
 productGuides.push(['diabetes-medicine', diabetesMedicines], ['dyslipidemia-medicine', lipidMedicines], ['injection', weightInjections]);
 
+const gastroscopyGuides = [
+ {
+  "id": "preparation",
+  "name": "검사 전 준비사항",
+  "desc": "예약할 때\n검사 시간, 음식 금식 시작 시간, 물을 마실 수 있는 마지막 시간, 복용약 안내를 확인하세요. 검사 기관이 정한 시간부터 음식과 음료를 피하세요. 금식을 지키지 못했다면 방문 전에 검사실에 연락하세요.\n\n미리 알려야 할 내용\n• 아스피린·클로피도그렐 같은 항혈소판제, 와파린 등 항응고제, 당뇨약·인슐린, 위고비·마운자로 등 주사제를 쓰는 경우 약 이름과 마지막 복용·투여일을 알려주세요.\n• 약은 스스로 끊거나 용량을 바꾸지 마세요. 검사 기관과 처방 의료진에게 당일 복용 여부를 확인하세요.\n• 약 알레르기, 이전 진정제 이상반응, 수면무호흡, 심장·폐질환, 흔들리는 치아나 틀니가 있다면 알려주세요.\n\n수면 위내시경이라면\n보호자 동행과 귀가 방법을 미리 정하세요. 검사 후 24시간 동안 운전이나 기계 조작을 피하세요.",
+  "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5258"
+ },
+ {
+  "id": "helicobacter",
+  "name": "헬리코박터",
+  "desc": "어떤 균인가요?\n헬리코박터 파일로리는 위에 살 수 있는 세균입니다. 증상 없이 지낼 수도 있지만 만성 위염과 위·십이지장 궤양을 일으킬 수 있고, 장기적으로 위암 위험을 높입니다.\n\n어떻게 확인하나요?\n위내시경 중 채취한 조직으로 검사하거나, 숨을 불어 검사하는 요소호기검사 또는 대변항원검사를 할 수 있습니다. 위산 억제제나 최근에 복용한 항생제가 결과에 영향을 줄 수 있으므로 복용 사실을 알려주세요.\n\n양성이면 어떻게 하나요?\n항생제와 위산을 줄이는 약 등을 함께 쓰는 제균치료를 의료진과 상의하세요. 이전 항생제 사용과 약 알레르기를 알려주고 처방받은 기간 동안 복용하세요.\n\n균이 없어졌는지 확인해요\n치료를 마친 뒤 적어도 4주가 지나 요소호기검사나 대변항원검사로 확인합니다. 위산 억제제 중단 시점은 검사실에 문의하세요. 위축성 위염이나 장상피화생이 있었다면 제균 후에도 내시경 추적 일정을 확인하세요.",
+  "url": "https://pubmed.ncbi.nlm.nih.gov/42316523/"
+ },
+ {
+  "id": "atrophic-gastritis",
+  "name": "위축성 위염",
+  "desc": "무슨 뜻인가요?\n오랜 염증으로 위 점막의 샘이 줄어들고 점막이 얇아진 상태입니다. 헬리코박터 감염이 흔한 원인이며, 드물게 자가면역이 원인입니다. 증상이 없는 경우도 많습니다.\n\n위암과 어떤 관련이 있나요?\n위축성 위염은 그 자체로 위암 진단을 뜻하지 않습니다. 위축이 넓거나 장상피화생이 동반되면 위험이 높아질 수 있습니다. 내시경 소견과 필요할 때 시행한 조직검사 결과를 함께 봅니다.\n\n다음 진료에서 확인할 점\n헬리코박터 결과, 위축의 범위, 장상피화생 동반 여부, 다음 위내시경 시기를 물어보세요. 자가면역 위염이 의심되면 의료진이 빈혈, 철분, 비타민 B12 검사를 고려할 수 있습니다.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10070048/"
+ },
+ {
+  "id": "intestinal-metaplasia",
+  "name": "장상피화생",
+  "desc": "무슨 뜻인가요?\n위 점막 일부가 장 점막과 비슷한 세포로 변한 상태입니다. 오래된 위염과 관련될 수 있고, 필요하면 내시경 조직검사로 확인합니다.\n\n위암으로 진행하나요?\n장상피화생이 있다고 모두 위암이 생기는 것은 아닙니다. 변화가 있는 위치와 범위, 조직검사에서 이형성이 있는지, 가까운 가족의 위암 병력에 따라 추적 계획이 달라집니다.\n\n무엇을 확인하나요?\n헬리코박터 감염이 있으면 제균치료를 상의하세요. 이미 생긴 장상피화생은 치료 후에도 남을 수 있으므로 다음 위내시경 일정을 확인하세요. 조직검사에 이형성이 적혀 있다면 담당 의료진에게 추가 검사나 치료가 필요한지 문의하세요.",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10070048/"
+ },
+ {
+  "id": "gastric-cancer",
+  "name": "위암",
+  "desc": "어떻게 발견하나요?\n초기 위암은 증상이 없을 수 있습니다. 위내시경에서 의심되는 병변이 보이면 조직검사로 확인합니다. 암이 확인되면 필요한 검사를 통해 진행 정도를 평가하고, 병변에 따라 내시경 절제, 수술, 약물치료 등을 결정합니다.\n\n증상이 없을 때 검진은 언제 하나요?\n국립암센터가 발표한 2026년 검진 권고안은 증상이 없는 40~74세 성인에게 2년 간격 위내시경을 권고합니다. 75세 이상은 건강 상태와 검진의 이득을 의료진과 상의하세요. 가족력이나 이전 조직검사 결과가 있다면 개인별 검사 간격을 확인하세요.\n\n검진 날짜를 기다리지 말고 진료받아야 할 때\n이유 없이 살이 빠지거나, 빈혈이 생기거나, 삼키기 어렵거나, 구토가 계속되면 외래 진료를 받으세요. 피를 토하거나 검고 끈적한 변과 함께 심하게 어지럽다면 즉시 응급 진료를 받으세요.",
+  "url": "https://www.ncc.re.kr/prBoardView1.ncc?nwsId=11419&pageNum=1&searchKey=total&searchValue="
+ }
+];
+productGuides.push(['endoscopy-gastroscopy', gastroscopyGuides]);
+
 for (const [topic, products] of productGuides) {
  const overview = document.getElementById(topic === 'injection' ? 'weight-injection-guide' : 'topic-' + topic);
  const menu = element('nav');
  menu.className = 'condition-nav product-nav';
- menu.setAttribute('aria-label', overview.querySelector('summary').textContent + (products.some(product => product.medicines) ? ' 계열별 안내' : ' 상품별 안내'));
+ const isGastroscopy = topic === 'endoscopy-gastroscopy';
+ menu.setAttribute('aria-label', isGastroscopy ? '위내시경 하위 메뉴' : overview.querySelector('summary').textContent + (products.some(product => product.medicines) ? ' 계열별 안내' : ' 상품별 안내'));
  menu.hidden = true;
- const overviewLink = element('a', topic.startsWith('vaccination-') ? '접종 안내' : '약물 안내');
+ const overviewLabel = isGastroscopy ? '검사 후 주의사항' : topic.startsWith('vaccination-') ? '접종 안내' : '약물 안내';
+ const overviewLink = element('a', overviewLabel);
  overviewLink.href = '/#' + topic;
  menu.append(overviewLink);
  productMenus.set(topic, { menu, overviewLink });
@@ -1481,7 +1507,8 @@ for (const [topic, products] of productGuides) {
   const route = topic + '-' + product.id;
   const itemLink = element('a', product.name);
   itemLink.href = '/#' + route;
-  menu.append(itemLink);
+  if (isGastroscopy && product.id === 'preparation') menu.prepend(itemLink);
+  else menu.append(itemLink);
   const guide = article({ title: product.name, content: product.desc, url: product.url });
   if (topic === 'vaccination-pneumococcal' && ['prevenar20', 'capvaxive'].includes(product.id)) {
    const comparison = document.getElementById('pneumococcal-comparison');
@@ -1520,7 +1547,8 @@ for (const [topic, products] of productGuides) {
 }
 
 function showSection() {
- const hash = location.hash.slice(1);
+ const requestedHash = location.hash.slice(1);
+ const hash = requestedHash === 'colonoscopy' ? 'endoscopy-colonoscopy' : requestedHash;
  const product = research ? undefined : productRoutes.get(hash);
  const topic = product?.topic ?? hash;
  const selected = research ? 'research' : topics.get(topic) ?? (sections.has(topic) ? topic : 'diet');
@@ -1577,9 +1605,6 @@ function showSection() {
   const activeBounds = activeTab.getBoundingClientRect();
   if (activeBounds.left < bounds.left) nav.scrollLeft += activeBounds.left - bounds.left;
   else if (activeBounds.right > bounds.right) nav.scrollLeft += activeBounds.right - bounds.right;
- }
- if (selected === 'colonoscopy') {
-  sections.get(selected).querySelector('details').open = true;
  }
 }
 if (research) {
@@ -1765,10 +1790,6 @@ function materialActions(title, body, originalPdf) {
  return actions;
 }
 
-const colonoscopy = document.querySelector('#panel-colonoscopy details');
-const colonoscopyBody = colonoscopy.querySelector('.guide-body');
-colonoscopy.append(materialActions(colonoscopy.querySelector('summary').textContent, colonoscopyBody));
-
 const dietPatterns = document.getElementById('diet-patterns');
 dietPatterns.append(materialActions(dietPatterns.querySelector('summary').textContent, dietPatterns.querySelector('.guide-body')));
 
@@ -1807,7 +1828,7 @@ if (!research) {
 async function load() {
  const groups = research
   ? [[researchPanel, '논문']]
-  : sectionLinks.filter(tab => !['colonoscopy', 'endoscopy', 'injection'].includes(tab.dataset.section))
+  : sectionLinks.filter(tab => !['endoscopy', 'injection'].includes(tab.dataset.section))
     .map(tab => [sections.get(tab.dataset.section), tab.textContent.trim()]);
  try {
   const response = await fetch('/api/public');
