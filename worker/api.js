@@ -1,7 +1,7 @@
 import { clinicMaterials } from './clinic-materials.js';
 const clinicById = new Map(clinicMaterials.map(item => [item.id, item]));
 const json=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
-const publicCategories = ['식단', '운동', '논문', '고혈압', '당뇨', '고지혈증'];
+const publicCategories = ['식단', '운동', '논문', '고혈압', '당뇨', '고지혈증', '예방접종'];
 function isReviewer(req, env){
  const email=req.headers.get('oai-authenticated-user-email');
  return Boolean(req.headers.get('oai-authenticated-user-id') && email && env.LIBRARY_REVIEWER_EMAIL &&

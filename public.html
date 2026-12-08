@@ -11,11 +11,14 @@
 .site-header{position:sticky;top:0;z-index:2;width:100%;padding:0;display:block;background:#fff}
 .brand-row{display:flex;align-items:center;min-height:3.25rem}
 .brand{font-size:1.125rem;font-weight:750;color:inherit;text-decoration:none}
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(max-content,1fr));gap:.25rem;overflow-x:auto}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(max-content,1fr));gap:.25rem;overflow-x:auto}
 .tabs a{display:grid;place-items:center;min-height:3rem;padding:.3rem .2rem;border-radius:0;border-bottom:3px solid transparent;text-align:center;font-weight:650;white-space:nowrap;padding-inline:.7rem}
 .tabs a:hover,.tabs a[aria-current]{background:#eaf4ed}
 .tabs a[aria-current]{border-bottom-color:#16634f;color:#143f33}
 .diet-nav{gap:.5rem;padding:.4rem 0 .55rem;border-top:1px solid #e4ebe6}
+.condition-nav{gap:.5rem;margin:0 0 1rem}
+.condition-nav a{display:flex;align-items:center;min-height:2.75rem;padding-inline:.8rem;background:#fff;border:1px solid #d6e3da}
+.condition-nav a[aria-current]{border-color:#16634f}
 .diet-nav a{display:flex;align-items:center;min-height:2.75rem;padding-inline:1rem}
 main{width:100%;padding:0}
 .hero{background:#e5f1e9;border-bottom:1px solid #d6e3da;padding:clamp(1.65rem,5vw,3.5rem) 0}
@@ -50,6 +53,7 @@ main{width:100%;padding:0}
    <a href="/#dyslipidemia" data-section="dyslipidemia">고지혈증</a>
    <a href="/#diet" id="diet-tab">다이어트</a>
    <a href="/#colonoscopy" data-section="colonoscopy">검사 후 안내</a>
+   <a href="/#vaccination" data-section="vaccination">예방접종</a>
   </nav>
   <nav id="diet-nav" class="diet-nav" aria-label="다이어트 하위 메뉴" hidden>
    <a href="/#diet" data-section="diet">식단</a>
@@ -97,14 +101,207 @@ main{width:100%;padding:0}
   </section>
   <section id="panel-hypertension" aria-labelledby="hypertension-title" hidden>
    <h2 id="hypertension-title">고혈압</h2>
+   <nav class="condition-nav" aria-label="고혈압 하위 메뉴">
+    <a href="/#hypertension-measure" data-topic="hypertension-measure" data-topic-group="hypertension">집에서 혈압 재기</a>
+    <a href="/#hypertension-medicine" data-topic="hypertension-medicine" data-topic-group="hypertension">혈압약 복용</a>
+    <a href="/#hypertension-food" data-topic="hypertension-food" data-topic-group="hypertension">식단</a>
+    <a href="/#hypertension-activity" data-topic="hypertension-activity" data-topic-group="hypertension">운동과 생활습관</a>
+    <a href="/#hypertension-urgent" data-topic="hypertension-urgent" data-topic-group="hypertension">언제 병원에 가나요?</a>
+    <a href="/#hypertension-followup" data-topic="hypertension-followup" data-topic-group="hypertension">합병증과 정기검사</a>
+   </nav>
+   <details id="topic-hypertension-measure" hidden open>
+    <summary>집에서 혈압 재기</summary>
+    <div class="guide-body">
+     <p>팔에 감는 자동혈압계를 사용하고 팔 둘레에 맞는 커프를 고르세요.</p>
+     <p>재기 전 30분은 카페인, 흡연, 운동을 피하세요. 화장실을 다녀온 뒤 의자에 기대어 5분간 조용히 쉬세요.</p>
+     <p>발을 바닥에 붙이고 다리를 꼬지 마세요. 맨팔을 탁자에 올려 커프를 심장 높이에 맞추세요. 재는 동안 말을 하지 마세요.</p>
+     <p>1분 간격으로 두 번 재고 두 수치를 모두 적으세요. 아침과 저녁에 재는 경우 구체적인 시간과 기록 기간은 진료 때 확인하세요.</p>
+     <p>혈압 기록<br>
+날짜 ______  시간 ______  1차 ______ / ______  2차 ______ / ______ mmHg<br>
+맥박 ______  증상이나 약을 먹은 시간 ____________________<br>
+다음 진료 때 기록을 가져오세요.</p>
+     <p><a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-high-blood-pressure/monitoring-your-blood-pressure-at-home/" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+    </div>
+   </details>
+   <details id="topic-hypertension-medicine" hidden open>
+    <summary>혈압약 복용</summary>
+    <div class="guide-body">
+     <p>매일 처방된 시간과 용량을 지키세요. 혈압이 좋아졌거나 몸이 편해도 약을 임의로 줄이거나 끊지 마세요.</p>
+     <p>약을 잊었다면 약 봉투의 안내를 확인하거나 약국에 문의하세요. 놓친 양을 보충하려고 두 배로 복용하지 마세요.</p>
+     <p>어지럼, 발목 붓기, 마른기침처럼 새 증상이 생기면 증상과 약 이름을 기록해 의료진에게 알리세요. 감기약이나 진통제를 새로 살 때는 혈압약 복용 사실을 약사에게 알려주세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6765" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+    </div>
+   </details>
+   <details id="topic-hypertension-food" hidden open>
+    <summary>식단</summary>
+    <div class="guide-body">
+     <p>국·찌개는 건더기 위주로 먹고 국물은 남기세요. 양념과 소스는 따로 받아 조금씩 찍어 드세요.</p>
+     <p>김치·젓갈·가공육의 양을 줄이고, 신선한 채소와 두부·생선 같은 반찬을 챙기세요. 포장식품은 영양정보의 나트륨을 비교하세요.</p>
+     <p>외식할 때는 덜 짜게 조리해 달라고 요청하세요. 콩팥병이 있거나 칼륨 제한을 안내받았다면 저염 소금이나 칼륨 보충제를 쓰기 전에 의료진에게 확인하세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6855" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/#diet">다이어트 식단 자료</a></p>
+    </div>
+   </details>
+   <details id="topic-hypertension-activity" hidden open>
+    <summary>운동과 생활습관</summary>
+    <div class="guide-body">
+     <p>운동을 쉬었다면 평지 걷기부터 짧게 시작하고, 몸이 적응하면 시간을 늘리세요. 대화할 수 있는 정도로 움직이세요.</p>
+     <p>근력운동은 가벼운 강도로 시작하고, 힘을 쓸 때 숨을 내쉬세요. 혈압 조절이 잘 안 되거나 심장질환이 있다면 강도 높은 운동을 시작하기 전에 진료 때 상담하세요.</p>
+     <p>가슴 통증, 평소와 다른 심한 숨참이나 어지럼이 생기면 운동을 멈추세요. 금연하고 술은 줄이세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5303" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/#exercise">다이어트 운동 자료</a></p>
+    </div>
+   </details>
+   <details id="topic-hypertension-urgent" hidden open>
+    <summary>언제 병원에 가나요?</summary>
+    <div class="guide-body">
+     <p>갑자기 가슴이 심하게 아프거나 숨쉬기 어렵거나, 한쪽 얼굴이나 팔에 힘이 빠지거나 말이 어눌해지면 혈압을 다시 재느라 기다리지 말고 119에 전화하세요.</p>
+     <p>응급 증상 없이 위 혈압이 180을 넘거나 아래 혈압이 120을 넘으면 가만히 앉아 1분 이상 기다린 뒤 다시 재세요. 다시 재도 그 정도로 높으면 바로 의료기관에 연락해 안내를 받으세요.</p>
+     <p>그보다 낮아도 평소나 진료 때 정한 목표보다 높은 수치가 반복되면 기록을 남기고 진료 일정을 상의하세요. 혈압약을 임의로 추가 복용하지 마세요.</p>
+     <p><a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-high-blood-pressure/monitoring-your-blood-pressure-at-home/" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+    </div>
+   </details>
+   <details id="topic-hypertension-followup" hidden open>
+    <summary>합병증과 정기검사</summary>
+    <div class="guide-body">
+     <p>혈압이 높아도 증상이 없을 수 있습니다. 장기간 조절이 안 되면 뇌졸중, 심장병, 콩팥병의 위험이 커집니다.</p>
+     <p>진료 때 집에서 잰 혈압과 복용 중인 약 목록을 보여주세요. 의료진은 필요한 경우 혈액·소변검사로 콩팥 기능과 다른 위험요인을 살펴보고, 개인별 혈압 목표와 다음 진료일을 정합니다.</p>
+     <p>내 혈압 목표 ______ / ______ mmHg    다음 진료일 ______</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6765" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+    </div>
+   </details>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
   </section>
   <section id="panel-diabetes" aria-labelledby="diabetes-title" hidden>
    <h2 id="diabetes-title">당뇨</h2>
+   <nav class="condition-nav" aria-label="당뇨 하위 메뉴">
+    <a href="/#diabetes-measure" data-topic="diabetes-measure" data-topic-group="diabetes">집에서 혈당 재기</a>
+    <a href="/#diabetes-medicine" data-topic="diabetes-medicine" data-topic-group="diabetes">당뇨약과 인슐린</a>
+    <a href="/#diabetes-food" data-topic="diabetes-food" data-topic-group="diabetes">식단</a>
+    <a href="/#diabetes-activity" data-topic="diabetes-activity" data-topic-group="diabetes">운동과 생활습관</a>
+    <a href="/#diabetes-urgent" data-topic="diabetes-urgent" data-topic-group="diabetes">저혈당과 응급 대처</a>
+    <a href="/#diabetes-followup" data-topic="diabetes-followup" data-topic-group="diabetes">합병증과 정기검사</a>
+   </nav>
+   <details id="topic-diabetes-measure" hidden open>
+    <summary>집에서 혈당 재기</summary>
+    <div class="guide-body">
+     <p>혈당을 재기 전에 비누로 손을 씻고 잘 말리세요. 측정기 사용법에 따라 재고, 혈당 숫자와 식사 전후 여부를 함께 적으세요.</p>
+     <p>공복, 식전, 식후 중 언제 얼마나 자주 잴지는 약과 치료 계획에 따라 다릅니다. 진료 때 나에게 필요한 측정 시간과 목표를 확인하세요.</p>
+     <p>혈당 기록<br>
+날짜 ______  시간 ______  식전·식후 ______  혈당 ______ mg/dL<br>
+식사·운동·약·증상 메모 ____________________</p>
+     <p><a href="https://www.diabetes.or.kr/bbs/?code=guide&amp;mode=view&amp;number=2100&amp;page=1" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+    </div>
+   </details>
+   <details id="topic-diabetes-medicine" hidden open>
+    <summary>당뇨약과 인슐린</summary>
+    <div class="guide-body">
+     <p>약 이름, 복용 시간, 식사와의 관계를 확인하세요. 인슐린은 제품마다 주사하는 시간이 다릅니다. 용량을 임의로 바꾸지 마세요.</p>
+     <p>약을 잊었거나, 아파서 식사를 못 하거나, 검사 때문에 금식해야 한다면 약마다 대처가 다르므로 처방한 곳에 문의하세요.</p>
+     <p>인슐린이나 저혈당을 일으킬 수 있는 약을 쓰는 분은 저혈당 대처법과 휴대할 포도당을 미리 챙기세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6471" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+    </div>
+   </details>
+   <details id="topic-diabetes-food" hidden open>
+    <summary>식단</summary>
+    <div class="guide-body">
+     <p>식사 시간을 가능한 일정하게 유지하고, 밥·면·빵의 양을 한 끼에 몰아 먹지 마세요.</p>
+     <p>채소와 두부·생선·살코기 같은 단백질 반찬을 곁들이고, 단 음료 대신 물이나 무가당 차를 고르세요. 과일은 주스보다 통과일로, 양은 나에게 맞게 정하세요.</p>
+     <p>콩팥병이 있거나 인슐린을 사용한다면 식사량과 간식은 의료진과 상의해 정하세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5305" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/#diet">다이어트 식단 자료</a></p>
+    </div>
+   </details>
+   <details id="topic-diabetes-activity" hidden open>
+    <summary>운동과 생활습관</summary>
+    <div class="guide-body">
+     <p>처음에는 편한 신발을 신고 평지 걷기부터 시작하세요. 몸이 적응하면 시간을 조금씩 늘리세요.</p>
+     <p>인슐린이나 저혈당을 일으킬 수 있는 약을 사용 중이면 운동 전후 혈당 확인 계획을 세우고 포도당을 휴대하세요. 발에 상처가 있거나 감각이 둔하면 운동 종류와 강도를 진료 때 확인하세요.</p>
+     <p><a href="https://www.diabetes.or.kr/bbs/?category=M&amp;code=faq" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/#exercise">다이어트 운동 자료</a></p>
+    </div>
+   </details>
+   <details id="topic-diabetes-urgent" hidden open>
+    <summary>저혈당과 응급 대처</summary>
+    <div class="guide-body">
+     <p>식은땀, 손 떨림, 심한 허기나 어지럼이 생기면 혈당을 재세요. 혈당이 70 mg/dL 이하이고 의식이 또렷해 삼킬 수 있다면 포도당 15 g을 섭취하세요. 15분 뒤 다시 재고 여전히 낮으면 같은 방법을 반복하세요.</p>
+     <p>의식이 흐리거나 삼킬 수 없으면 입에 음식이나 음료를 넣지 말고 즉시 119에 전화하세요.</p>
+     <p>혈당이 높으면서 구토가 계속되거나 숨이 깊고 빨라지거나 의식이 흐려지면 즉시 응급 진료를 받으세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5305" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+    </div>
+   </details>
+   <details id="topic-diabetes-followup" hidden open>
+    <summary>합병증과 정기검사</summary>
+    <div class="guide-body">
+     <p>당화혈색소는 최근 몇 달간의 평균적인 혈당 상태를 보는 검사입니다. 내 목표와 검사 간격을 진료 때 확인하세요.</p>
+     <p>혈당과 함께 혈압·콜레스테롤을 관리하고, 의료진과 눈 검사, 콩팥을 보는 혈액·소변검사, 발 검사의 일정을 정하세요.</p>
+     <p>발바닥과 발가락 사이를 매일 확인하세요. 상처나 색 변화가 보이면 미루지 말고 진료를 받으세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6692" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+    </div>
+   </details>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
   </section>
   <section id="panel-dyslipidemia" aria-labelledby="dyslipidemia-title" hidden>
    <h2 id="dyslipidemia-title">고지혈증</h2>
+   <nav class="condition-nav" aria-label="고지혈증 하위 메뉴">
+    <a href="/#dyslipidemia-results" data-topic="dyslipidemia-results" data-topic-group="dyslipidemia">검사 결과 읽기</a>
+    <a href="/#dyslipidemia-medicine" data-topic="dyslipidemia-medicine" data-topic-group="dyslipidemia">콜레스테롤약 복용</a>
+    <a href="/#dyslipidemia-food" data-topic="dyslipidemia-food" data-topic-group="dyslipidemia">식단</a>
+    <a href="/#dyslipidemia-activity" data-topic="dyslipidemia-activity" data-topic-group="dyslipidemia">운동과 생활습관</a>
+    <a href="/#dyslipidemia-urgent" data-topic="dyslipidemia-urgent" data-topic-group="dyslipidemia">언제 병원에 가나요?</a>
+    <a href="/#dyslipidemia-followup" data-topic="dyslipidemia-followup" data-topic-group="dyslipidemia">합병증과 정기검사</a>
+   </nav>
+   <details id="topic-dyslipidemia-results" hidden open>
+    <summary>검사 결과 읽기</summary>
+    <div class="guide-body">
+     <p>LDL 콜레스테롤은 혈관에 지방이 쌓이는 위험과 관련해 중요하게 보는 수치입니다. 중성지방은 식사, 음주, 혈당의 영향을 받을 수 있습니다. HDL 콜레스테롤도 함께 확인합니다.</p>
+     <p>LDL 목표는 심장병이나 뇌졸중 병력, 당뇨병 등 개인 위험에 따라 다릅니다. 검사표의 참고 범위와 함께 진료 때 정한 내 목표를 확인하세요.</p>
+     <p>내 LDL ______  내 LDL 목표 ______  중성지방 ______ mg/dL</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6709" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+    </div>
+   </details>
+   <details id="topic-dyslipidemia-medicine" hidden open>
+    <summary>콜레스테롤약 복용</summary>
+    <div class="guide-body">
+     <p>스타틴은 LDL을 낮추고, 환자에 따라 심근경색이나 뇌졸중의 위험을 줄이는 데 도움이 됩니다. 검사 수치가 좋아져도 임의로 끊지 마세요.</p>
+     <p>설명하기 어려운 근육통이나 근력 저하가 새로 생기면 약을 처방한 곳에 알려주세요. 새 약이나 건강기능식품을 시작할 때는 복용 목록을 의료진이나 약사에게 보여주세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6715" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+    </div>
+   </details>
+   <details id="topic-dyslipidemia-food" hidden open>
+    <summary>식단</summary>
+    <div class="guide-body">
+     <p>삼겹살·버터·가공육을 자주 먹는다면 생선·콩·두부나 기름기 적은 고기로 바꿔 보세요. 채소, 통곡물, 콩처럼 식이섬유가 많은 음식을 챙기세요.</p>
+     <p>중성지방이 높다면 술과 단 음료, 달콤한 간식부터 줄이세요. 중성지방이 매우 높아 별도 식단을 안내받았다면 그 계획을 따르세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6714" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/#diet">다이어트 식단 자료</a></p>
+    </div>
+   </details>
+   <details id="topic-dyslipidemia-activity" hidden open>
+    <summary>운동과 생활습관</summary>
+    <div class="guide-body">
+     <p>걷기나 자전거처럼 계속할 수 있는 운동을 고르세요. 짧은 시간부터 시작해 조금씩 늘리고, 오래 앉아 있다면 중간에 일어나 움직이세요.</p>
+     <p>금연하고 술을 줄이세요. 체중 관리가 필요한 경우 한 끼 식사와 활동 계획을 작게 정해 꾸준히 실천하세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6715" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/#exercise">다이어트 운동 자료</a></p>
+    </div>
+   </details>
+   <details id="topic-dyslipidemia-urgent" hidden open>
+    <summary>언제 병원에 가나요?</summary>
+    <div class="guide-body">
+     <p>검진에서 LDL이나 중성지방이 높게 나왔다면 결과지를 가지고 진료를 예약하세요. 부모나 형제자매가 젊은 나이에 심근경색을 겪었다면 진료 때 알려주세요.</p>
+     <p>갑자기 심한 가슴 통증이나 호흡곤란이 생기거나, 한쪽 팔다리에 힘이 빠지고 말이 어눌해지면 즉시 119에 전화하세요.</p>
+     <p>중성지방이 매우 높다고 들은 분에게 심한 윗배 통증과 반복 구토가 생기면 응급 진료를 받으세요.</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6715" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+    </div>
+   </details>
+   <details id="topic-dyslipidemia-followup" hidden open>
+    <summary>합병증과 정기검사</summary>
+    <div class="guide-body">
+     <p>LDL이 높으면 혈관에 지방이 쌓여 심근경색이나 뇌경색 위험이 커질 수 있습니다. 중성지방이 매우 높으면 급성 췌장염 위험도 높아집니다.</p>
+     <p>약을 시작하거나 변경한 뒤에는 혈액검사로 치료 효과를 확인합니다. 다음 검사 날짜와 금식이 필요한지 미리 확인하세요.</p>
+     <p>다음 지질검사일 ______   금식 안내 ____________________</p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6715" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+    </div>
+   </details>
+   <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
+  </section>
+  <section id="panel-vaccination" aria-labelledby="vaccination-title" hidden>
+   <h2 id="vaccination-title">예방접종</h2>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
   </section>
   <section id="panel-research" aria-label="논문 요약" hidden>
@@ -159,10 +356,19 @@ const sections = new Map(sectionLinks.map(tab => [
  document.getElementById('panel-' + tab.dataset.section)
 ]));
 const researchPanel = document.getElementById('panel-research');
+const topicLinks = [...document.querySelectorAll('[data-topic]')];
+const topics = new Map(topicLinks.map(link => [link.dataset.topic, link.dataset.topicGroup]));
 
 function showSection() {
  const hash = location.hash.slice(1);
- const selected = research ? 'research' : sections.has(hash) ? hash : 'diet';
+ const selected = research ? 'research' : topics.get(hash) ?? (sections.has(hash) ? hash : 'diet');
+ const selectedTopic = topics.has(hash) ? hash : topicLinks.find(link => link.dataset.topicGroup === selected)?.dataset.topic;
+ for (const link of topicLinks) {
+  const active = selectedTopic === link.dataset.topic;
+  if (active) link.setAttribute('aria-current', 'location');
+  else link.removeAttribute('aria-current');
+  document.getElementById('topic-' + link.dataset.topic).hidden = !active;
+ }
  const showDiet = selected === 'diet' || selected === 'exercise';
  dietNav.hidden = !showDiet;
  for (const link of sectionLinks) {
@@ -348,6 +554,11 @@ mealGuide.append(materialActions(
  '/materials/weight-management-meal.pdf'
 ));
 
+for (const topic of topicLinks) {
+ const guide = document.getElementById('topic-' + topic.dataset.topic);
+ guide.append(materialActions(topic.textContent, guide.querySelector('.guide-body')));
+}
+
 const exerciseGuides = [/* PUBLIC_EXERCISE_GUIDES */];
 const exerciseGuideIds = new Set(exerciseGuides.map(item => item.id));
 if (!research) {
@@ -367,7 +578,7 @@ async function load() {
    const container = panel.querySelector('[data-materials]');
    const matches = items.filter(item => item.category === category && !exerciseGuideIds.has(item.id));
    if (matches.length) container.replaceWith(...matches.map(article));
-   else if (category === '식단' || (category === '운동' && exerciseGuides.length)) container.remove();
+   else if (category === '식단' || (category === '운동' && exerciseGuides.length) || panel.querySelector('.condition-nav')) container.remove();
    else {
     const empty = element('p', '공개된 자료가 아직 없습니다.');
     empty.className = 'empty';
