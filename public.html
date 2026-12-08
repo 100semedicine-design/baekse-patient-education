@@ -11,13 +11,14 @@
 .site-header{position:sticky;top:0;z-index:2;width:100%;padding:0;display:block;background:#fff}
 .brand-row{display:flex;align-items:center;min-height:3.25rem}
 .brand{font-size:1.125rem;font-weight:750;color:inherit;text-decoration:none}
-.tabs{display:grid;grid-template-columns:repeat(6,minmax(max-content,1fr));gap:.25rem;overflow-x:auto}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(5.25rem,1fr));gap:.25rem;overflow-x:auto}
 .tabs a{display:grid;place-items:center;min-height:3rem;padding:.3rem .2rem;border-radius:0;border-bottom:3px solid transparent;text-align:center;font-weight:650;white-space:nowrap;padding-inline:.7rem}
 .tabs a:hover,.tabs a[aria-current]{background:#eaf4ed}
 .tabs a[aria-current]{border-bottom-color:#16634f;color:#143f33}
 .diet-nav{gap:.5rem;padding:.4rem 0 .55rem;border-top:1px solid #e4ebe6}
 .condition-nav{gap:.5rem;margin:0 0 1rem}
 .condition-nav a{display:flex;align-items:center;min-height:2.75rem;padding-inline:.8rem;background:#fff;border:1px solid #d6e3da}
+#panel-hypertension .condition-nav:not([hidden]){display:grid;grid-auto-flow:column;grid-auto-columns:minmax(7.5rem,1fr);overflow-x:auto}#panel-hypertension .condition-nav a{justify-content:center;text-align:center}
 .condition-nav a[aria-current]{border-color:#16634f}
 .product-nav{padding:.65rem 0;border-block:1px solid #d6e3da}
 .diet-nav a{display:flex;align-items:center;min-height:2.75rem;padding-inline:1rem}
@@ -74,6 +75,7 @@ main{width:100%;padding:0}
 .gastric-depth-diagram svg,.gastric-shape-diagram svg{width:100%;display:block;height:auto}
 .gastric-depth-diagram svg{max-width:18rem}.gastric-depth-diagram svg text{font-size:13px;fill:#292520}.gastric-depth-diagram p,.gastric-shape-diagram p{margin:.35rem 0 0}
 .gastric-shape-diagram{margin:1rem 0}.gastric-shape-diagram ul{grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:.5rem 0}.gastric-shape-diagram li{min-width:0}.gastric-shape-diagram svg{max-width:9rem}
+.colon-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}.colon-photos figure{margin:.4rem 0}.colon-clinical-photo{max-width:40rem}.colon-visual .borrmann-crop img{max-height:none;object-fit:fill}.colon-single-diagram{max-width:26rem}.colon-single-diagram svg{display:block;width:100%}.colon-single-diagram svg text{font-size:13px;fill:#292520}.colon-visual .gastric-shape-diagram li p{font-size:.9rem}@media print{.colon-single-diagram svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .borrmann-photo-grid{display:grid;grid-template-columns:minmax(0,38rem);gap:1rem}.borrmann-photo-grid figure{margin:.35rem 0}.borrmann-photo-grid figcaption{margin:.3rem 0}.borrmann-photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.borrmann-photo-pair span{display:block;font-size:.85rem;margin-top:.25rem}.borrmann-photo-grid>figure>img{max-width:29.5rem}.borrmann-crop{position:relative;overflow:hidden;border-radius:.45rem}.borrmann-crop img{position:absolute;max-width:none;max-height:none;object-fit:fill;border-radius:0}.borrmann-photo-grid .borrmann-crop img{max-height:none;object-fit:fill}
 .gastric-treatment-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style-position:inside;padding:0}.gastric-treatment-steps li{margin:0;padding:.65rem;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}.gastric-treatment-steps svg{display:block;width:100%;height:auto}.gastric-treatment-steps p{margin:.25rem 0 0}@media screen and (max-width:34rem){.gastric-treatment-steps{grid-template-columns:1fr}.gastric-treatment-steps svg{max-width:15rem}}@media print{.gastric-treatment-steps svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .gastric-borrmann-diagram ul{grid-template-columns:repeat(2,minmax(0,1fr))}.gastric-borrmann-diagram svg{max-width:15rem}
@@ -333,19 +335,58 @@ main{width:100%;padding:0}
    <details id="topic-hypertension-activity" hidden open>
     <summary>운동과 생활습관</summary>
     <div class="guide-body">
-     <p>운동을 쉬었다면 평지 걷기부터 짧게 시작하고, 몸이 적응하면 시간을 늘리세요. 대화할 수 있는 정도로 움직이세요.</p>
-     <p>근력운동은 가벼운 강도로 시작하고, 힘을 쓸 때 숨을 내쉬세요. 혈압 조절이 잘 안 되거나 심장질환이 있다면 강도 높은 운동을 시작하기 전에 진료 때 상담하세요.</p>
-     <p>가슴 통증, 평소와 다른 심한 숨참이나 어지럼이 생기면 운동을 멈추세요. 금연하고 술은 줄이세요.</p>
-     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5303" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/#exercise">다이어트 운동 자료</a></p>
+     <h3>혈압을 낮추는 운동의 기본</h3>
+     <p>평지 빠르게 걷기처럼 중간 강도의 유산소 운동을 <strong>주간 합계 150분</strong>을 목표로 하고, 가벼운 근력운동을 주 2~3일 곁들입니다. 많이 쉬었다면 짧게 시작해 몸 상태에 맞춰 시간을 늘리세요.</p>
+     <h3>유산소 운동 · 매일 하기 쉬운 운동부터</h3>
+     <ol>
+      <li><strong>준비운동 5~10분</strong> · 천천히 걷고 팔과 발목을 가볍게 움직입니다.</li>
+      <li><strong>본운동</strong> · 평지 빠르게 걷기, 실내 자전거, 수중 걷기 중 편한 운동을 고르세요. 중간 강도는 숨이 조금 차도 문장으로 대화할 수 있고, 노래하기는 힘든 정도입니다.</li>
+      <li><strong>정리운동 5~10분</strong> · 갑자기 멈추지 말고 천천히 움직이며 숨을 고릅니다. 어지러우면 안전한 곳에 앉으세요.</li>
+     </ol>
+     <p>한 번에 30분이 부담스러우면 5~10분씩 나눠도 됩니다. 무릎이 불편하다면 평지, 실내 자전거 또는 수중 걷기부터 시작하세요. 베타차단제를 복용하면 맥박이 평소처럼 오르지 않을 수 있으므로 대화 가능 여부와 몸의 느낌을 기준으로 삼으세요.</p>
+     <h3>근력운동 · 의자와 벽을 활용하세요</h3>
+     <p>주 2일, 하루 이상 쉬어가며 시작합니다. 각 동작은 편하게 할 수 있는 강도로 8~12회씩 1세트부터 하고, 적응하면 2세트까지 늘릴 수 있습니다. 동작 사이에는 숨이 편해질 때까지 쉬고, <strong>힘을 쓸 때 숨을 내쉬고 돌아올 때 들이마십니다.</strong></p>
+     <ul>
+      <li><strong>의자에서 일어나기</strong> · 안정된 의자에 앉아 발바닥을 바닥에 붙입니다. 앞으로 살짝 기울여 일어나고, 다시 천천히 앉습니다. 필요하면 팔걸이를 이용하세요.</li>
+      <li><strong>벽 밀기</strong> · 벽에 손을 대고 팔꿈치를 굽혀 몸을 벽 쪽으로 이동합니다. 숨을 내쉬며 벽을 밀어 돌아옵니다.</li>
+      <li><strong>발뒤꿈치 들기</strong> · 벽이나 튼튼한 의자를 잡고 발뒤꿈치를 천천히 들어 올렸다 내립니다.</li>
+      <li><strong>밴드 당기기</strong> · 밴드를 안전하게 고정하고, 허리를 편 채 팔꿈치를 몸 옆으로 당겼다가 천천히 풉니다.</li>
+     </ul>
+     <p>숨을 참거나 매우 무거운 무게를 들면 운동 중 혈압이 크게 오를 수 있습니다. 균형이 불안하다면 벽이나 의자를 잡을 수 있는 동작부터 하세요.</p>
+     <h3>4주 시작 계획</h3>
+     <ol>
+      <li><strong>1주차</strong> · 편한 속도로 10분씩 주 4~5일 걷습니다.</li>
+      <li><strong>2주차</strong> · 15분씩 주 5일 걷고, 가벼운 근력운동을 주 2일 시작합니다.</li>
+      <li><strong>3주차</strong> · 대화할 수 있는 속도로 20~25분씩 주 5일 걷습니다.</li>
+      <li><strong>4주차 이후</strong> · 몸 상태가 편하면 30분씩 주 5일, 근력운동 주 2~3일을 목표로 합니다.</li>
+     </ol>
+     <p>주차는 예시입니다. 피로·통증이 오래가면 시간을 줄이거나 이전 주 계획을 더 오래 유지하세요.</p>
+     <h3>운동을 쉬고 진료팀과 상의할 때</h3>
+     <p>안정 시 혈압이 평소보다 크게 높거나 최근 약을 바꾼 뒤 어지럽다면 그날 운동을 미루고 진료팀에 문의하세요. 혈압이 잘 조절되지 않거나 심장질환이 있는 분은 고강도 운동이나 무거운 근력운동을 시작하기 전에 상의하세요.</p>
+     <p>운동 중 가슴 통증, 평소와 다른 심한 숨참, 실신할 것 같은 느낌이 오면 즉시 멈추세요. 가슴 통증이 심하거나 숨쉬기 어렵거나 한쪽 마비·말 어눌함이 갑자기 생기면 119에 연락하세요.</p>
+     <h3>운동 효과를 돕는 생활습관</h3>
+     <ul>
+      <li><strong>오래 앉아 있는 시간 줄이기</strong> · TV를 보거나 일할 때 중간에 일어나 집이나 사무실을 가볍게 걸으세요.</li>
+      <li><strong>싱겁게 먹기</strong> · 국물은 적게 먹고 소스·양념은 따로 덜어 쓰세요. 채소·통곡물·콩·생선을 활용하세요. 콩팥병이 있으면 칼륨 함량이 높은 소금 대체제는 먼저 의료진에게 확인하세요.</li>
+      <li><strong>체중과 수면 관리</strong> · 과체중이라면 지속할 수 있는 식사와 활동부터 조정하세요. 코골이와 낮 졸림이 심하면 수면무호흡 평가가 필요한지 상의하세요.</li>
+      <li><strong>금연하고 술 줄이기</strong> · 금연은 심장과 혈관을 보호합니다. 음주량과 횟수를 줄이세요.</li>
+      <li><strong>혈압과 운동 기록하기</strong> · 운동 종류, 시간, 몸 상태를 적으세요. 가정혈압은 운동 직후를 피하고 운동·카페인·흡연 후 최소 30분이 지난 다음 안정된 상태에서 측정합니다. 혈압약은 처방대로 복용하세요.</li>
+     </ul>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5303" target="_blank" rel="noopener noreferrer">질병관리청 · 고혈압 환자의 운동요법</a> · <a href="https://academic.oup.com/eurheartj/article/45/38/3912/7741010" target="_blank" rel="noopener noreferrer">유럽심장학회 고혈압 진료지침</a></p>
     </div>
    </details>
    <details id="topic-hypertension-urgent" hidden open>
     <summary>언제 병원에 가나요?</summary>
     <div class="guide-body">
-     <p>갑자기 가슴이 심하게 아프거나 숨쉬기 어렵거나, 한쪽 얼굴이나 팔에 힘이 빠지거나 말이 어눌해지면 혈압을 다시 재느라 기다리지 말고 119에 전화하세요.</p>
-     <p>응급 증상 없이 위 혈압이 180을 넘거나 아래 혈압이 120을 넘으면 가만히 앉아 1분 이상 기다린 뒤 다시 재세요. 다시 재도 그 정도로 높으면 바로 의료기관에 연락해 안내를 받으세요.</p>
-     <p>그보다 낮아도 평소나 진료 때 정한 목표보다 높은 수치가 반복되면 기록을 남기고 진료 일정을 상의하세요. 혈압약을 임의로 추가 복용하지 마세요.</p>
-     <p><a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-high-blood-pressure/monitoring-your-blood-pressure-at-home/" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+     <h3>증상이 없어도 혈압을 확인하세요</h3>
+     <p>고혈압은 대부분 증상이 없습니다. 건강검진에서 혈압이 높게 나왔거나 집에서 잰 혈압이 여러 날 높다면, 평소 몸이 편해도 외래 진료를 예약하세요. 가정혈압 평균이 <strong>위 혈압 135 또는 아래 혈압 85 mmHg 이상</strong>이면 기록을 가지고 상담하세요. 치료 중인 분의 목표는 개인별로 다를 수 있습니다.</p>
+     <h3>정기 진료를 받으면 좋은 때</h3>
+     <ul><li>검진에서 처음 높은 혈압이 나왔거나, 평소보다 높은 수치가 여러 번 나올 때</li><li>고혈압약을 시작하거나 바꾼 뒤 효과와 부작용을 확인할 때</li><li>혈압이 안정적이어도 정해진 진료일에 약과 혈압 기록을 점검할 때</li><li>당뇨병, 콩팥병, 심장질환이 있거나 최근 체중·복용약이 달라졌을 때</li></ul>
+     <p>처음 진단을 받았거나 약을 바꾼 시기에는 더 가까운 간격으로, 혈압이 안정되면 진료팀과 정한 간격으로 확인하세요. 외래에서는 혈압 목표와 약 복용 여부, 필요한 콩팥 기능·소변검사 등을 함께 살핍니다.</p>
+     <h3>두통이나 어지럼이 반복될 때</h3>
+     <p>두통, 어지럼, 두근거림은 혈압 외에도 여러 원인으로 생길 수 있습니다. 증상이 반복되면 발생 시간, 당시 혈압, 복용약을 적어 진료 때 보여주세요. 약을 바꾼 뒤 일어설 때 어지럽거나 발목이 붓는다면 복용량을 스스로 바꾸지 말고 의료진과 상의하세요.</p>
+     <p>진료 전 5~7일 동안 가능하면 아침과 저녁에 잰 혈압과 최근 검진 결과·약 목록을 가져오세요. <a href="/#hypertension-measure">집에서 혈압 재는 방법</a></p>
+     <p><a href="https://kdca.go.kr/bbs/kdca/49/246722/download.do" target="_blank" rel="noopener noreferrer">질병관리청 · 일차 의료용 고혈압 권고안</a></p>
     </div>
    </details>
    <details id="topic-hypertension-followup" hidden open>
@@ -355,6 +396,10 @@ main{width:100%;padding:0}
      <p>진료 때 집에서 잰 혈압과 복용 중인 약 목록을 보여주세요. 의료진은 필요한 경우 혈액·소변검사로 콩팥 기능과 다른 위험요인을 살펴보고, 개인별 혈압 목표와 다음 진료일을 정합니다.</p>
      <p>내 혈압 목표 ______ / ______ mmHg    다음 진료일 ______</p>
      <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6765" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+     <h3>즉시 도움을 받아야 하는 신호</h3>
+     <p>갑자기 가슴이 심하게 아프거나 숨쉬기 어렵거나, 한쪽 얼굴이나 팔에 힘이 빠지거나 말이 어눌해지면 혈압을 다시 재느라 기다리지 말고 119에 전화하세요.</p>
+     <p>응급 증상 없이 위 혈압이 180을 넘거나 아래 혈압이 120을 넘으면 가만히 앉아 1분 이상 기다린 뒤 다시 재세요. 다시 재도 그 정도로 높으면 바로 의료기관에 연락해 안내를 받으세요.</p>
+     <p><a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-high-blood-pressure/monitoring-your-blood-pressure-at-home/" target="_blank" rel="noopener noreferrer">미국심장협회 · 가정혈압과 응급 대응</a></p>
     </div>
    </details>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
@@ -811,6 +856,51 @@ main{width:100%;padding:0}
   <p>붉은 부분은 암이 침범한 범위를 보여줍니다. 조기위암과 진행성 위암은 위벽 침범 깊이로 구분합니다.</p>
 </section>
 </template>
+<template id="colon-visual-polyps"><section class="colon-visual">
+<h3>모양으로 보는 대장용종 · 파리 분류</h3><p>대장 점막에서 얼마나 튀어나왔거나 패였는지 살펴봅니다. 점선은 주변 점막의 높이입니다.</p>
+<figure class="gastric-shape-diagram"><ul><li><strong>0-Ip 목 있는 돌출형</strong><svg viewBox="0 0 100 53" aria-hidden="true"><path d="M4 26H40Q45 26 45 19Q33 18 35 11Q36 5 49 5Q63 5 64 12Q66 18 54 19Q54 26 62 26H96V52H4Z" fill="#f5c5b2"/><path d="M4 26H40Q45 26 45 19Q33 18 35 11Q36 5 49 5Q63 5 64 12Q66 18 54 19Q54 26 62 26H96" fill="none" stroke="#8c363e" stroke-width="2.5"/><path d="M4 26H96" stroke="#674b4b" opacity=".68" stroke-dasharray="3 3"/></svg><p>가느다란 줄기 끝에 용종 머리가 달려 있습니다.</p></li>
+<li><strong>0-Is 목 없는 돌출형</strong><svg viewBox="0 0 100 53" aria-hidden="true"><path d="M4 26H25Q31 25 33 18Q39 6 52 8Q64 7 71 20Q73 26 78 26H96V52H4Z" fill="#f5c5b2"/><path d="M4 26H25Q31 25 33 18Q39 6 52 8Q64 7 71 20Q73 26 78 26H96" fill="none" stroke="#8c363e" stroke-width="2.5"/><path d="M4 26H96" stroke="#674b4b" opacity=".68" stroke-dasharray="3 3"/></svg><p>줄기 없이 넓은 바닥으로 점막에 붙어 있습니다.</p></li>
+<li><strong>0-IIa 얕은 융기형</strong><svg viewBox="0 0 100 53" aria-hidden="true"><path d="M4 26H20Q27 26 34 20Q43 16 56 17Q70 16 78 23Q83 26 96 26V52H4Z" fill="#f5c5b2"/><path d="M4 26H20Q27 26 34 20Q43 16 56 17Q70 16 78 23Q83 26 96 26" fill="none" stroke="#8c363e" stroke-width="2.5"/><path d="M4 26H96" stroke="#674b4b" opacity=".68" stroke-dasharray="3 3"/></svg><p>주변 점막보다 조금 올라옵니다.</p></li>
+<li><strong>0-IIb 평탄형</strong><svg viewBox="0 0 100 53" aria-hidden="true"><path d="M4 26H96V52H4Z" fill="#f5c5b2"/><path d="M4 26H96" fill="none" stroke="#8c363e" stroke-width="2.5"/><path d="M4 26H96" stroke="#674b4b" opacity=".68" stroke-dasharray="3 3"/></svg><p>높이 차가 거의 없고 색이나 표면 무늬가 단서가 됩니다.</p></li>
+<li><strong>0-IIc 얕은 함몰형</strong><svg viewBox="0 0 100 53" aria-hidden="true"><path d="M4 26H26Q34 26 39 31Q51 39 64 31Q70 26 78 26H96V52H4Z" fill="#f5c5b2"/><path d="M4 26H26Q34 26 39 31Q51 39 64 31Q70 26 78 26H96" fill="none" stroke="#8c363e" stroke-width="2.5"/><path d="M4 26H96" stroke="#674b4b" opacity=".68" stroke-dasharray="3 3"/></svg><p>주변보다 살짝 들어가 있습니다.</p></li>
+<li><strong>0-III 깊은 함몰형</strong><svg viewBox="0 0 100 53" aria-hidden="true"><path d="M4 26H24Q33 25 38 36Q45 51 52 48Q60 46 65 36Q71 26 80 26H96V52H4Z" fill="#f5c5b2"/><path d="M4 26H24Q33 25 38 36Q45 51 52 48Q60 46 65 36Q71 26 80 26H96" fill="none" stroke="#8c363e" stroke-width="2.5"/><path d="M4 26H96" stroke="#674b4b" opacity=".68" stroke-dasharray="3 3"/></svg><p>깊게 패인 표재성 병변입니다. 깊은 침범 가능성을 평가합니다.</p></li></ul></figure>
+<h3>실제 대장내시경 사진</h3>
+<div class="colon-photos"><figure class="gastric-stage-gallery colon-clinical-photo"><div class="borrmann-crop" style="aspect-ratio:79/62"><img src="https://www.panafrican-med-journal.com/content/article/34/21055/full/fig/th1.png" alt="목이 있는 대장용종" style="width:189.873417721519%;left:-1.2658227848101267%;top:-1.6129032258064515%"></div><figcaption>0-Ip · 줄기 끝에 용종 머리가 보입니다. <a href="https://www.panafrican-med-journal.com/content/article/34/21055/full/" target="_blank" rel="noopener noreferrer">Nejjari·Aourarh, 그림 1A 발췌</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption></figure>
+<figure class="gastric-stage-gallery colon-clinical-photo"><img src="https://mdpi-res.com/cancers/cancers-15-03805/article_deploy/html/images/cancers-15-03805-g002.png" alt="얕게 올라온 대장 병변을 일반 백색광과 영상강화 내시경으로 본 사진"><figcaption>0-IIa · 같은 얕은 융기형 병변을 다른 내시경 방식으로 관찰한 사진입니다. <a href="https://www.mdpi.com/2072-6694/15/15/3805#fig_body_display_cancers-15-03805-f002" target="_blank" rel="noopener noreferrer">Cancers, 그림 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption></figure></div>
+<p>두 모양이 섞여 보일 수도 있습니다. 모양은 병변을 설명하는 기준이며, 선종·톱니모양 병변 등의 조직 종류나 암 여부는 조직검사 결과와 함께 판단합니다. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10432230/#fig1" target="_blank" rel="noopener noreferrer">목 없는 돌출형과 얕은 함몰형 등 추가 사례 보기</a></p>
+</section></template>
+<template id="colon-visual-colorectal-cancer"><section class="colon-visual">
+<h3>조기 대장암과 진행성 대장암 · 장벽 침범 깊이</h3>
+<div class="gastric-depth-diagram"><figure><figcaption><strong>조기 대장암 · 점막·점막하층</strong></figcaption><svg viewBox="0 0 235 113" aria-hidden="true"><path d="M6 20H133V41H6Z" fill="#f8cfc4"/><path d="M6 41H133V65H6Z" fill="#f9e8b6"/><path d="M6 65H133V87H6Z" fill="#dceade"/><path d="M6 87H133V105H6Z" fill="#e6eaef"/><path d="M6 41H133M6 65H133M6 87H133" stroke="#726f6a" stroke-dasharray="3 2"/><text x="141" y="35">점막</text><text x="141" y="56">점막하층</text><text x="141" y="79">근육층</text><text x="141" y="101">더 바깥층</text><path d="M39 20Q52 7 64 15Q82 6 96 20Q102 32 89 40Q90 48 79 51Q62 59 53 48Q40 47 39 20Z" fill="#a02e46"/></svg><p>점막에 국한된 경우는 Tis, 점막하층에 침범한 경우는 T1로 표시합니다.</p></figure><figure><figcaption><strong>진행성 대장암 · 근육층 이상</strong></figcaption><svg viewBox="0 0 235 113" aria-hidden="true"><path d="M6 20H133V41H6Z" fill="#f8cfc4"/><path d="M6 41H133V65H6Z" fill="#f9e8b6"/><path d="M6 65H133V87H6Z" fill="#dceade"/><path d="M6 87H133V105H6Z" fill="#e6eaef"/><path d="M6 41H133M6 65H133M6 87H133" stroke="#726f6a" stroke-dasharray="3 2"/><text x="141" y="35">점막</text><text x="141" y="56">점막하층</text><text x="141" y="79">근육층</text><text x="141" y="101">더 바깥층</text><path d="M37 20Q52 4 65 15Q84 6 101 20Q106 39 94 54Q96 65 86 75Q82 86 68 81Q57 87 50 74Q51 66 43 55Q35 45 37 20Z" fill="#a02e46"/></svg><p>근육층까지 침범하면 T2, 그보다 깊게 침범하면 범위에 따라 T3 또는 T4입니다.</p></figure></div>
+<p>붉은색은 암이 침범한 범위입니다. T는 장벽 침범 깊이를 나타냅니다. 최종 병기는 림프절과 원격 전이 여부까지 종합하며, 내시경 모양만으로 침범 깊이를 확정할 수는 없습니다. <a href="https://www.cancer.go.kr/lay1/program/S1T211C214/cancer/view.do?cancer_seq=3797&menu_seq=3810" target="_blank" rel="noopener noreferrer">국가암정보센터 · 대장암의 병기</a></p>
+<h3>실제 대장내시경 사례</h3><div class="colon-photos"><figure class="gastric-stage-gallery colon-clinical-photo"><div class="borrmann-crop" style="aspect-ratio:218/162"><img src="https://media.springernature.com/lw685/springer-static/image/art%3A10.1007%2Fs10689-019-00132-w/MediaObjects/10689_2019_132_Fig1_HTML.jpg" alt="조기 대장암. 대장 점막에 작게 솟은 병변" style="width:314.2201834862385%;left:-0.45871559633027525%;top:0%"></div><figcaption>조기 대장암 · 작게 솟아 보인 T1 사례입니다. <a href="https://link.springer.com/article/10.1007/s10689-019-00132-w" target="_blank" rel="noopener noreferrer">Langers 등, 그림 1a 발췌</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption></figure>
+<figure class="gastric-stage-gallery colon-clinical-photo"><div class="borrmann-crop" style="aspect-ratio:632/510"><img src="https://www.frontiersin.org/files/Articles/1367173/xml-images/fonc-14-1367173-g001.webp" alt="진행성 대장암. 큰 종괴로 대장 내부 공간이 좁아진 모습" style="width:231.0126582278481%;left:-7.2784810126582276%;top:-0.9803921568627451%"></div><figcaption>진행성 대장암 · 종괴가 장 안쪽을 좁힌 임상 T2 사례입니다. <a href="https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2024.1367173/full#f1" target="_blank" rel="noopener noreferrer">Frontiers in Oncology, 그림 1A 발췌</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption></figure></div>
+</section></template>
+<template id="colon-visual-diverticular-disease"><section class="colon-visual">
+<h3>대장게실은 장벽 바깥쪽으로 나온 주머니입니다</h3>
+<figure class="gastric-stage-gallery colon-single-diagram">
+<svg viewBox="0 0 360 155" aria-hidden="true"><path d="M16 43H148C153 43 156 47 156 53V77C156 100 169 113 187 113C205 113 218 100 218 77V53C218 47 221 43 226 43H344V66H235V78C235 108 216 130 187 130C157 130 139 108 139 78V66H16Z" fill="#f5c5b2" stroke="#8c363e" stroke-width="2"/><path d="M16 44H145M228 44H344" stroke="#8c363e" stroke-width="3"/><path d="M187 36V51m-5-6 5 6 5-6M288 105H225m6-5-6 5 6 5" stroke="#344951" stroke-width="2" fill="none"/><text x="22" y="29">대장 안쪽</text><text x="153" y="27">게실 입구</text><text x="248" y="97">게실 주머니</text><text x="22" y="81">대장벽</text></svg><figcaption>대장 안에서 보이는 것은 주머니로 들어가는 입구입니다.</figcaption></figure>
+<h3>실제 대장내시경 사진</h3><figure class="gastric-stage-gallery colon-clinical-photo"><img src="https://mdpi-res.com/jpm/jpm-12-01713/article_deploy/html/images/jpm-12-01713-g003.png" alt="대장 점막 사이사이에 보이는 여러 개의 둥근 게실 입구"><figcaption>대장 안쪽 점막에 보이는 여러 개의 둥근 구멍이 게실의 입구입니다. <a href="https://www.mdpi.com/2075-4426/12/10/1713" target="_blank" rel="noopener noreferrer">Tursi 등, 그림 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption></figure>
+<p>게실이 있는 상태를 게실증이라고 합니다. 게실 주변에 염증이 생긴 경우는 게실염이라고 부릅니다.</p>
+</section></template>
+<template id="colon-visual-ulcerative-colitis"><section class="colon-visual">
+<h3>염증이 어디까지 퍼졌나요? · 몬트리올 분류</h3><p>붉은색은 직장에서 시작해 이어지는 염증 범위의 예입니다.</p>
+<figure class="gastric-shape-diagram"><ul><li><strong>E1 직장염형</strong><svg viewBox="22 8 145 129" aria-hidden="true"><path d="M39 102V33Q39 22 50 22H137Q148 22 148 33V73Q148 90 128 90H106Q95 90 95 103V122" fill="none" stroke="#f0c5b6" stroke-width="15" stroke-linecap="round"/><path d="M95 104V122" fill="none" stroke="#a02e46" stroke-width="15" stroke-linecap="round"/></svg><p>염증이 직장에만 있습니다.</p></li>
+<li><strong>E2 좌측 대장염형</strong><svg viewBox="22 8 145 129" aria-hidden="true"><path d="M39 102V33Q39 22 50 22H137Q148 22 148 33V73Q148 90 128 90H106Q95 90 95 103V122" fill="none" stroke="#f0c5b6" stroke-width="15" stroke-linecap="round"/><path d="M148 34V73Q148 90 128 90H106Q95 90 95 103V122" fill="none" stroke="#a02e46" stroke-width="15" stroke-linecap="round"/></svg><p>직장에서 시작해 왼쪽 대장 굽이까지의 범위에 있습니다.</p></li>
+<li><strong>E3 광범위 대장염형</strong><svg viewBox="22 8 145 129" aria-hidden="true"><path d="M39 102V33Q39 22 50 22H137Q148 22 148 33V73Q148 90 128 90H106Q95 90 95 103V122" fill="none" stroke="#f0c5b6" stroke-width="15" stroke-linecap="round"/><path d="M84 22H137Q148 22 148 33V73Q148 90 128 90H106Q95 90 95 103V122" fill="none" stroke="#a02e46" stroke-width="15" stroke-linecap="round"/><circle cx="148" cy="33" r="2.4" fill="#423c3c"/></svg><p>염증이 왼쪽 대장 굽이를 넘어 더 위쪽까지 이어집니다.</p></li></ul></figure>
+<h3>점막의 염증이 얼마나 심해 보이나요? · Mayo 내시경 점수</h3>
+<figure class="gastric-stage-gallery colon-clinical-photo"><img src="https://mdpi-res.com/bioengineering/bioengineering-09-00632/article_deploy/html/images/bioengineering-09-00632-g001.png" alt="궤양성 대장염의 내시경 점수 0점, 1점, 2점, 3점 비교"><figcaption>사진 (a)~(d)는 Mayo 내시경 점수 0~3점의 실제 사례입니다. <a href="https://www.mdpi.com/2306-5354/9/11/632" target="_blank" rel="noopener noreferrer">Bioengineering, 그림 1</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption></figure>
+<ul><li><strong>0점 · 정상 또는 비활동</strong> / 뚜렷한 활동성 염증이 보이지 않습니다.</li><li><strong>1점 · 경도</strong> / 점막이 붉어지고 혈관 무늬가 옅어집니다.</li><li><strong>2점 · 중등도</strong> / 혈관 무늬가 잘 보이지 않고 점막이 쉽게 출혈하거나 얕게 벗겨집니다.</li><li><strong>3점 · 중증</strong> / 저절로 출혈하거나 궤양이 보입니다.</li></ul><p>Mayo 사진은 한 구간의 점막 상태를 보여줍니다. 몬트리올 범위를 판단할 때는 내시경에서 염증이 확인된 위치를 함께 기록합니다.</p>
+</section></template>
+<template id="colon-visual-crohns-disease"><section class="colon-visual">
+<h3>그림으로 보는 크론병의 내시경 활동도</h3><p>의료진은 내시경으로 관찰한 여러 장 구간에서 궤양의 크기, 궤양이 차지하는 면적, 염증이 보이는 면적, 장이 좁아진 정도를 종합합니다. 이 평가법을 SES-CD라고 합니다.</p>
+<figure class="gastric-shape-diagram"><ul><li><strong>비활동 소견의 예</strong><svg viewBox="0 0 128 75" aria-hidden="true"><rect x="5" y="7" width="118" height="61" rx="24" fill="#f3c3b7" stroke="#a26259" stroke-width="2"/></svg><p>관찰한 점막에 뚜렷한 궤양이 보이지 않습니다.</p></li>
+<li><strong>작고 드문 궤양의 예</strong><svg viewBox="0 0 128 75" aria-hidden="true"><rect x="5" y="7" width="118" height="61" rx="24" fill="#f3c3b7" stroke="#a26259" stroke-width="2"/><circle cx="34" cy="35" r="4" fill="#a02e46"/><circle cx="66" cy="26" r="4" fill="#a02e46"/><circle cx="88" cy="45" r="4" fill="#a02e46"/></svg><p>입안이 헐 때처럼 작고 둥근 아프타 궤양이 드문드문 보일 수 있습니다.</p></li>
+<li><strong>넓거나 큰 궤양의 예</strong><svg viewBox="0 0 128 75" aria-hidden="true"><rect x="5" y="7" width="118" height="61" rx="24" fill="#f3c3b7" stroke="#a26259" stroke-width="2"/><path d="M22 30Q48 13 100 31M22 47Q65 31 99 49" fill="none" stroke="#a02e46" stroke-width="8" stroke-linecap="round"/></svg><p>길고 큰 궤양이 여러 곳에서 보일 수 있고, 장이 좁아졌는지도 확인합니다.</p></li></ul></figure>
+<h3>실제 내시경에서 보이는 크론병 소견</h3>
+<figure class="gastric-stage-gallery colon-clinical-photo"><img src="https://cdn.ncbi.nlm.nih.gov/pmc/blobs/297b/4977735/7cdcae0dc514/ce-2016-090f2.jpg" alt="크론병의 내시경 사진 A 길게 난 궤양, B 조약돌처럼 울퉁불퉁한 점막, C 줄지어 보이는 작은 아프타 궤양"><figcaption>A는 길게 난 궤양, B는 조약돌처럼 울퉁불퉁한 점막, C는 줄지어 보이는 작은 아프타 궤양입니다. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4977735/#f2-ce-2016-090" target="_blank" rel="noopener noreferrer">Lee·Lee, Clinical Endoscopy, 그림 2</a> · <a href="https://creativecommons.org/licenses/by-nc/3.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 3.0</a></figcaption></figure>
+<p>한 장의 사진으로 크론병의 전체 중증도를 정할 수는 없습니다. 내시경에서 관찰한 구간의 점수와 증상, 혈액·대변 검사 및 필요한 영상검사를 함께 봅니다. <a href="https://www.e-guide.ecco-ibd.eu/resources/calculator/simple-endoscopic-score-ses-cd" target="_blank" rel="noopener noreferrer">유럽 크론병·대장염학회 · SES-CD 평가 기준</a></p>
+</section></template>
 <template id="gastric-photo-early">
 <section class="gastric-photo-comparison">
   <h3>조기위암 · 파리 분류</h3>
@@ -1933,6 +2023,10 @@ for (const [topic, products] of productGuides) {
   if (topic === 'vaccination-pneumococcal' && ['prevenar20', 'capvaxive'].includes(product.id)) {
    const comparison = document.getElementById('pneumococcal-comparison');
    guide.querySelector('.content').append(comparison.content.cloneNode(true));
+  }
+  if (isColonoscopy) {
+   const visual = document.getElementById('colon-visual-' + product.id);
+   if (visual) guide.querySelector('.content').prepend(visual.content.cloneNode(true));
   }
   if (isGastroscopy) {
    const photos = document.getElementById('gastric-photo-' + product.id);
