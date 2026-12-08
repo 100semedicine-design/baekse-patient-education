@@ -60,6 +60,7 @@ main{width:100%;padding:0}
 @media(max-width:38rem){.glucose-steps{grid-template-columns:1fr}}
 @media print{.glucose-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.glucose-steps li{grid-template-columns:13mm 1fr;print-color-adjust:exact}}
 .serotype-comparison{white-space:normal;margin-top:1.5rem}.serotype-comparison h3,.serotype-comparison h4{margin:1rem 0 .5rem}.serotype-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.6rem}.serotype-group{border:1px solid #a7bab5;padding:.65rem;border-radius:.6rem}.serotype-group h4{margin:0 0 .45rem}.serotype-group ul{display:flex;flex-wrap:wrap;list-style:none;padding:0;margin:0;gap:.3rem}.serotype-group li{border:1px solid #a7bab5;border-radius:.35rem;padding:.1rem .38rem;background:#edf6f2}.serotype-bars{list-style:none;padding:0}.serotype-bars li{display:grid;grid-template-columns:5rem minmax(2rem,1fr) minmax(7rem, 40%);align-items:center;gap:.4rem;margin:.4rem 0}.serotype-track{display:block;background:#e1e9e7;height:.65rem;border-radius:.25rem}.serotype-track>span{display:block;height:100%;background:#227563;border-radius:inherit}@media print{.serotype-track,.serotype-track>span{print-color-adjust:exact;-webkit-print-color-adjust:exact}.serotype-group,.serotype-bars li{break-inside:avoid}}
+.glucose-video{display:block;width:100%;max-width:36rem;aspect-ratio:16/9;border:0;border-radius:.55rem;background:#f5f8f5}@media print{.glucose-video{display:none}}
 </style>
 </head>
 <body>
@@ -233,13 +234,16 @@ main{width:100%;padding:0}
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 51h19c8 0 12-5 12-11V23c0-5-8-5-8 0v7h-1v-5c0-7-10-7-10 0v8h-2c-5 0-9 5-10 11z" fill="#f5cbbb"/><path d="M52 30l11-11 5 5-11 11z" fill="#c8e1ea"/><path d="M53 34l-6 6m-1 5c-6 7-5 11-1 12 4 0 6-4 1-12z" fill="#f29189"/></svg><div><strong>3. 손끝 옆쪽 채혈하기</strong><p>손가락 끝의 옆쪽을 찌르고, 세게 쥐어짜지 말고 시험지에 피를 대세요.</p></div></li>
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="14" width="39" height="48" rx="5" fill="#d9eaf5"/><rect x="23" y="9" width="19" height="11" rx="3" fill="#fff"/><path d="M22 31h19m-19 8h15m-15 8h12"/><path d="M38 54l17-20 6 5-17 20-8 3z" fill="#f3d898"/></svg><div><strong>4. 결과 기록하기</strong><p>수치와 측정 시간, 식사 전후 여부를 함께 적으세요.</p></div></li>
      </ol>
+     <h3>영상으로 따라 하는 자가혈당 측정</h3>
+     <iframe class="glucose-video" src="https://www.youtube-nocookie.com/embed/2fKh70kh9tM" title="삼성서울병원 교육 영상 · 자가혈당측정 똑똑하게 활용하기" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+     <p><a href="https://www.youtube.com/watch?v=2fKh70kh9tM" target="_blank" rel="noopener noreferrer">삼성서울병원 교육 영상 유튜브에서 보기</a></p>
      <h3>이럴 때 재면 도움이 돼요</h3>
-     <ul>
-      <li><strong>아침에 일어나 음식이나 음료를 먹기 전</strong> · 공복 혈당을 확인할 때.</li>
-      <li><strong>식사 직전과 첫 숟가락부터 2시간 뒤</strong> · 같은 끼니 전후를 비교해 음식이 혈당에 미치는 영향을 볼 때.</li>
-      <li><strong>잠들기 전이나 운동 전후</strong> · 인슐린이나 저혈당을 일으킬 수 있는 약을 쓴다면 의료진에게 확인한 일정에 맞춰 재세요.</li>
-      <li><strong>식은땀, 떨림, 어지럼이 있을 때</strong> · 저혈당이 의심되면 바로 확인하고 <a href="/#diabetes-urgent">저혈당 대처 안내</a>를 따르세요.</li>
-      <li><strong>아프거나, 약이 바뀌었거나, 평소와 다른 수치가 반복될 때</strong> · 평소보다 자주 확인해야 하는지 진료팀에 문의하세요.</li>
+     <ul class="glucose-steps">
+      <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 53h56M17 51a20 20 0 0 1 40 0M37 11v11M14 23l7 8m39-8-7 8" fill="#f3d898"/></svg><div><strong>아침 공복</strong><p>일어나서 음식이나 열량이 있는 음료를 먹기 전에 확인하세요.</p></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="36" r="22" fill="#d9eaf5"/><circle cx="32" cy="36" r="12"/><circle cx="55" cy="54" r="14" fill="#fff"/><path d="M55 46v8h6"/></svg><div><strong>식사 직전과 식후 2시간</strong><p>식후 2시간은 첫 숟가락부터 셉니다. 같은 끼니의 전후 수치를 비교해 보세요.</p></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 59h55M12 59V33m0 15h49v11m-46-11v-8h15c11 0 15 4 15 8M52 10a16 16 0 1 0 14 20A15 15 0 0 1 52 10z" fill="#d9eaf5"/></svg><div><strong>잠들기 전이나 운동 전후</strong><p>인슐린이나 저혈당을 일으킬 수 있는 약을 쓴다면 진료팀과 정한 시간에 재세요.</p></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 59 35 16a3 3 0 0 1 5 0l21 43z" fill="#f3d898"/><path d="M37 29v13m0 8h.1" stroke-width="4"/></svg><div><strong>식은땀·떨림·어지럼이 있을 때</strong><p>저혈당이 의심되면 바로 확인하고 <a href="/#diabetes-urgent">저혈당 대처 안내</a>를 따르세요.</p></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="17" width="50" height="41" rx="6" fill="#ceeadc"/><path d="M37 27v21M26 37h22" stroke-width="5"/></svg><div><strong>아프거나 약이 바뀌었을 때</strong><p>평소와 다른 수치가 반복될 때에도 평소보다 자주 재야 하는지 진료팀에 문의하세요.</p></div></li>
      </ul>
      <p>치료 방법에 따라 필요한 측정 횟수와 시간은 다릅니다. 나에게 맞는 측정 계획과 목표는 진료 때 확인하세요.</p>
      <p><strong>기록 예시</strong><br>날짜 ______　시간 ______　식전·식후 ______　혈당 ______ mg/dL<br>식사·운동·약·증상 메모 ____________________</p>
@@ -328,9 +332,17 @@ main{width:100%;padding:0}
    <details id="topic-dyslipidemia-medicine" hidden open>
     <summary>콜레스테롤약 복용</summary>
     <div class="guide-body">
-     <p>스타틴은 LDL을 낮추고, 환자에 따라 심근경색이나 뇌졸중의 위험을 줄이는 데 도움이 됩니다. 검사 수치가 좋아져도 임의로 끊지 마세요.</p>
-     <p>설명하기 어려운 근육통이나 근력 저하가 새로 생기면 약을 처방한 곳에 알려주세요. 새 약이나 건강기능식품을 시작할 때는 복용 목록을 의료진이나 약사에게 보여주세요.</p>
-     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6715" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+     <h3>LDL을 낮추면 심근경색과 뇌졸중을 줄일 수 있어요</h3>
+     <p>스타틴은 LDL 콜레스테롤을 낮추는 대표 약입니다. 대규모 임상시험을 모아 분석했을 때 LDL이 약 39 mg/dL 낮아질 때마다 심근경색, 뇌졸중 등을 포함한 주요 혈관질환 위험이 상대적으로 약 21% 낮아졌습니다. 이미 심근경색이나 뇌경색을 겪는 등 원래 위험이 높은 분은 같은 비율로 위험이 줄어도 실제 예방되는 환자 수가 더 많습니다.</p>
+     <h3>대부분 잘 복용하며 심한 부작용은 드뭅니다</h3>
+     <p>대규모 시험에서 스타틴 때문에 늘어난 근육통이나 근력 저하는 첫해 1,000명당 약 11건이었습니다. 스타틴은 혈당을 조금 높일 수 있어 당뇨병 위험이 있는 분은 혈당을 함께 확인합니다. 치료가 필요한 분에게는 심근경색과 뇌졸중을 예방하는 이득이 대체로 더 큽니다.</p>
+     <h3>복용 중 증상이 생기면 이렇게 하세요</h3>
+     <ul>
+      <li>새로 근육통이나 근력 저하가 생기면 처방한 곳에 연락하세요. 심한 근육통이나 근력 저하와 함께 소변이 콜라색으로 변하면 즉시 진료받으세요.</li>
+      <li>의료진은 LDL이 얼마나 낮아졌는지 확인하고, 필요하면 간 수치나 근육 효소를 검사합니다. 다른 약이나 건강기능식품을 시작하거나 임신을 계획할 때는 복용 목록을 알려주세요.</li>
+      <li>LDL 수치가 좋아져도 약을 임의로 끊지 마세요. 불편이 계속되면 용량이나 스타틴 종류를 바꾸거나 에제티미브 같은 다른 약을 함께 쓰는 방법을 상의할 수 있습니다.</li>
+     </ul>
+     <p><a href="https://lipid.or.kr/reference/guideline.php?boardid=guideline&amp;idx=1456&amp;mode=view" target="_blank" rel="noopener noreferrer">한국지질·동맥경화학회 2026년 진료지침</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/22607822/" target="_blank" rel="noopener noreferrer">LDL 저하 효과 분석</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36049498/" target="_blank" rel="noopener noreferrer">근육 증상 분석</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38554713/" target="_blank" rel="noopener noreferrer">혈당 영향 분석</a></p>
     </div>
    </details>
    <details id="topic-dyslipidemia-food" hidden open>
@@ -635,7 +647,7 @@ const vaccineProducts = {
   {
    "id": "prevenar20",
    "name": "프리베나20",
-   "desc": "프리베나20은 폐렴구균의 혈청형 20종을 포함하는 단백결합 백신(PCV20)입니다. 국내 허가상 생후 6주부터 사용할 수 있으며, 성인은 보통 1회 접종합니다. 소아 일정은 나이와 앞서 맞은 백신에 따라 달라집니다.\n\n해당 혈청형으로 인한 폐렴과 침습성 감염(균혈증, 수막염 등)을 예방하는 데 사용합니다. 소아 허가에는 급성 중이염 예방도 포함됩니다. 아래 그림에서 두 제품이 함께 포함하는 혈청형과 각 제품에만 들어 있는 혈청형을 확인할 수 있습니다.",
+   "desc": "프리베나20은 폐렴구균의 혈청형 20종을 포함하는 단백결합 백신(PCV20)입니다. 국내 허가상 생후 6주부터 사용할 수 있으며, 성인은 보통 1회 접종합니다. 소아 일정은 나이와 앞서 맞은 백신에 따라 달라집니다.\n\n해당 혈청형으로 인한 폐렴과 침습성 감염(균혈증, 수막염 등)을 예방하는 데 사용합니다. 소아 허가에는 급성 중이염 예방도 포함됩니다. 아래 그림에서 두 제품이 함께 포함하는 혈청형과 각 제품에만 들어 있는 혈청형을 확인할 수 있습니다.\n\n프리베나13에서 무엇이 추가됐나요?\n프리베나20은 프리베나13(PCV13)에 들어 있는 13종을 모두 포함하고, 여기에 7종을 더한 백신입니다.\n• 기존 13종 · 1, 3, 4, 5, 6A, 6B, 7F, 9V, 14, 18C, 19A, 19F, 23F\n• 새로 추가된 7종 · 8, 10A, 11A, 12F, 15B, 22F, 33F\n\n왜 20가 백신이 개발됐나요?\n프리베나13이 도입된 뒤 백신에 들어 있는 혈청형이 일으키는 감염은 줄었습니다. 하지만 13가 백신에 들어 있지 않은 혈청형도 폐렴이나 침습성 감염을 계속 일으켰습니다. 프리베나20은 이런 감염 중 더 많은 부분을 예방할 수 있도록 단백결합 백신이 대상으로 삼는 혈청형을 넓힌 제품입니다.\n\n국내에서도 추가된 혈청형이 확인됐나요?\n2017~2019년 국내 16개 병원의 침습성 감염 분리균 411건에서, 프리베나20에 추가된 혈청형 중 10A형은 9.5%, 22F형은 6.1%, 11A형은 5.1%였습니다. 아래 막대그래프에서 전체 결과를 볼 수 있습니다.\nhttps://pubmed.ncbi.nlm.nih.gov/36045056/\n\n프리베나13을 이미 맞았다면\n프리베나20이 필요한지와 접종 간격은 나이, 기저질환, 프리베나13·23가 백신 등 이전 접종 기록에 따라 달라집니다. 접종 기록을 가지고 의료진과 상의하세요.\n\n프리베나13과 프리베나20의 구성 비교 자료\nhttps://www.cdc.gov/mmwr/volumes/71/wr/mm7104a1.htm",
    "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202402578"
   },
   {
@@ -763,8 +775,8 @@ const vaccineProducts = {
   {
    "id": "arexvy",
    "name": "아렉스비",
-   "desc": "성인의 RSV 하기도 질환을 예방하는 백신입니다. 60세 이상 또는 국내 허가 연령에 해당하는 고위험 성인이 대상입니다. 팔 통증이나 피로가 생길 수 있습니다.",
-   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6958"
+   "desc": "아렉스비는 어떤 백신인가요?\n아렉스비는 성인에서 RSV(호흡기세포융합바이러스)가 일으키는 폐렴 등 하기도 질환을 예방하는 재조합 백신입니다. 국내 허가 대상은 60세 이상 성인과 RSV 하기도 질환 위험이 높은 18~59세 성인입니다. 팔에 근육주사로 1회 접종합니다. 이미 접종했다면 매년 반복하기 전에 접종 기록을 의료진에게 보여주세요. 영유아나 임신 중 영아 보호를 위한 예방 방법은 별도로 상담하세요.\n\nRSV는 얼마나 위험한가요?\n많은 사람은 콧물·기침 등 감기처럼 앓고 회복합니다. 하지만 어린 영아, 고령층, 만성 심장·폐질환이 있거나 면역이 약한 사람은 세기관지염이나 폐렴, 호흡곤란으로 입원할 수 있습니다. 성인에서는 천식·만성폐쇄성폐질환이나 심부전이 악화될 수 있습니다. 숨쉬기 힘들거나 입술이 파래지거나, 아기가 숨을 멈추는 증상이 보이면 즉시 응급진료를 받으세요.\n\n국내에서는 얼마나 유행하나요?\n국내에서는 주로 가을부터 겨울 사이에 늘고, 해마다 유행 시기와 크기가 달라집니다. 질병관리청이 2026년 12월 1일 발표한 병원급 223곳 표본감시에서 주간 RSV 입원 신고는 44주 92명 → 45주 106명 → 46주 170명 → 47주 214명이었습니다. 이 4주 동안 신고된 582명 중 0~6세는 506명(86.9%), 65세 이상은 46명(7.9%)이었습니다. 표본 의료기관에 신고된 입원 수치입니다.\nhttps://kdca.go.kr/bbs/kdca/42/311146/download.do\n이어 48주(11월 22~28일)에는 병원급 표본감시에서 바이러스성 급성호흡기감염증 입원 신고의 11.4%가 RSV였습니다.\nhttps://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261203163904112&q_bbsSn=1010&q_clsfNo=2\n\n접종으로 어떤 효과를 기대할 수 있나요?\n60세 이상을 대상으로 한 임상시험의 첫 유행철에 RSV 하기도 질환은 접종군 12,466명 중 7명, 위약군 12,494명 중 40명에서 발생했습니다. 연구에서 계산한 상대 예방효과는 82.6%였습니다. 18~59세 고위험군의 허가 근거는 60세 이상에서 확인된 항체 반응과의 비교입니다.\nhttps://www.ema.europa.eu/en/documents/product-information/arexvy-epar-product-information_en.pdf\n\n접종 전에 무엇을 확인하나요?\n접종 부위 통증, 피로, 근육통, 두통이 흔합니다. 이전에 백신 성분에 심한 알레르기 반응이 있었다면 접종 전에 알리세요. 미국 FDA의 65세 이상 관찰자료에서는 접종 후 42일 동안 길랭–바레 증후군이 접종 100만 건당 약 7건 더 발생한 것으로 추정됐습니다. 접종 후 새로 다리나 팔의 힘이 빠지는 증상이 빠르게 진행하면 즉시 진료받으세요.\nhttps://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/fda-requires-guillain-barre-syndrome-gbs-warning-prescribing-information-rsv-vaccines-abrysvo-and\n\n손을 자주 씻고 기침이 날 때는 옷소매로 가리세요. 호흡기 증상이 있는 동안에는 아기나 고령층과의 가까운 접촉을 줄이세요.\nhttps://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6958",
+   "url": "https://www.health.kr/drug/2024122600001"
   },
   {
    "id": "mresvia",
