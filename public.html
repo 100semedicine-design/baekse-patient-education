@@ -78,6 +78,7 @@ main{width:100%;padding:0}
    <a href="/#dyslipidemia" data-section="dyslipidemia">고지혈증</a>
    <a href="/#diet" id="diet-tab">다이어트</a>
    <a href="/#colonoscopy" data-section="colonoscopy">검사 후 안내</a>
+   <a href="/#endoscopy" data-section="endoscopy">내시경</a>
    <a href="/#vaccination" data-section="vaccination">예방접종</a>
   </nav>
   <nav id="diet-nav" class="diet-nav" aria-label="다이어트 하위 메뉴" hidden>
@@ -399,6 +400,7 @@ main{width:100%;padding:0}
    <details id="topic-dyslipidemia-medicine" hidden open>
     <summary>콜레스테롤약 복용</summary>
     <div class="guide-body">
+     <p>위 메뉴에서 약물 계열을 선택한 뒤, 약 봉투에 적힌 성분명이나 상품명을 누르면 해당 약의 안내가 열립니다.</p>
      <h3>LDL을 낮추면 심근경색과 뇌졸중을 줄일 수 있어요</h3>
      <p>스타틴은 LDL 콜레스테롤을 낮추는 대표 약입니다. 대규모 임상시험을 모아 분석했을 때 LDL이 약 39 mg/dL 낮아질 때마다 심근경색, 뇌졸중 등을 포함한 주요 혈관질환 위험이 상대적으로 약 21% 낮아졌습니다. 이미 심근경색이나 뇌경색을 겪는 등 원래 위험이 높은 분은 같은 비율로 위험이 줄어도 실제 예방되는 환자 수가 더 많습니다.</p>
      <h3>대부분 잘 복용하며 심한 부작용은 드뭅니다</h3>
@@ -640,6 +642,27 @@ main{width:100%;padding:0}
   <section id="panel-research" aria-label="논문 요약" hidden>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
   </section>
+  <section id="panel-endoscopy" aria-labelledby="endoscopy-title" hidden>
+   <h2 id="endoscopy-title">내시경</h2>
+   <nav class="condition-nav" aria-label="내시경 종류">
+    <a href="/#endoscopy-gastroscopy" data-topic="endoscopy-gastroscopy" data-topic-group="endoscopy">위내시경</a>
+    <a href="/#endoscopy-colonoscopy" data-topic="endoscopy-colonoscopy" data-topic-group="endoscopy">대장내시경</a>
+   </nav>
+   <details id="topic-endoscopy-gastroscopy" hidden open>
+    <summary>위내시경 검사 후 안내</summary>
+    <div class="guide-body">
+     <h3>물과 식사는 언제부터 하나요?</h3>
+     <p>목에 뿌린 마취가 풀리고 의료진이 알려준 시간이 지난 뒤 물을 조금씩 마셔 보세요. 사레 없이 삼킬 수 있으면 부드러운 음식으로 시작하세요. 조직검사나 치료를 받았다면 검사기관이 안내한 식사 시간을 따르세요.</p>
+     <h3>수면내시경을 받았다면</h3>
+     <p>보호자와 함께 귀가해 쉬세요. 검사 후 24시간 동안 운전·기계 조작·음주·중요한 결정을 피하세요.</p>
+     <h3>조직검사를 받았다면</h3>
+     <p>결과를 확인하는 날짜와 방법을 챙기세요. 항혈소판제나 항응고제를 검사 때문에 중단했다면 언제 다시 복용할지 의료진에게 확인하세요.</p>
+     <h3>바로 진료가 필요한 증상</h3>
+     <p>피를 토하거나 검고 끈적한 변을 보거나, 가슴이나 배가 심하게 아프거나, 숨쉬기가 어렵다면 즉시 응급 진료를 받으세요. 쓰러지거나 이동하기 어려우면 119에 연락하세요.</p>
+     <p><a href="https://www.amc.seoul.kr/asan/healthinfo/management/managementDetail.do?managementId=44">서울아산병원 위내시경 안내</a> · <a href="https://www.amc.seoul.kr/health/personal/checkInformation.do?checkno=11">서울아산병원 수면 위내시경 안내</a></p>
+    </div>
+   </details>
+  </section>
 <section id="panel-colonoscopy" aria-labelledby="colonoscopy-title" hidden>
 <h2 id="colonoscopy-title">검사 후 안내</h2>
 <details>
@@ -768,6 +791,12 @@ const sections = new Map(sectionLinks.map(tab => [
  document.getElementById('panel-' + tab.dataset.section)
 ]));
 const researchPanel = document.getElementById('panel-research');
+const colonoscopyTopic = document.querySelector('#panel-colonoscopy details').cloneNode(true);
+colonoscopyTopic.id = 'topic-endoscopy-colonoscopy';
+colonoscopyTopic.open = true;
+colonoscopyTopic.hidden = true;
+sections.get('endoscopy').append(colonoscopyTopic);
+
 const topicLinks = [...document.querySelectorAll('[data-topic]')];
 const topics = new Map(topicLinks.map(link => [link.dataset.topic, link.dataset.topicGroup]));
 const vaccineProducts = {
@@ -991,6 +1020,7 @@ const vaccineProducts = {
  ]
 };
 const productRoutes = new Map();
+const medicineMenus = new Map();
 const productMenus = new Map();
 
 const diabetesMedicines = [
@@ -998,61 +1028,277 @@ const diabetesMedicines = [
   "id": "metformin",
   "name": "메트포민",
   "desc": "대표 성분명과 국내 상품명\n메트포르민 → 다이아벡스정·다이아벡스엑스알서방정, 글루파정\n\n간에서 만들어지는 포도당을 줄이고 몸이 인슐린을 잘 쓰도록 돕습니다. 단독으로 쓸 때 저혈당이 드뭅니다.\n\n처음에는 설사나 속 불편함이 생길 수 있습니다. 콩팥 기능이 나쁘거나 조영제를 쓰는 검사가 예정돼 있으면 의료진에게 알리세요.",
-  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=52"
+  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=52",
+  "medicines": [
+   {
+    "id": "dia-bex",
+    "name": "다이아벡스정",
+    "ingredient": "메트포르민",
+    "desc": "성분명과 계열\n메트포르민 · 메트포민\n\n일반정\n\n간에서 만들어지는 포도당을 줄이고 몸이 인슐린을 잘 쓰도록 돕습니다. 단독으로 쓸 때 저혈당이 드뭅니다.\n\n처음에는 설사나 속 불편함이 생길 수 있습니다. 콩팥 기능이 나쁘거나 조영제를 쓰는 검사가 예정돼 있으면 의료진에게 알리세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%8B%A4%EC%9D%B4%EC%95%84%EB%B2%A1%EC%8A%A4%EC%A0%95&searchYn=true"
+   },
+   {
+    "id": "dia-bex-xr",
+    "name": "다이아벡스엑스알서방정",
+    "ingredient": "메트포르민",
+    "desc": "성분명과 계열\n메트포르민 · 메트포민\n\n서방정은 약이 천천히 나오도록 만든 제형입니다. 복용법을 약 봉투에서 확인하세요.\n\n간에서 만들어지는 포도당을 줄이고 몸이 인슐린을 잘 쓰도록 돕습니다. 단독으로 쓸 때 저혈당이 드뭅니다.\n\n처음에는 설사나 속 불편함이 생길 수 있습니다. 콩팥 기능이 나쁘거나 조영제를 쓰는 검사가 예정돼 있으면 의료진에게 알리세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%8B%A4%EC%9D%B4%EC%95%84%EB%B2%A1%EC%8A%A4%EC%97%91%EC%8A%A4%EC%95%8C%EC%84%9C%EB%B0%A9%EC%A0%95&searchYn=true"
+   },
+   {
+    "id": "glupa",
+    "name": "글루파정",
+    "ingredient": "메트포르민",
+    "desc": "성분명과 계열\n메트포르민 · 메트포민\n\n일반정\n\n간에서 만들어지는 포도당을 줄이고 몸이 인슐린을 잘 쓰도록 돕습니다. 단독으로 쓸 때 저혈당이 드뭅니다.\n\n처음에는 설사나 속 불편함이 생길 수 있습니다. 콩팥 기능이 나쁘거나 조영제를 쓰는 검사가 예정돼 있으면 의료진에게 알리세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EA%B8%80%EB%A3%A8%ED%8C%8C%EC%A0%95&searchYn=true"
+   }
+  ]
  },
  {
   "id": "dpp4",
   "name": "DPP-4 억제제",
   "desc": "대표 성분명과 국내 상품명\n시타글립틴 → 자누비아\n리나글립틴 → 트라젠타\n제미글립틴 → 제미글로\n테네리글립틴 → 테넬리아\n에보글립틴 → 슈가논\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.",
-  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=52"
+  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=52",
+  "medicines": [
+   {
+    "id": "januvia",
+    "name": "자누비아",
+    "ingredient": "시타글립틴",
+    "desc": "성분명과 계열\n시타글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%9E%90%EB%88%84%EB%B9%84%EC%95%84&searchYn=true"
+   },
+   {
+    "id": "trajenta",
+    "name": "트라젠타",
+    "ingredient": "리나글립틴",
+    "desc": "성분명과 계열\n리나글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%8A%B8%EB%9D%BC%EC%A0%A0%ED%83%80&searchYn=true"
+   },
+   {
+    "id": "zemiglo",
+    "name": "제미글로",
+    "ingredient": "제미글립틴",
+    "desc": "성분명과 계열\n제미글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%A0%9C%EB%AF%B8%EA%B8%80%EB%A1%9C&searchYn=true"
+   },
+   {
+    "id": "tenelia",
+    "name": "테넬리아",
+    "ingredient": "테네리글립틴",
+    "desc": "성분명과 계열\n테네리글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%85%8C%EB%84%AC%EB%A6%AC%EC%95%84&searchYn=true"
+   },
+   {
+    "id": "suganon",
+    "name": "슈가논",
+    "ingredient": "에보글립틴",
+    "desc": "성분명과 계열\n에보글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%8A%88%EA%B0%80%EB%85%BC&searchYn=true"
+   }
+  ]
  },
  {
   "id": "sglt2",
   "name": "SGLT2 억제제",
   "desc": "대표 성분명과 국내 상품명\n엠파글리플로진 → 자디앙\n다파글리플로진 → 포슈가\n이나보글리플로진 → 엔블로\n포시가는 다파글리플로진의 과거 국내 상품명이며, 국내 품목이 취하되었습니다.\n\n소변으로 당이 더 많이 빠져나가게 합니다. 일부 제품은 환자 상태에 따라 심부전이나 만성콩팥병 치료에도 씁니다.\n\n생식기 가려움이나 탈수에 주의하세요. 수술·금식이 예정돼 있거나 아파서 먹지 못하면 중단과 재개 시점을 의료진에게 확인하세요. 복통·구토와 함께 숨이 깊고 빨라지면 혈당이 아주 높지 않아도 응급 진료를 받으세요.\n\nhttps://nedrug.mfds.go.kr/searchDrug?itemName=포시가정&searchYn=true\nhttps://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202004450",
-  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53"
+  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53",
+  "medicines": [
+   {
+    "id": "jardiance",
+    "name": "자디앙",
+    "ingredient": "엠파글리플로진",
+    "desc": "성분명과 계열\n엠파글리플로진 · SGLT2 억제제\n\n소변으로 당이 더 많이 빠져나가게 합니다. 일부 제품은 환자 상태에 따라 심부전이나 만성콩팥병 치료에도 씁니다.\n\n생식기 가려움이나 탈수에 주의하세요. 수술·금식이 예정돼 있거나 아파서 먹지 못하면 중단과 재개 시점을 의료진에게 확인하세요. 복통·구토와 함께 숨이 깊고 빨라지면 혈당이 아주 높지 않아도 응급 진료를 받으세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%9E%90%EB%94%94%EC%95%99&searchYn=true"
+   },
+   {
+    "id": "forsuga",
+    "name": "포슈가",
+    "ingredient": "다파글리플로진",
+    "desc": "성분명과 계열\n다파글리플로진 · SGLT2 억제제\n\n소변으로 당이 더 많이 빠져나가게 합니다. 일부 제품은 환자 상태에 따라 심부전이나 만성콩팥병 치료에도 씁니다.\n\n생식기 가려움이나 탈수에 주의하세요. 수술·금식이 예정돼 있거나 아파서 먹지 못하면 중단과 재개 시점을 의료진에게 확인하세요. 복통·구토와 함께 숨이 깊고 빨라지면 혈당이 아주 높지 않아도 응급 진료를 받으세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%8F%AC%EC%8A%88%EA%B0%80&searchYn=true"
+   },
+   {
+    "id": "enblo",
+    "name": "엔블로",
+    "ingredient": "이나보글리플로진",
+    "desc": "성분명과 계열\n이나보글리플로진 · SGLT2 억제제\n\n소변으로 당이 더 많이 빠져나가게 합니다. 일부 제품은 환자 상태에 따라 심부전이나 만성콩팥병 치료에도 씁니다.\n\n생식기 가려움이나 탈수에 주의하세요. 수술·금식이 예정돼 있거나 아파서 먹지 못하면 중단과 재개 시점을 의료진에게 확인하세요. 복통·구토와 함께 숨이 깊고 빨라지면 혈당이 아주 높지 않아도 응급 진료를 받으세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%97%94%EB%B8%94%EB%A1%9C&searchYn=true"
+   }
+  ]
  },
  {
   "id": "glp1",
   "name": "GLP-1 수용체 작용제",
   "desc": "대표 성분명과 국내 상품명\n세마글루티드 → 오젬픽프리필드펜(주사)\n둘라글루타이드 → 트루리시티 일회용 펜(주사)\n\n혈당이 높을 때 인슐린 분비를 돕고 포만감에도 영향을 줍니다. 같은 성분이라도 체중 관리용과 당뇨병용 제품은 허가와 사용법을 확인해야 합니다.\n\n메스꺼움이 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 수술이나 수면내시경 전에는 사용 사실을 알리세요.\n\nhttps://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202201737",
-  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=56"
+  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=56",
+  "medicines": [
+   {
+    "id": "ozempic",
+    "name": "오젬픽",
+    "ingredient": "세마글루티드",
+    "desc": "성분명과 계열\n세마글루티드 · GLP-1 수용체 작용제\n\n당뇨병 치료에 쓰는 프리필드펜 주사입니다.\n\n혈당이 높을 때 인슐린 분비를 돕고 포만감에도 영향을 줍니다. 같은 성분이라도 체중 관리용과 당뇨병용 제품은 허가와 사용법을 확인해야 합니다.\n\n메스꺼움이 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 수술이나 수면내시경 전에는 사용 사실을 알리세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%98%A4%EC%A0%AC%ED%94%BD&searchYn=true"
+   },
+   {
+    "id": "trulicity",
+    "name": "트루리시티",
+    "ingredient": "둘라글루타이드",
+    "desc": "성분명과 계열\n둘라글루타이드 · GLP-1 수용체 작용제\n\n일회용 펜 주사입니다.\n\n혈당이 높을 때 인슐린 분비를 돕고 포만감에도 영향을 줍니다. 같은 성분이라도 체중 관리용과 당뇨병용 제품은 허가와 사용법을 확인해야 합니다.\n\n메스꺼움이 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 수술이나 수면내시경 전에는 사용 사실을 알리세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%8A%B8%EB%A3%A8%EB%A6%AC%EC%8B%9C%ED%8B%B0&searchYn=true"
+   }
+  ]
  },
  {
   "id": "gip-glp1",
   "name": "GIP·GLP-1 이중 작용제",
   "desc": "대표 성분명과 국내 상품명\n터제파타이드 → 마운자로(프리필드펜주, 퀵펜주, 바이알주)\n\n두 종류의 수용체에 작용해 혈당 조절을 돕는 주사입니다. 주사 기구와 사용법은 제형에 따라 다릅니다.\n\n메스꺼움이나 구토가 생길 수 있습니다. 인슐린 등 다른 혈당약을 함께 사용 중이면 알리세요. 다른 GLP-1 계열 약을 임의로 함께 쓰지 마세요.",
-  "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202301984"
+  "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202301984",
+  "medicines": [
+   {
+    "id": "mounjaro",
+    "name": "마운자로",
+    "ingredient": "터제파타이드",
+    "desc": "성분명과 계열\n터제파타이드 · GIP·GLP-1 이중 작용제\n\n프리필드펜주·퀵펜주·바이알주가 있으며, 받은 제형의 설명서를 확인하세요.\n\n두 종류의 수용체에 작용해 혈당 조절을 돕는 주사입니다. 주사 기구와 사용법은 제형에 따라 다릅니다.\n\n메스꺼움이나 구토가 생길 수 있습니다. 인슐린 등 다른 혈당약을 함께 사용 중이면 알리세요. 다른 GLP-1 계열 약을 임의로 함께 쓰지 마세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A7%88%EC%9A%B4%EC%9E%90%EB%A1%9C&searchYn=true"
+   }
+  ]
  },
  {
   "id": "sulfonylurea",
   "name": "설포닐우레아",
   "desc": "대표 성분명과 국내 상품명\n글리메피리드 → 아마릴, 글리멜\n글리클라지드 → 디아미크롱 서방정\n\n췌장에서 인슐린 분비를 늘립니다. 식사를 거르면 저혈당이 생길 수 있으니 처방과 함께 안내받은 식사·복용 시간을 지키고, 저혈당 대처법을 익혀 두세요.",
-  "url": "https://diabetes.or.kr/bbs/?code=news&mode=view&number=2094&page=1"
+  "url": "https://diabetes.or.kr/bbs/?code=news&mode=view&number=2094&page=1",
+  "medicines": [
+   {
+    "id": "amaryl",
+    "name": "아마릴",
+    "ingredient": "글리메피리드",
+    "desc": "성분명과 계열\n글리메피리드 · 설포닐우레아\n\n췌장에서 인슐린 분비를 늘립니다. 식사를 거르면 저혈당이 생길 수 있으니 처방과 함께 안내받은 식사·복용 시간을 지키고, 저혈당 대처법을 익혀 두세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%95%84%EB%A7%88%EB%A6%B4&searchYn=true"
+   },
+   {
+    "id": "glimel",
+    "name": "글리멜",
+    "ingredient": "글리메피리드",
+    "desc": "성분명과 계열\n글리메피리드 · 설포닐우레아\n\n췌장에서 인슐린 분비를 늘립니다. 식사를 거르면 저혈당이 생길 수 있으니 처방과 함께 안내받은 식사·복용 시간을 지키고, 저혈당 대처법을 익혀 두세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EA%B8%80%EB%A6%AC%EB%A9%9C&searchYn=true"
+   },
+   {
+    "id": "diamicron-mr",
+    "name": "디아미크롬 서방정",
+    "ingredient": "글리클라지드",
+    "desc": "성분명과 계열\n글리클라지드 · 설포닐우레아\n\n췌장에서 인슐린 분비를 늘립니다. 식사를 거르면 저혈당이 생길 수 있으니 처방과 함께 안내받은 식사·복용 시간을 지키고, 저혈당 대처법을 익혀 두세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%94%94%EC%95%84%EB%AF%B8%ED%81%AC%EB%A1%AC&searchYn=true"
+   }
+  ]
  },
  {
   "id": "tzd",
   "name": "티아졸리딘디온",
   "desc": "대표 성분명과 국내 상품명\n피오글리타존 → 액토스\n\n몸이 인슐린을 더 잘 쓰도록 돕습니다. 체중이 늘거나 발목이 부을 수 있습니다. 심부전 병력을 미리 알리고, 붓거나 숨이 차면 의료진에게 연락하세요.",
-  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53"
+  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53",
+  "medicines": [
+   {
+    "id": "actos",
+    "name": "액토스",
+    "ingredient": "피오글리타존",
+    "desc": "성분명과 계열\n피오글리타존 · 티아졸리딘디온\n\n몸이 인슐린을 더 잘 쓰도록 돕습니다. 체중이 늘거나 발목이 부을 수 있습니다. 심부전 병력을 미리 알리고, 붓거나 숨이 차면 의료진에게 연락하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%95%A1%ED%86%A0%EC%8A%A4&searchYn=true"
+   }
+  ]
  },
  {
   "id": "agi",
   "name": "알파글루코시다제 억제제",
   "desc": "대표 성분명과 국내 상품명\n보글리보스 → 베이슨\n\n탄수화물이 분해되는 속도를 늦춰 식후 혈당이 급히 오르는 것을 줄입니다. 가스나 복부 불편감이 생길 수 있습니다. 인슐린이나 다른 약을 함께 써 저혈당이 생겼을 때는 포도당으로 대처하는 방법을 의료진에게 확인하세요.",
-  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53"
+  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53",
+  "medicines": [
+   {
+    "id": "basen",
+    "name": "베이슨",
+    "ingredient": "보글리보스",
+    "desc": "성분명과 계열\n보글리보스 · 알파글루코시다제 억제제\n\n탄수화물이 분해되는 속도를 늦춰 식후 혈당이 급히 오르는 것을 줄입니다. 가스나 복부 불편감이 생길 수 있습니다. 인슐린이나 다른 약을 함께 써 저혈당이 생겼을 때는 포도당으로 대처하는 방법을 의료진에게 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%B2%A0%EC%9D%B4%EC%8A%A8&searchYn=true"
+   }
+  ]
  },
  {
   "id": "insulin",
   "name": "인슐린",
   "desc": "대표 성분명과 국내 상품명\n기저 인슐린 글라진 → 란투스, 투제오\n기저 인슐린 데글루덱 → 트레시바\n식사 인슐린 리스프로 → 휴마로그\n식사 인슐린 글루리신 → 애피드라\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.",
-  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=58"
+  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=58",
+  "medicines": [
+   {
+    "id": "lantus",
+    "name": "란투스",
+    "ingredient": "인슐린 글라진",
+    "desc": "성분명과 계열\n인슐린 글라진 · 인슐린\n\n기저 인슐린입니다.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%9E%80%ED%88%AC%EC%8A%A4&searchYn=true"
+   },
+   {
+    "id": "toujeo",
+    "name": "투제오",
+    "ingredient": "인슐린 글라진",
+    "desc": "성분명과 계열\n인슐린 글라진 · 인슐린\n\n기저 인슐린입니다. 란투스와 성분은 같지만 농도가 다르므로 임의로 바꾸지 마세요.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%88%AC%EC%A0%9C%EC%98%A4&searchYn=true"
+   },
+   {
+    "id": "tresiba",
+    "name": "트레시바",
+    "ingredient": "인슐린 데글루덱",
+    "desc": "성분명과 계열\n인슐린 데글루덱 · 인슐린\n\n기저 인슐린입니다.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%8A%B8%EB%A0%88%EC%8B%9C%EB%B0%94&searchYn=true"
+   },
+   {
+    "id": "humalog",
+    "name": "휴마로그",
+    "ingredient": "인슐린 리스프로",
+    "desc": "성분명과 계열\n인슐린 리스프로 · 인슐린\n\n식사 혈당을 조절하는 인슐린입니다. 펜에 적힌 정확한 제품명과 농도를 확인하세요.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%9C%B4%EB%A7%88%EB%A1%9C%EA%B7%B8&searchYn=true"
+   },
+   {
+    "id": "apidra",
+    "name": "애피드라",
+    "ingredient": "인슐린 글루리신",
+    "desc": "성분명과 계열\n인슐린 글루리신 · 인슐린\n\n식사 혈당을 조절하는 인슐린입니다.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%95%A0%ED%94%BC%EB%93%9C%EB%9D%BC&searchYn=true"
+   }
+  ]
  },
  {
   "id": "combinations",
   "name": "복합제",
   "desc": "대표 성분명과 국내 상품명\n리나글립틴 + 메트포르민 → 트라젠타듀오\n엠파글리플로진 + 메트포르민 → 자디앙듀오\n이나보글리플로진 + 메트포르민 → 엔블로멧 서방정\n제미글립틴 + 다파글리플로진 → 제미다파\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.",
-  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=55"
+  "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=55",
+  "medicines": [
+   {
+    "id": "trajenta-duo",
+    "name": "트라젠타듀오",
+    "ingredient": "리나글립틴 + 메트포르민",
+    "desc": "성분명과 계열\n리나글립틴 + 메트포르민 · 복합제\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%8A%B8%EB%9D%BC%EC%A0%A0%ED%83%80%EB%93%80%EC%98%A4&searchYn=true"
+   },
+   {
+    "id": "jardiance-duo",
+    "name": "자디앙듀오",
+    "ingredient": "엠파글리플로진 + 메트포르민",
+    "desc": "성분명과 계열\n엠파글리플로진 + 메트포르민 · 복합제\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%9E%90%EB%94%94%EC%95%99%EB%93%80%EC%98%A4&searchYn=true"
+   },
+   {
+    "id": "enblomet",
+    "name": "엔블로멧 서방정",
+    "ingredient": "이나보글리플로진 + 메트포르민",
+    "desc": "성분명과 계열\n이나보글리플로진 + 메트포르민 · 복합제\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%97%94%EB%B8%94%EB%A1%9C%EB%A9%A7&searchYn=true"
+   },
+   {
+    "id": "zemidapa",
+    "name": "제미다파",
+    "ingredient": "제미글립틴 + 다파글리플로진",
+    "desc": "성분명과 계열\n제미글립틴 + 다파글리플로진 · 복합제\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%A0%9C%EB%AF%B8%EB%8B%A4%ED%8C%8C&searchYn=true"
+   }
+  ]
  }
 ];
 const productGuides = Object.entries(vaccineProducts).map(([key, items]) => ['vaccination-' + key, items]);
@@ -1082,13 +1328,148 @@ const weightInjections = [
   "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202603059"
  }
 ];
-productGuides.push(['diabetes-medicine', diabetesMedicines], ['injection', weightInjections]);
+const lipidMedicines = [
+ {
+  "id": "statin",
+  "name": "스타틴",
+  "desc": "LDL 콜레스테롤을 낮추는 대표 먹는 약입니다. 심근경색·뇌경색 예방을 위해 사용하며, 약과 용량은 환자의 위험과 LDL 목표에 맞춰 정합니다. 새 근육통이나 근력 저하가 생기면 처방한 곳에 알려주세요.",
+  "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
+  "medicines": [
+   {
+    "id": "lipitor",
+    "name": "리피토",
+    "ingredient": "아토르바스타틴",
+    "desc": "성분명\n아토르바스타틴\n\nLDL 콜레스테롤을 낮추는 대표 먹는 약입니다. 심근경색·뇌경색 예방을 위해 사용하며, 약과 용량은 환자의 위험과 LDL 목표에 맞춰 정합니다. 새 근육통이나 근력 저하가 생기면 처방한 곳에 알려주세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A6%AC%ED%94%BC%ED%86%A0&searchYn=true"
+   },
+   {
+    "id": "crestor",
+    "name": "크레스토",
+    "ingredient": "로수바스타틴",
+    "desc": "성분명\n로수바스타틴\n\nLDL 콜레스테롤을 낮추는 대표 먹는 약입니다. 심근경색·뇌경색 예방을 위해 사용하며, 약과 용량은 환자의 위험과 LDL 목표에 맞춰 정합니다. 새 근육통이나 근력 저하가 생기면 처방한 곳에 알려주세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%81%AC%EB%A0%88%EC%8A%A4%ED%86%A0&searchYn=true"
+   },
+   {
+    "id": "livaro",
+    "name": "리바로",
+    "ingredient": "피타바스타틴",
+    "desc": "성분명\n피타바스타틴\n\nLDL 콜레스테롤을 낮추는 대표 먹는 약입니다. 심근경색·뇌경색 예방을 위해 사용하며, 약과 용량은 환자의 위험과 LDL 목표에 맞춰 정합니다. 새 근육통이나 근력 저하가 생기면 처방한 곳에 알려주세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A6%AC%EB%B0%94%EB%A1%9C&searchYn=true"
+   }
+  ]
+ },
+ {
+  "id": "ezetimibe",
+  "name": "콜레스테롤 흡수 억제제",
+  "desc": "장에서 콜레스테롤이 흡수되는 양을 줄이는 먹는 약입니다. LDL이 목표에 도달하지 않았을 때 스타틴에 더하거나, 상황에 따라 단독으로 사용할 수 있습니다.",
+  "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
+  "medicines": [
+   {
+    "id": "ezetrol",
+    "name": "이지트롤",
+    "ingredient": "에제티미브",
+    "desc": "성분명\n에제티미브\n\n장에서 콜레스테롤이 흡수되는 양을 줄이는 먹는 약입니다. LDL이 목표에 도달하지 않았을 때 스타틴에 더하거나, 상황에 따라 단독으로 사용할 수 있습니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%9D%B4%EC%A7%80%ED%8A%B8%EB%A1%A4&searchYn=true"
+   }
+  ]
+ },
+ {
+  "id": "combo",
+  "name": "스타틴·에제티미브 복합제",
+  "desc": "LDL을 낮추는 두 성분을 한 알에 담은 약입니다. 따로 복용하던 스타틴이나 에제티미브와 겹치지 않는지 처방전이나 약 봉투를 확인하세요.",
+  "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
+  "medicines": [
+   {
+    "id": "rosuzet",
+    "name": "로수젯",
+    "ingredient": "로수바스타틴 + 에제티미브",
+    "desc": "성분명\n로수바스타틴 + 에제티미브\n\nLDL을 낮추는 두 성분을 한 알에 담은 약입니다. 따로 복용하던 스타틴이나 에제티미브와 겹치지 않는지 처방전이나 약 봉투를 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A1%9C%EC%88%98%EC%A0%AF&searchYn=true"
+   },
+   {
+    "id": "pevarozet",
+    "name": "페바로젯",
+    "ingredient": "피타바스타틴 + 에제티미브",
+    "desc": "성분명\n피타바스타틴 + 에제티미브\n\nLDL을 낮추는 두 성분을 한 알에 담은 약입니다. 따로 복용하던 스타틴이나 에제티미브와 겹치지 않는지 처방전이나 약 봉투를 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%8E%98%EB%B0%94%EB%A1%9C%EC%A0%AF&searchYn=true"
+   }
+  ]
+ },
+ {
+  "id": "pcsk9",
+  "name": "PCSK9 항체 주사",
+  "desc": "혈액 속 LDL을 제거하는 데 관여하는 수용체를 보호해 LDL을 낮추는 주사제입니다. 가족성 고콜레스테롤혈증 등 적응증이 맞는 경우에 사용합니다. 주사 간격은 제품과 처방에 따라 다릅니다.",
+  "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
+  "medicines": [
+   {
+    "id": "repatha",
+    "name": "레파타",
+    "ingredient": "에볼로쿠맙",
+    "desc": "성분명\n에볼로쿠맙\n\n혈액 속 LDL을 제거하는 데 관여하는 수용체를 보호해 LDL을 낮추는 주사제입니다. 가족성 고콜레스테롤혈증 등 적응증이 맞는 경우에 사용합니다. 주사 간격은 제품과 처방에 따라 다릅니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A0%88%ED%8C%8C%ED%83%80&searchYn=true"
+   },
+   {
+    "id": "praluent",
+    "name": "프랄런트",
+    "ingredient": "알리로쿠맙",
+    "desc": "성분명\n알리로쿠맙\n\n혈액 속 LDL을 제거하는 데 관여하는 수용체를 보호해 LDL을 낮추는 주사제입니다. 가족성 고콜레스테롤혈증 등 적응증이 맞는 경우에 사용합니다. 주사 간격은 제품과 처방에 따라 다릅니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%94%84%EB%9E%84%EB%9F%B0%ED%8A%B8&searchYn=true"
+   }
+  ]
+ },
+ {
+  "id": "sirna",
+  "name": "PCSK9 생성 억제 주사",
+  "desc": "간에서 PCSK9 단백질이 만들어지는 양을 줄여 LDL을 낮추는 주사입니다. 의료진이 정한 주사 일정을 확인하세요. 주사 부위에 통증이나 발적이 생길 수 있습니다.",
+  "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
+  "medicines": [
+   {
+    "id": "leqvio",
+    "name": "렉비오",
+    "ingredient": "인클리시란",
+    "desc": "성분명\n인클리시란\n\n간에서 PCSK9 단백질이 만들어지는 양을 줄여 LDL을 낮추는 주사입니다. 의료진이 정한 주사 일정을 확인하세요. 주사 부위에 통증이나 발적이 생길 수 있습니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A0%89%EB%B9%84%EC%98%A4&searchYn=true"
+   }
+  ]
+ },
+ {
+  "id": "fibrate",
+  "name": "피브레이트",
+  "desc": "주로 중성지방을 낮추는 먹는 약입니다. 콩팥 기능과 함께 복용하는 약에 따라 사용이 달라집니다. 스타틴을 쓰고 있다면 처방 전에 알리세요.",
+  "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
+  "medicines": [
+   {
+    "id": "lipidil",
+    "name": "리피딜슈프라",
+    "ingredient": "페노피브레이트",
+    "desc": "성분명\n페노피브레이트\n\n주로 중성지방을 낮추는 먹는 약입니다. 콩팥 기능과 함께 복용하는 약에 따라 사용이 달라집니다. 스타틴을 쓰고 있다면 처방 전에 알리세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A6%AC%ED%94%BC%EB%94%9C%EC%8A%88%ED%94%84%EB%9D%BC&searchYn=true"
+   }
+  ]
+ },
+ {
+  "id": "omega3",
+  "name": "처방용 오메가-3",
+  "desc": "높은 중성지방을 낮추기 위해 쓰는 전문의약품입니다. 복용 중인 건강기능식품과 항응고제·항혈소판제는 의료진에게 알려주세요.",
+  "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
+  "medicines": [
+   {
+    "id": "omacor",
+    "name": "오마코",
+    "ingredient": "오메가-3-산에틸에스테르90",
+    "desc": "성분명\n오메가-3-산에틸에스테르90\n\n높은 중성지방을 낮추기 위해 쓰는 전문의약품입니다. 복용 중인 건강기능식품과 항응고제·항혈소판제는 의료진에게 알려주세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%98%A4%EB%A7%88%EC%BD%94&searchYn=true"
+   }
+  ]
+ }
+];
+productGuides.push(['diabetes-medicine', diabetesMedicines], ['dyslipidemia-medicine', lipidMedicines], ['injection', weightInjections]);
 
 for (const [topic, products] of productGuides) {
  const overview = document.getElementById(topic === 'injection' ? 'weight-injection-guide' : 'topic-' + topic);
  const menu = element('nav');
  menu.className = 'condition-nav product-nav';
- menu.setAttribute('aria-label', overview.querySelector('summary').textContent + (topic === 'diabetes-medicine' ? ' 계열별 안내' : ' 상품별 안내'));
+ menu.setAttribute('aria-label', overview.querySelector('summary').textContent + (products.some(product => product.medicines) ? ' 계열별 안내' : ' 상품별 안내'));
  menu.hidden = true;
  const overviewLink = element('a', topic.startsWith('vaccination-') ? '접종 안내' : '약물 안내');
  overviewLink.href = '/#' + topic;
@@ -1113,6 +1494,28 @@ for (const [topic, products] of productGuides) {
   guide.hidden = true;
   overview.before(guide);
   productRoutes.set(route, { topic, guide, itemLink });
+  if (product.medicines) {
+   const medicineMenu = element('nav');
+   medicineMenu.className = 'condition-nav product-nav';
+   medicineMenu.setAttribute('aria-label', product.name + ' 약물명');
+   medicineMenu.hidden = true;
+   const classLink = element('a', '계열 안내');
+   classLink.href = '/#' + route;
+   medicineMenu.append(classLink);
+   medicineMenus.set(route, { menu: medicineMenu, classLink });
+   guide.before(medicineMenu);
+   for (const medicine of product.medicines) {
+    const medicineRoute = route + '-' + medicine.id;
+    const medicineLink = element('a', medicine.name + ' · ' + medicine.ingredient);
+    medicineLink.href = '/#' + medicineRoute;
+    medicineLink.setAttribute('aria-label', medicine.name + ' · ' + medicine.ingredient);
+    medicineMenu.append(medicineLink);
+    const medicineGuide = article({ title: medicine.name, content: medicine.desc, url: medicine.url });
+    medicineGuide.hidden = true;
+    overview.before(medicineGuide);
+    productRoutes.set(medicineRoute, { topic, guide: medicineGuide, itemLink: medicineLink, classRoute: route });
+   }
+  }
  }
 }
 
@@ -1128,13 +1531,22 @@ function showSection() {
   if (active && !product) overviewLink.setAttribute('aria-current', 'location');
   else overviewLink.removeAttribute('aria-current');
  }
+ const activeClassRoute = product?.classRoute ?? hash;
+ for (const [route, { menu, classLink }] of medicineMenus) {
+  const active = route === activeClassRoute && Boolean(product);
+  menu.hidden = !active;
+  if (active && !product.classRoute) classLink.setAttribute('aria-current', 'location');
+  else classLink.removeAttribute('aria-current');
+ }
+ const activeClass = product?.classRoute ? productRoutes.get(product.classRoute) : undefined;
  for (const entry of productRoutes.values()) {
   const active = entry === product;
   entry.guide.hidden = !active;
   if (active) {
    entry.guide.open = true;
    entry.itemLink.setAttribute('aria-current', 'location');
-  } else entry.itemLink.removeAttribute('aria-current');
+  } else if (entry === activeClass) entry.itemLink.setAttribute('aria-current', 'location');
+  else entry.itemLink.removeAttribute('aria-current');
  }
  for (const link of topicLinks) {
   const active = selectedTopic === link.dataset.topic;
@@ -1395,7 +1807,7 @@ if (!research) {
 async function load() {
  const groups = research
   ? [[researchPanel, '논문']]
-  : sectionLinks.filter(tab => !['colonoscopy', 'injection'].includes(tab.dataset.section))
+  : sectionLinks.filter(tab => !['colonoscopy', 'endoscopy', 'injection'].includes(tab.dataset.section))
     .map(tab => [sections.get(tab.dataset.section), tab.textContent.trim()]);
  try {
   const response = await fetch('/api/public');
