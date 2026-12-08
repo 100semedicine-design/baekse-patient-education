@@ -67,6 +67,7 @@ main{width:100%;padding:0}
 .artery-visual{max-width:34rem;margin:1rem auto 1.3rem}.artery-visual svg{display:block;width:100%;height:auto}.artery-visual figcaption{font-size:.92rem;text-align:center}@media print{.artery-visual{break-inside:avoid;print-color-adjust:exact}.artery-visual svg{max-height:61mm}}
 .emergency-guide h3{display:flex;align-items:center;gap:.45rem;color:#8d2341}.emergency-guide h3 svg{flex:none}.emergency-call{border-left:4px solid #a84650;background:#fcf1f2;padding:.55rem .75rem;break-inside:avoid}
 .helicobacter-visual{white-space:normal}.helicobacter-visual figure{margin-top:.5rem}.helicobacter-visual h3{margin-bottom:.5rem}
+.gastric-photo-comparison{white-space:normal}.gastric-photo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.gastric-photo-grid figure{margin:0;border:1px solid #d6e3da;border-radius:.6rem;overflow:hidden;background:#f5f8f5;break-inside:avoid}.gastric-photo-grid figcaption{padding:.65rem}.gastric-photo-grid p{margin:.3rem 0 0}.gastric-normal,.gastric-single{width:100%;aspect-ratio:550/490;position:relative;overflow:hidden;background:#fff}.gastric-normal img{position:absolute;width:308.77%;max-width:none;height:auto;left:-3.02%;top:-3.39%}.gastric-single img{display:block;width:100%;height:100%;object-fit:contain}.gastric-credit{font-size:.85rem}@media print{.gastric-photo-grid{max-width:145mm}}
 </style>
 </head>
 <body>
@@ -391,10 +392,15 @@ main{width:100%;padding:0}
    <details id="topic-dyslipidemia-results" hidden open>
     <summary>검사 결과 읽기</summary>
     <div class="guide-body">
-     <p>LDL 콜레스테롤은 혈관에 지방이 쌓이는 위험과 관련해 중요하게 보는 수치입니다. 중성지방은 식사, 음주, 혈당의 영향을 받을 수 있습니다. HDL 콜레스테롤도 함께 확인합니다.</p>
-     <p>LDL 목표는 심장병이나 뇌졸중 병력, 당뇨병 등 개인 위험에 따라 다릅니다. 검사표의 참고 범위와 함께 진료 때 정한 내 목표를 확인하세요.</p>
-     <p>내 LDL ______  내 LDL 목표 ______  중성지방 ______ mg/dL</p>
-     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6709" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+     <p>검진표의 네 항목을 위 메뉴에서 선택해 자세히 볼 수 있습니다. 단위는 모두 <strong>mg/dL</strong>입니다.</p>
+     <div class="injection-comparison" role="region" aria-label="지질검사 참고치" tabindex="0"><table>
+      <caption>일반 건강검진 지질검사 참고치</caption>
+      <thead><tr><th scope="col">항목</th><th scope="col">정상 범위</th><th scope="col">경계</th><th scope="col">질환 의심 범위</th></tr></thead>
+      <tbody><tr><th scope="row">총콜레스테롤</th><td>200 미만</td><td>200~239</td><td>240 이상</td></tr><tr><th scope="row">HDL</th><td>60 이상</td><td>40~59</td><td>40 미만</td></tr><tr><th scope="row">TG(중성지방)</th><td>150 미만</td><td>150~199</td><td>200 이상</td></tr><tr><th scope="row">LDL</th><td>130 미만</td><td>130~159</td><td>160 이상</td></tr></tbody>
+     </table></div>
+     <p><strong>검진 참고치와 치료 목표는 다릅니다.</strong> 심뇌혈관질환 병력이나 당뇨병·콩팥질환 등이 있으면 의료진이 더 낮은 LDL 목표를 정할 수 있습니다. 검사기관의 참고 범위와 검사 전 금식 여부도 함께 확인하세요.</p>
+     <p>내 총콜레스테롤 ______　HDL ______　중성지방 ______　LDL ______　내 LDL 목표 ______ mg/dL</p>
+     <p><a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=160922523#page=2">국가 일반건강검진 판정 기준</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6709">질병관리청 지질검사 안내</a></p>
     </div>
    </details>
    <details id="topic-dyslipidemia-medicine" hidden open>
@@ -696,6 +702,24 @@ main{width:100%;padding:0}
   </section>
  </div>
 </main>
+<template id="gastric-photo-atrophic-gastritis"><section class="gastric-photo-comparison">
+<h3>실제 내시경 사진으로 비교하기</h3>
+<div class="gastric-photo-grid">
+<figure><div class="gastric-normal"><img src="https://mdpi-res.com/cancers/cancers-18-01846/article_deploy/html/images/cancers-18-01846-g002.png" alt="정상 위 몸통 점막의 백색광 내시경 사진" width="2254" height="3270"></div><figcaption><strong>정상 위 점막</strong><p>위 몸통 점막이 비교적 고른 분홍빛을 띱니다.</p></figcaption></figure>
+<figure><div class="gastric-single"><img src="https://mdpi-res.com/cancers/cancers-13-06242/article_deploy/html/images/cancers-13-06242-g003-550.jpg" alt="위축성 위염의 백색광 내시경 사진" width="550" height="490"></div><figcaption><strong>위축성 위염</strong><p>점막이 옅고 얇아지면서 그 아래 혈관이 더 잘 비치거나 위 주름이 줄어들 수 있습니다.</p></figcaption></figure>
+</div>
+<p>서로 다른 검사에서 찍은 예시입니다. 조명과 촬영 위치에 따라 다르게 보일 수 있습니다. 의료진은 전체 내시경 소견을 살피고 필요한 경우 조직검사로 확인합니다.</p>
+<p class="gastric-credit">사진 출처 · <a href="https://www.mdpi.com/2072-6694/18/11/1846">Banks와 Graham, Cancers (2026), 그림 2 Ai 발췌</a> · <a href="https://www.mdpi.com/2072-6694/13/24/6242">Kohoutova 등, Cancers (2021), 그림 3</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</section></template>
+<template id="gastric-photo-intestinal-metaplasia"><section class="gastric-photo-comparison">
+<h3>실제 내시경 사진으로 비교하기</h3>
+<div class="gastric-photo-grid">
+<figure><div class="gastric-normal"><img src="https://mdpi-res.com/cancers/cancers-18-01846/article_deploy/html/images/cancers-18-01846-g002.png" alt="정상 위 몸통 점막의 백색광 내시경 사진" width="2254" height="3270"></div><figcaption><strong>정상 위 점막</strong><p>위 몸통 점막이 비교적 고른 분홍빛을 띱니다.</p></figcaption></figure>
+<figure><div class="gastric-single"><img src="https://mdpi-res.com/cancers/cancers-13-06242/article_deploy/html/images/cancers-13-06242-g005-550.jpg" alt="장상피화생의 백색광 내시경 사진" width="550" height="490"></div><figcaption><strong>장상피화생</strong><p>작은 회백색 반점이 약간 도드라지고 주변 점막이 얼룩덜룩해 보일 수 있습니다. 변화가 미세하면 일반 내시경에서는 잘 보이지 않을 수 있습니다.</p></figcaption></figure>
+</div>
+<p>서로 다른 검사에서 찍은 예시입니다. 조명과 촬영 위치에 따라 다르게 보일 수 있습니다. 의료진은 전체 내시경 소견을 살피고 필요한 경우 조직검사로 확인합니다.</p>
+<p class="gastric-credit">사진 출처 · <a href="https://www.mdpi.com/2072-6694/18/11/1846">Banks와 Graham, Cancers (2026), 그림 2 Ai 발췌</a> · <a href="https://www.mdpi.com/2072-6694/13/24/6242">Kohoutova 등, Cancers (2021), 그림 5</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</section></template>
 <template id="helicobacter-illustrations">
  <section class="helicobacter-visual">
   <h3>헬리코박터는 위 어디에 있나요?</h3>
@@ -1516,14 +1540,43 @@ const gastroscopyGuides = [
 ];
 productGuides.push(['endoscopy-gastroscopy', gastroscopyGuides]);
 
+const lipidResultGuides = [
+ {
+  "id": "total",
+  "name": "총콜레스테롤",
+  "desc": "무엇을 재나요?\n혈액 속 LDL과 HDL 등에 들어 있는 콜레스테롤을 모두 합한 수치입니다. 치료 필요성은 LDL, HDL, 중성지방과 함께 봅니다.\n\n일반 건강검진 분류 (mg/dL)\n정상 범위 200 미만 · 경계 200~239 · 질환 의심 범위 240 이상\n\n검진표의 참고 범위와 의료진이 정한 개인별 치료 목표를 함께 확인하세요.",
+  "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6709"
+ },
+ {
+  "id": "hdl",
+  "name": "HDL",
+  "desc": "무엇을 재나요?\nHDL은 콜레스테롤을 회수해 간으로 운반하는 데 관여합니다. HDL이 높아도 LDL이 높다면 따로 관리가 필요할 수 있습니다. 대사증후군에서는 여성의 낮은 HDL 기준을 50 mg/dL 미만으로 적용하기도 합니다.\n\n일반 건강검진 분류 (mg/dL)\n정상 범위 60 이상 · 경계 40~59 · 질환 의심 범위 40 미만\n\n검진표의 참고 범위와 의료진이 정한 개인별 치료 목표를 함께 확인하세요.",
+  "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6709"
+ },
+ {
+  "id": "triglycerides",
+  "name": "TG(중성지방)",
+  "desc": "무엇을 재나요?\n중성지방은 에너지원으로 쓰거나 저장하는 지방입니다. 음식, 음주, 혈당의 영향을 받습니다. 500 mg/dL 이상이면 급성 췌장염 위험도 평가해야 하므로 의료기관에 연락해 진료 시기를 확인하세요. 식사 후 채혈했다면 의료진에게 알려주세요.\n\n일반 건강검진 분류 (mg/dL)\n정상 범위 150 미만 · 경계 150~199 · 질환 의심 범위 200 이상\n\n검진표의 참고 범위와 의료진이 정한 개인별 치료 목표를 함께 확인하세요.",
+  "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6709"
+ },
+ {
+  "id": "ldl",
+  "name": "LDL",
+  "desc": "무엇을 재나요?\nLDL이 높은 상태가 오래 지속되면 동맥벽에 콜레스테롤이 쌓여 심근경색과 뇌경색 위험이 커집니다. 190 mg/dL 이상이라면 결과지를 가지고 진료받아 가족력 등을 함께 확인하세요. 심근경색·뇌경색 병력이나 당뇨병·만성콩팥병에 따라 일반 검진 참고치보다 더 낮은 치료 목표가 필요할 수 있습니다.\n\n일반 건강검진 분류 (mg/dL)\n정상 범위 130 미만 · 경계 130~159 · 질환 의심 범위 160 이상\n\n검진표의 참고 범위와 의료진이 정한 개인별 치료 목표를 함께 확인하세요.",
+  "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6709"
+ }
+];
+productGuides.push(['dyslipidemia-results', lipidResultGuides]);
+
 for (const [topic, products] of productGuides) {
  const overview = document.getElementById(topic === 'injection' ? 'weight-injection-guide' : 'topic-' + topic);
  const menu = element('nav');
  menu.className = 'condition-nav product-nav';
  const isGastroscopy = topic === 'endoscopy-gastroscopy';
- menu.setAttribute('aria-label', isGastroscopy ? '위내시경 하위 메뉴' : overview.querySelector('summary').textContent + (products.some(product => product.medicines) ? ' 계열별 안내' : ' 상품별 안내'));
+ const isLipidResult = topic === 'dyslipidemia-results';
+ menu.setAttribute('aria-label', isGastroscopy ? '위내시경 하위 메뉴' : isLipidResult ? '지질검사 항목' : overview.querySelector('summary').textContent + (products.some(product => product.medicines) ? ' 계열별 안내' : ' 상품별 안내'));
  menu.hidden = true;
- const overviewLabel = isGastroscopy ? '검사 후 주의사항' : topic.startsWith('vaccination-') ? '접종 안내' : '약물 안내';
+ const overviewLabel = isGastroscopy ? '검사 후 주의사항' : isLipidResult ? '한눈에 보기' : topic.startsWith('vaccination-') ? '접종 안내' : '약물 안내';
  const overviewLink = element('a', overviewLabel);
  overviewLink.href = '/#' + topic;
  menu.append(overviewLink);
@@ -1544,6 +1597,10 @@ for (const [topic, products] of productGuides) {
   if (topic === 'vaccination-pneumococcal' && ['prevenar20', 'capvaxive'].includes(product.id)) {
    const comparison = document.getElementById('pneumococcal-comparison');
    guide.querySelector('.content').append(comparison.content.cloneNode(true));
+  }
+  if (isGastroscopy) {
+   const photos = document.getElementById('gastric-photo-' + product.id);
+   if (photos) guide.querySelector('.content').prepend(photos.content.cloneNode(true));
   }
   if (topic === 'injection') {
    const media = document.getElementById('injection-media-' + product.id);
