@@ -17,6 +17,10 @@ const exerciseGuideJson = JSON.stringify(exerciseGuides).replaceAll('<', '\\u003
 const publicHtml=fs.readFileSync('public.html','utf8')
  .replace('[/* PUBLIC_EXERCISE_GUIDES */]', () => exerciseGuideJson);
 const mealGuidePdf=fs.readFileSync('materials/weight-management-meal.pdf').toString('base64');
+const pdfAssets = Object.fromEntries([
+ ['jspdf.umd.min.js', 'text/javascript; charset=utf-8'],
+ ['NanumGothic-Regular.ttf', 'font/ttf']
+].map(([file, type]) => ['/assets/' + file, { type, base64: fs.readFileSync('assets/' + file).toString('base64') }]));
 const router=`
 const headers={"Content-Type":"text/html; charset=utf-8","X-Content-Type-Options":"nosniff","Cache-Control":"no-store"};
 export default {
@@ -24,6 +28,14 @@ export default {
   const url=new URL(req.url);
   if(url.pathname.startsWith('/api/'))return api(req,env);
   if(req.method!=='GET'&&req.method!=='HEAD')return new Response(null,{status:405});
+  const asset=Object.hasOwn(PDF_ASSETS,url.pathname)?PDF_ASSETS[url.pathname]:null;
+  if(asset){
+   return new Response(req.method==='HEAD'?null:Uint8Array.from(atob(asset.base64), character=>character.charCodeAt(0)),{headers:{
+    'Content-Type':asset.type,
+    'Cache-Control':'public, max-age=86400',
+    'X-Content-Type-Options':'nosniff'
+   }});
+  }
   if(url.pathname==='/materials/weight-management-meal.pdf'){
    const bytes=Uint8Array.from(atob(MEAL_GUIDE_PDF), character=>character.charCodeAt(0));
    return new Response(req.method==='HEAD'?null:bytes,{headers:{
@@ -48,5 +60,5 @@ export default {
  }
 };
 `;
-fs.writeFileSync('dist/server/index.js',materials+'\n'+api+'\nconst ADMIN_HTML='+JSON.stringify(adminHtml)+';\nconst PUBLIC_HTML='+JSON.stringify(publicHtml)+';\nconst MEAL_GUIDE_PDF='+JSON.stringify(mealGuidePdf)+';\n'+router);
+fs.writeFileSync('dist/server/index.js',materials+'\n'+api+'\nconst ADMIN_HTML='+JSON.stringify(adminHtml)+';\nconst PUBLIC_HTML='+JSON.stringify(publicHtml)+';\nconst MEAL_GUIDE_PDF='+JSON.stringify(mealGuidePdf)+';\nconst PDF_ASSETS='+JSON.stringify(pdfAssets)+';\n'+router);
 fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');

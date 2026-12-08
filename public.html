@@ -26,6 +26,20 @@ main{width:100%;padding:0}
 .meal-guide a{display:inline-block;background:#16634f;color:#fff;border-radius:.45rem;padding:.55rem .9rem;font-weight:700;text-decoration:none}
 .meal-guide a:hover{background:#104d3e}
 .visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .material-actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.material-actions button,.material-actions a{background:#fff;color:#16634f;border:1px solid #16634f;border-radius:.45rem;padding:.5rem .8rem;font:inherit;font-weight:650;cursor:pointer}
+.material-actions button:disabled{opacity:.65;cursor:wait}
+.material-actions [role=status]:empty{display:none}
+#print-material{display:none}
+@media print{
+ @page{size:A4;margin:16mm}
+ body.printing-material> :not(#print-material){display:none!important}
+ body.printing-material #print-material{display:block;color:#000;background:#fff;font-size:11pt}
+ #print-material h1{font-size:20pt}
+ #print-material h3{break-after:avoid}
+ #print-material a{color:inherit}
+ #print-material .content{color:inherit}
+}
 </style>
 </head>
 <body>
@@ -51,7 +65,10 @@ main{width:100%;padding:0}
    <h2 id="diet-title">식단</h2>
    <article class="meal-guide">
     <h3>체중 관리를 위한 한 끼 식사 안내</h3>
-    <a href="/materials/weight-management-meal.pdf" target="_blank" rel="noopener">PDF 바로 보기<span class="visually-hidden"> (새 창)</span></a>
+    <a href="/materials/weight-management-meal.pdf" target="_blank" rel="noopener">PDF 보기 · 인쇄<span class="visually-hidden"> (새 창)</span></a>
+    <div class="material-actions">
+     <a href="/materials/weight-management-meal.pdf" download="체중 관리를 위한 한 끼 식사 안내.pdf">PDF 다운로드</a>
+    </div>
    </article>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
   </section>
@@ -67,6 +84,7 @@ main{width:100%;padding:0}
 <h2 id="colonoscopy-title">검사 후 안내</h2>
 <details>
 <summary>대장내시경 검사 후 안내</summary>
+<div class="guide-body">
 <p><strong>심한 복통, 많은 출혈, 심한 어지러움이 있으면 바로 응급실로 가세요.</strong></p>
 <h3>오늘 식사와 휴식</h3>
 <ul>
@@ -93,11 +111,13 @@ main{width:100%;padding:0}
 </ul>
 <p>쓰러졌거나 혼자 이동하기 어려우면 <a href="tel:119">119</a>에 연락하세요. 응급실에 도착하면 검사 날짜와 용종 제거 여부를 알려주세요.</p>
 <p>참고 자료 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5254">질병관리청</a> · <a href="https://www.snuh.org/m/reservation/meddept/SLEG/cancerFaq.do">서울대학교병원</a> · <a href="https://bundanghealth.chamc.co.kr/mypage/after_mng.cha">분당차병원</a> · <a href="https://www.snubh.org/service/info/com/view.do?BNO=100&amp;Board_ID=B005">분당서울대학교병원</a></p>
+</div>
 </details>
 </section>
  </div>
 </main>
 <footer class="shell site-footer"><span>백세내과의원</span><a href="/research" id="research-link">논문 요약</a></footer>
+<article id="print-material"></article>
 <script>
 const research = location.pathname === '/research';
 const tabs = [...document.querySelectorAll('[data-section]')];
@@ -156,9 +176,118 @@ function article(item){
   body.append(line);
  }
  details.append(element('summary',item.title),body);
- if(item.url){try{details.append(link(item.url,item.category==='논문'?'PubMed에서 확인':'참고 자료 열기'))}catch{}}
+ if(item.url){try{body.append('\n\n',link(item.url,item.category==='논문'?'PubMed에서 확인':'참고 자료 열기'))}catch{}}
+ details.append(materialActions(item.title, body));
  return details;
 }
+let pdfDependencies;
+function loadPdfDependencies() {
+ if (!pdfDependencies) {
+  const library = new Promise((resolve, reject) => {
+   const script = document.createElement('script');
+   script.src = '/assets/jspdf.umd.min.js';
+   script.onload = () => resolve(window.jspdf.jsPDF);
+   script.onerror = reject;
+   document.head.append(script);
+  });
+  const font = fetch('/assets/NanumGothic-Regular.ttf').then(async response => {
+   if (!response.ok) throw Error('Could not load PDF font');
+   const bytes = new Uint8Array(await response.arrayBuffer());
+   let binary = '';
+   for (let i = 0; i < bytes.length; i += 16384) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 16384));
+   }
+   return btoa(binary);
+  });
+  pdfDependencies = Promise.all([library, font]).catch(error => {
+   pdfDependencies = undefined;
+   throw error;
+  });
+ }
+ return pdfDependencies;
+}
+
+function printMaterial(title, body) {
+ const sheet = document.getElementById('print-material');
+ sheet.replaceChildren(element('p', '백세내과의원'), element('h1', title), body.cloneNode(true));
+ document.body.classList.add('printing-material');
+ window.print();
+}
+window.addEventListener('afterprint', () => document.body.classList.remove('printing-material'));
+
+async function downloadMaterial(title, body) {
+ const [JsPDF, font] = await loadPdfDependencies();
+ const pdf = new JsPDF({ format: 'a4', compress: true, putOnlyUsedFonts: true });
+ pdf.addFileToVFS('NanumGothic-Regular.ttf', font);
+ pdf.addFont('NanumGothic-Regular.ttf', 'NanumGothic', 'normal');
+ pdf.setFont('NanumGothic');
+ pdf.setProperties({ title, author: '백세내과의원' });
+ let y = 18;
+ function write(text, size, spacing) {
+  pdf.setFontSize(size);
+  for (const paragraph of text.split('\n')) {
+   if (!paragraph.trim()) {
+    y += spacing / 2;
+    continue;
+   }
+   for (const line of pdf.splitTextToSize(paragraph, 176)) {
+    if (y > 279) {
+     pdf.addPage();
+     y = 18;
+    }
+    pdf.text(line, 17, y);
+    y += spacing;
+   }
+  }
+ }
+ write('백세내과의원', 10, 7);
+ write(title, 19, 10);
+ y += 4;
+ const printable = body.cloneNode(true);
+ for (const ref of printable.querySelectorAll('a[href^="http"]')) {
+  const href = ref.getAttribute('href');
+  ref.replaceWith(document.createTextNode(ref.textContent + ' (' + href + ')'));
+ }
+ for (const item of printable.querySelectorAll('li')) {
+  item.prepend('• ');
+  item.append('\n');
+ }
+ for (const block of printable.querySelectorAll('p, h3, ul')) block.append('\n');
+ write(printable.textContent.replace(/\n{3,}/g, '\n\n').trim(), 12, 6);
+ pdf.save(title.replace(/[<>:"/\\|?*]/g, '-') + '.pdf');
+}
+
+function materialActions(title, body) {
+ const actions = element('div');
+ actions.className = 'material-actions';
+ const print = element('button', '인쇄');
+ const download = element('button', 'PDF 다운로드');
+ const status = element('span');
+ status.setAttribute('role', 'status');
+ print.type = download.type = 'button';
+ print.setAttribute('aria-label', title + ' 인쇄');
+ download.setAttribute('aria-label', title + ' PDF 다운로드');
+ print.addEventListener('click', () => printMaterial(title, body));
+ download.addEventListener('click', async () => {
+  download.disabled = true;
+  status.textContent = 'PDF 준비 중…';
+  try {
+   await downloadMaterial(title, body);
+   status.textContent = '';
+  } catch {
+   status.textContent = 'PDF를 만들지 못했습니다. 다시 시도하거나 인쇄 메뉴에서 PDF로 저장해 주세요.';
+  } finally {
+   download.disabled = false;
+  }
+ });
+ actions.append(print, download, status);
+ return actions;
+}
+
+const colonoscopy = document.querySelector('#panel-colonoscopy details');
+const colonoscopyBody = colonoscopy.querySelector('.guide-body');
+colonoscopy.append(materialActions(colonoscopy.querySelector('summary').textContent, colonoscopyBody));
+
 const exerciseGuides = [/* PUBLIC_EXERCISE_GUIDES */];
 const exerciseGuideIds = new Set(exerciseGuides.map(item => item.id));
 if (!research) {
