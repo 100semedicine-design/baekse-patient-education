@@ -58,6 +58,7 @@ main{width:100%;padding:0}
   <nav id="diet-nav" class="diet-nav" aria-label="다이어트 하위 메뉴" hidden>
    <a href="/#diet" data-section="diet">식단</a>
    <a href="/#exercise" data-section="exercise">운동</a>
+   <a href="/#injection" data-section="injection">주사 치료</a>
   </nav>
  </div>
 </header>
@@ -98,6 +99,29 @@ main{width:100%;padding:0}
    <h2 id="exercise-title">운동</h2>
    <div id="exercise-guides"></div>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
+  </section>
+  <section id="panel-injection" aria-labelledby="injection-title" hidden>
+   <h2 id="injection-title">주사 치료</h2>
+   <details id="weight-injection-guide" open>
+    <summary>체중 관리 주사제 안내</summary>
+    <div class="guide-body">
+     <p>체중 관리 주사제는 식사 조절과 신체활동에 더해 사용하는 전문의약품입니다. 의료진이 체질량지수(BMI), 동반 질환, 복용약과 부작용 위험을 확인해 처방합니다.</p>
+     <h3>국내 체중 관리 적응증이 확인된 상품명</h3>
+     <ul>
+      <li><strong>위고비프리필드펜</strong> · 세마글루티드, 주 1회.</li>
+      <li><strong>마운자로</strong> · 터제파타이드, 주 1회. 프리필드펜주, 퀵펜주, 바이알주가 허가되어 있습니다. 제형에 따라 사용 방법이 다릅니다.</li>
+      <li><strong>삭센다펜주</strong> · 리라글루티드, 하루 1회. 식약처에 공급중단이 보고되어 처방 및 조제 가능 여부를 확인하세요.</li>
+      <li><strong>에페오토인젝터주</strong> · 에페글레나타이드, 주 1회. 당뇨를 동반하지 않은 성인의 체중 관리에 허가된 제품입니다. 공급 여부는 의료기관에 확인하세요.</li>
+     </ul>
+     <h3>누가 치료를 상담할 수 있나요?</h3>
+     <p>성인의 일반적인 허가 기준은 초기 BMI 30 이상, 또는 BMI 27 이상 30 미만이면서 고혈압 등 체중 관련 질환이 있는 경우입니다. 연령, 동반 질환, 제품별 허가 조건에 따라 달라집니다. 같은 성분이라도 당뇨병용 제품과 체중 관리용 제품의 허가와 사용법은 다릅니다.</p>
+     <h3>진료 전에 알려주세요</h3>
+     <p>임신 중이거나 계획 중인 경우, 췌장염이나 담낭질환을 앓은 적이 있는 경우, 본인이나 가족에게 갑상선 수질암 병력이 있는 경우, 인슐린 등 혈당약을 쓰는 경우는 진료 때 알려주세요. 수술이나 수면내시경이 예정되어 있다면 시술팀에 제품명과 마지막 투여일을 알리세요.</p>
+     <h3>치료 중 주의사항</h3>
+     <p>메스꺼움, 구토, 설사 또는 변비가 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 처방받은 제품과 일정에 맞춰 사용하고, 용량을 스스로 바꾸거나 다른 체중 관리 주사제와 함께 쓰지 마세요.</p>
+     <p>참고 자료 · <a href="https://www.mfds.go.kr/brd/m_68/view.do?seq=50383" target="_blank" rel="noopener noreferrer">식약처 비만치료제 안전사용 안내</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202301384" target="_blank" rel="noopener noreferrer">위고비</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202301984" target="_blank" rel="noopener noreferrer">마운자로</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=201705815" target="_blank" rel="noopener noreferrer">삭센다</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202603059" target="_blank" rel="noopener noreferrer">에페오토인젝터</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBAF10/getList?commandNo=PPCAB10" target="_blank" rel="noopener noreferrer">식약처 공급중단·부족 현황</a></p>
+    </div>
+   </details>
   </section>
   <section id="panel-hypertension" aria-labelledby="hypertension-title" hidden>
    <h2 id="hypertension-title">고혈압</h2>
@@ -306,10 +330,15 @@ main{width:100%;padding:0}
     <a href="/#vaccination-shingles" data-topic="vaccination-shingles" data-topic-group="vaccination">대상포진</a>
     <a href="/#vaccination-pneumococcal" data-topic="vaccination-pneumococcal" data-topic-group="vaccination">폐렴구균</a>
     <a href="/#vaccination-tetanus" data-topic="vaccination-tetanus" data-topic-group="vaccination">파상풍</a>
+    <a href="/#vaccination-hepatitis-b" data-topic="vaccination-hepatitis-b" data-topic-group="vaccination">B형간염</a>
+    <a href="/#vaccination-hepatitis-a" data-topic="vaccination-hepatitis-a" data-topic-group="vaccination">A형간염</a>
+    <a href="/#vaccination-rsv" data-topic="vaccination-rsv" data-topic-group="vaccination">RSV</a>
+    <a href="/#vaccination-varicella" data-topic="vaccination-varicella" data-topic-group="vaccination">수두</a>
    </nav>
    <details id="topic-vaccination-shingles" hidden open>
     <summary>대상포진 예방접종</summary>
     <div class="guide-body">
+     <h3>국내 백신 상품명</h3><p>재조합 백신은 싱그릭스주, 약독화 생백신은 스카이조스터주입니다. 조스타박스주는 과거 접종 기록에서 볼 수 있는 생백신 상품명입니다. 현재 접종 가능한 제품은 접종기관에 확인하세요.</p>
      <h3>누가 맞나요?</h3>
      <p>50세 이상 성인이 접종 대상입니다. 질환이나 치료로 면역이 약해졌거나 약해질 가능성이 큰 18세 이상 성인은 재조합 백신 접종을 상담하세요.</p>
      <h3>어떤 효과가 있나요?</h3>
@@ -327,6 +356,7 @@ main{width:100%;padding:0}
    <details id="topic-vaccination-pneumococcal" hidden open>
     <summary>폐렴구균 예방접종</summary>
     <div class="guide-body">
+     <h3>국내 백신 상품명</h3><p>단백결합 백신은 프리베나13(13가), 박스뉴반스(15가), 프리베나20(20가), 캡박시브(21가)입니다. 다당 백신은 프로디악스-23(23가)이며, 65세 이상 국가 지원은 23가 다당 백신에 해당합니다. 연령과 접종 이력에 따라 사용할 수 있는 제품이 다릅니다.</p><p><a href="https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101">질병관리청 국가예방접종 제품 목록</a></p>
      <h3>누가 맞나요?</h3>
      <p>65세 이상 성인은 접종 기록을 확인하세요. 65세 미만이어도 만성 심장·폐질환, 당뇨병, 면역저하 등이 있으면 접종 대상일 수 있습니다.</p>
      <h3>어떤 효과가 있나요?</h3>
@@ -342,6 +372,7 @@ main{width:100%;padding:0}
    <details id="topic-vaccination-tetanus" hidden open>
     <summary>파상풍 예방접종</summary>
     <div class="guide-body">
+     <h3>국내 백신 상품명</h3><p>성인·청소년용 Tdap은 아다셀주·아다셀프리필드시린지, 부스트릭스프리필드시린지입니다. Td는 디티부스터주, 녹십자 티디백신프리필드시린지입니다.</p><p>어린이는 연령과 일정에 따라 보령디티에이피백신주 또는 테트락심, 인판릭스IPV주, 펜탁심주, 인판릭스아이피브이힙주, 헥사심프리필드시린지주 등 파상풍 성분이 포함된 소아용 혼합백신을 사용합니다.</p><p><a href="https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101">질병관리청 국가예방접종 제품 목록</a></p>
      <h3>누가 맞나요?</h3>
      <p>기초접종을 마친 성인은 보통 10년마다 추가접종합니다. 성인용 백일해 포함 백신(Tdap)을 맞은 기록이 없거나 기초접종 기록이 불분명하면 의료진과 일정을 확인하세요.</p>
      <h3>어떤 효과가 있나요?</h3>
@@ -355,6 +386,72 @@ main{width:100%;padding:0}
     </div>
    </details>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
+   <details id="topic-vaccination-hepatitis-b" hidden open>
+    <summary>B형간염 예방접종</summary>
+    <div class="guide-body">
+     <h3>누가 맞나요?</h3>
+     <p>신생아는 정해진 일정에 맞춰 접종합니다. 접종 기록이 없거나 면역이 없는 성인, 특히 감염자의 가족·성 접촉자, 혈액 노출 위험이 있는 분, 혈액투석 환자는 검사와 접종을 상담하세요.</p>
+     <h3>어떤 효과가 있나요?</h3>
+     <p>B형간염 바이러스 감염과 만성 B형간염을 예방해, 이후 간경변이나 간암으로 진행할 위험을 줄이는 데 도움이 됩니다. 이미 B형간염이 있다면 진료를 받아 관리합니다.</p>
+     <h3>접종 일정</h3>
+     <p>단독 백신의 기본 일정은 첫 접종, 1개월 뒤, 첫 접종에서 6개월 뒤입니다. 영아는 혼합백신 사용 여부에 따라 일정이 다를 수 있습니다. B형간염 감염 산모에게서 태어난 아기는 출생 직후 백신과 면역글로불린이 필요하므로 분만 의료진과 미리 상의하세요.</p>
+     <h3>국내 백신 상품명</h3>
+     <p>단독 백신은 유박스비주·유박스비프리필드주, 헤파뮨주·헤파뮨프리필드시린지가 있습니다. 영아 일정에 쓰는 6가 혼합백신에는 헥사심프리필드시린지주가 있습니다.</p>
+     <h3>접종 전후 주의사항</h3>
+     <p>이전 접종과 항원·항체 검사 결과가 있으면 가져오세요. 주사 부위 통증이나 미열이 생길 수 있습니다. 감염자의 혈액에 찔리거나 노출됐다면 정기 접종을 기다리지 말고 바로 진료받으세요.</p>
+     <p>접종 후 20~30분은 접종기관에 머물러 상태를 살피세요. 숨이 차거나 입술·혀가 붓거나 쓰러지면 즉시 의료진에게 알리거나 119에 전화하세요.</p>
+     <p>참고 자료 · <a href="https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=1102&amp;menuLv=1" target="_blank" rel="noopener noreferrer">질병관리청 B형간염 예방접종</a> · <a href="https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=133&amp;menuLv=1" target="_blank" rel="noopener noreferrer">주산기감염 예방사업</a> · <a href="https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101" target="_blank" rel="noopener noreferrer">국가예방접종 제품 목록</a></p>
+    </div>
+   </details>
+   <details id="topic-vaccination-hepatitis-a" hidden open>
+    <summary>A형간염 예방접종</summary>
+    <div class="guide-body">
+     <h3>누가 맞나요?</h3>
+     <p>어린이는 보통 생후 12~23개월에 첫 접종을 합니다. 접종하거나 앓은 기록이 없는 성인 중 유행 지역 여행자, 만성 간질환자, 감염자와 가까이 접촉한 분은 접종을 상담하세요. 성인은 나이와 면역 상태에 따라 항체검사를 먼저 할 수 있습니다.</p>
+     <h3>어떤 효과가 있나요?</h3>
+     <p>A형간염 바이러스 감염으로 인한 급성 간염을 예방합니다. 오염된 음식이나 물로도 전파되므로 손 씻기와 충분히 익혀 먹기도 함께 실천하세요.</p>
+     <h3>접종 일정</h3>
+     <p>보통 2회 접종하며, 두 번째 접종은 첫 접종 후 6개월 이상 지난 뒤 제품별 권장 간격에 맞춥니다.</p>
+     <h3>국내 백신 상품명</h3>
+     <p>질병관리청 지침에 하브릭스, 박타, 아박심, 보령 A형간염 백신이 안내되어 있습니다. 소아용과 성인용은 허가 연령이 다를 수 있습니다.</p>
+     <h3>접종 전후 주의사항</h3>
+     <p>접종 이력과 심한 알레르기 병력을 알려주세요. 접종 뒤 팔이 아프거나 미열이 날 수 있습니다. 최근 확진자와 밀접하게 접촉했다면 가능한 한 빨리 의료기관에 연락하세요. 노출 후 예방은 시기가 중요합니다.</p>
+     <p>접종 후 20~30분은 접종기관에 머물러 상태를 살피세요. 숨이 차거나 입술·혀가 붓거나 쓰러지면 즉시 의료진에게 알리거나 119에 전화하세요.</p>
+     <p>참고 자료 · <a href="https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=1109&amp;menuLv=1" target="_blank" rel="noopener noreferrer">질병관리청 A형간염 예방접종</a> · <a href="https://www.kdca.go.kr/bbs/kdca/55/307089/download.do#page=69" target="_blank" rel="noopener noreferrer">2026년 바이러스 간염 관리지침</a></p>
+    </div>
+   </details>
+   <details id="topic-vaccination-rsv" hidden open>
+    <summary>RSV 예방접종</summary>
+    <div class="guide-body">
+     <h3>누가 맞나요?</h3>
+     <p>60세 이상 또는 만성 심장·폐질환 등으로 중증 위험이 높은 성인은 상담하세요. 더 젊은 고위험 성인의 허가 연령은 제품마다 다릅니다. 임신 28~36주에는 아브리스보 접종을 산부인과에서 상담할 수 있습니다.</p>
+     <h3>어떤 효과가 있나요?</h3>
+     <p>성인 백신은 RSV로 인한 폐렴 등 하기도 질환의 위험을 줄입니다. 임신 중 접종하면 항체가 아기에게 전달되어 생후 초기 RSV 하기도 질환을 예방하는 데 도움이 됩니다.</p>
+     <h3>국내 백신 상품명</h3>
+     <p>성인용으로 아렉스비주, 엠레스비아, 아브리스보주가 허가되어 있습니다. 이 가운데 임신부 접종 적응증이 확인된 제품은 아브리스보주입니다. 개인별 접종 적합성과 일정은 진료 때 확인하세요.</p>
+     <h3>아기에게 사용하는 예방항체</h3>
+     <p>베이포투스(니르세비맙), 엔플론시아(클레스로비맙), 시나지스(팔리비주맙)는 영유아에게 항체를 직접 주는 예방 주사입니다. 백신과 구분되며, 아기의 나이·기저질환·유행 시기와 산모 접종 여부에 따라 소아청소년과에서 결정합니다.</p>
+     <h3>접종 전후 주의사항</h3>
+     <p>임신 주수, 기저질환, 이전 RSV 예방 주사와 중증 알레르기 병력을 알려주세요. 접종 뒤 팔 통증, 피로, 근육통이 생길 수 있습니다.</p>
+     <p>접종 후 20~30분은 접종기관에 머물러 상태를 살피세요. 숨이 차거나 입술·혀가 붓거나 쓰러지면 즉시 의료진에게 알리거나 119에 전화하세요.</p>
+     <p>참고 자료 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6958" target="_blank" rel="noopener noreferrer">질병관리청 RSV 안내</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202602372" target="_blank" rel="noopener noreferrer">식약처 아브리스보 허가사항</a></p>
+    </div>
+   </details>
+   <details id="topic-vaccination-varicella" hidden open>
+    <summary>수두 예방접종</summary>
+    <div class="guide-body">
+     <h3>누가 맞나요?</h3>
+     <p>국내 어린이 표준 일정은 생후 12~15개월에 1회입니다. 수두를 앓았거나 접종한 기록이 없는 청소년과 성인은 면역 여부와 접종 필요성을 상담하세요. 면역이 없는 13세 이상은 보통 4~8주 간격으로 2회 접종합니다.</p>
+     <h3>어떤 효과가 있나요?</h3>
+     <p>수두에 걸릴 위험과 수두로 인해 증상이 심해질 위험을 줄입니다.</p>
+     <h3>국내 백신 상품명</h3>
+     <p>2026년 국가예방접종 지침에 배리셀라주, 스카이바리셀라주, 바리-엘백신이 안내되어 있습니다. 공급 상황은 접종기관에 확인하세요.</p>
+     <h3>접종 전후 주의사항</h3>
+     <p>수두 백신은 생백신입니다. 임신 중에는 접종하지 않으며, 면역이 약하거나 최근 수혈 또는 면역글로불린 치료를 받았다면 의료진에게 먼저 알려주세요. 접종 뒤 미열이나 가벼운 발진이 생길 수 있습니다. 임신부나 면역저하자가 수두 환자에게 노출되면 바로 의료기관에 연락하세요.</p>
+     <p>접종 후 20~30분은 접종기관에 머물러 상태를 살피세요. 숨이 차거나 입술·혀가 붓거나 쓰러지면 즉시 의료진에게 알리거나 119에 전화하세요.</p>
+     <p>참고 자료 · <a href="https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=1108&amp;menuLv=1" target="_blank" rel="noopener noreferrer">질병관리청 수두 예방접종</a> · <a href="https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101" target="_blank" rel="noopener noreferrer">국가예방접종 제품 목록</a></p>
+    </div>
+   </details>
   </section>
   <section id="panel-research" aria-label="논문 요약" hidden>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
@@ -421,7 +518,7 @@ function showSection() {
   else link.removeAttribute('aria-current');
   document.getElementById('topic-' + link.dataset.topic).hidden = !active;
  }
- const showDiet = selected === 'diet' || selected === 'exercise';
+ const showDiet = selected === 'diet' || selected === 'exercise' || selected === 'injection';
  dietNav.hidden = !showDiet;
  for (const link of sectionLinks) {
   const active = selected === link.dataset.section;
@@ -606,6 +703,12 @@ mealGuide.append(materialActions(
  '/materials/weight-management-meal.pdf'
 ));
 
+const injectionGuide = document.getElementById('weight-injection-guide');
+injectionGuide.append(materialActions(
+ injectionGuide.querySelector('summary').textContent,
+ injectionGuide.querySelector('.guide-body')
+));
+
 for (const topic of topicLinks) {
  const guide = document.getElementById('topic-' + topic.dataset.topic);
  guide.append(materialActions(topic.textContent, guide.querySelector('.guide-body')));
@@ -620,7 +723,7 @@ if (!research) {
 async function load() {
  const groups = research
   ? [[researchPanel, '논문']]
-  : sectionLinks.filter(tab => tab.dataset.section !== 'colonoscopy')
+  : sectionLinks.filter(tab => !['colonoscopy', 'injection'].includes(tab.dataset.section))
     .map(tab => [sections.get(tab.dataset.section), tab.textContent.trim()]);
  try {
   const response = await fetch('/api/public');
