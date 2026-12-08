@@ -778,7 +778,7 @@ main{width:100%;padding:0}
 </main>
 <template id="gastric-photo-gastric-cancer">
 <section class="gastric-photo-comparison" aria-labelledby="gastric-cancer-photos-title">
-  <h2 id="gastric-cancer-photos-title">실제 내시경 사진으로 보는 위암의 모양</h2>
+  <h2 id="gastric-cancer-photos-title">조기위암과 진행성 위암 비교</h2>
   <h3>위벽을 어디까지 침범했나요?</h3>
   <div class="gastric-depth-diagram">
     <figure>
@@ -807,6 +807,10 @@ main{width:100%;padding:0}
     </figure>
   </div>
   <p>붉은 부분은 암이 침범한 범위를 보여줍니다. 조기위암과 진행성 위암은 위벽 침범 깊이로 구분합니다.</p>
+</section>
+</template>
+<template id="gastric-photo-early">
+<section class="gastric-photo-comparison">
   <h3>조기위암 · 파리 분류</h3>
   <figure class="gastric-shape-diagram">
     <figcaption><strong>모식도로 보는 조기위암의 모양</strong></figcaption>
@@ -838,6 +842,10 @@ main{width:100%;padding:0}
   </ul>
   <p><a href="https://oncohemakey.com/gastric-cancer-endoscopic-diagnosis-and-staging/" target="_blank" rel="noopener noreferrer">깊은 함몰형과 혼합형 사례 보기 · 원문 그림 6~7</a></p>
 
+</section>
+</template>
+<template id="gastric-photo-advanced">
+<section class="gastric-photo-comparison">
   <h3>진행성 위암 · 보만(Borrmann) 분류</h3>
   <figure class="gastric-shape-diagram gastric-borrmann-diagram">
     <figcaption><strong>모식도로 보는 진행성 위암의 모양</strong></figcaption>
@@ -1757,6 +1765,10 @@ const gastroscopyGuides = [
  {
   "id": "gastric-cancer",
   "name": "위암",
+  "subguides": [
+   { "id": "early", "name": "조기위암" },
+   { "id": "advanced", "name": "진행성 위암" }
+  ],
   "desc": "어떻게 발견하나요?\n초기 위암은 증상이 없을 수 있습니다. 위내시경에서 의심되는 병변이 보이면 조직검사로 확인합니다. 암이 확인되면 필요한 검사를 통해 진행 정도를 평가하고, 병변에 따라 내시경 절제, 수술, 약물치료 등을 결정합니다.\n\n증상이 없을 때 검진은 언제 하나요?\n국립암센터가 발표한 2026년 검진 권고안은 증상이 없는 40~74세 성인에게 2년 간격 위내시경을 권고합니다. 75세 이상은 건강 상태와 검진의 이득을 의료진과 상의하세요. 가족력이나 이전 조직검사 결과가 있다면 개인별 검사 간격을 확인하세요.\n\n검진 날짜를 기다리지 말고 진료받아야 할 때\n이유 없이 살이 빠지거나, 빈혈이 생기거나, 삼키기 어렵거나, 구토가 계속되면 외래 진료를 받으세요. 피를 토하거나 검고 끈적한 변과 함께 심하게 어지럽다면 즉시 응급 진료를 받으세요.",
   "url": "https://www.ncc.re.kr/prBoardView1.ncc?nwsId=11419&pageNum=1&searchKey=total&searchValue="
  }
@@ -1832,23 +1844,27 @@ for (const [topic, products] of productGuides) {
   guide.hidden = true;
   overview.before(guide);
   productRoutes.set(route, { topic, guide, itemLink });
-  if (product.medicines) {
+  const subguides = product.subguides ?? product.medicines;
+  if (subguides) {
    const medicineMenu = element('nav');
    medicineMenu.className = 'condition-nav product-nav';
-   medicineMenu.setAttribute('aria-label', product.name + ' 약물명');
+   medicineMenu.setAttribute('aria-label', product.name + (product.subguides ? ' 하위 메뉴' : ' 약물명'));
    medicineMenu.hidden = true;
-   const classLink = element('a', '계열 안내');
+   const classLink = element('a', product.subguides ? '위암 안내' : '계열 안내');
    classLink.href = '/#' + route;
    medicineMenu.append(classLink);
    medicineMenus.set(route, { menu: medicineMenu, classLink });
    guide.before(medicineMenu);
-   for (const medicine of product.medicines) {
+   for (const medicine of subguides) {
     const medicineRoute = route + '-' + medicine.id;
-    const medicineLink = element('a', medicine.name + ' · ' + medicine.ingredient);
+    const medicineLink = element('a', medicine.ingredient ? medicine.name + ' · ' + medicine.ingredient : medicine.name);
     medicineLink.href = '/#' + medicineRoute;
-    medicineLink.setAttribute('aria-label', medicine.name + ' · ' + medicine.ingredient);
     medicineMenu.append(medicineLink);
-    const medicineGuide = article({ title: medicine.name, content: medicine.desc, url: medicine.url });
+    const medicineGuide = article({ title: medicine.name, content: medicine.desc ?? '', url: medicine.url });
+    if (product.subguides) {
+     const template = document.getElementById('gastric-photo-' + medicine.id);
+     medicineGuide.querySelector('.content').prepend(template.content.cloneNode(true));
+    }
     medicineGuide.hidden = true;
     overview.before(medicineGuide);
     productRoutes.set(medicineRoute, { topic, guide: medicineGuide, itemLink: medicineLink, classRoute: route });
