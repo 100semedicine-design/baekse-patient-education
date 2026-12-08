@@ -74,6 +74,7 @@ main{width:100%;padding:0}
 .gastric-depth-diagram svg,.gastric-shape-diagram svg{width:100%;display:block;height:auto}
 .gastric-depth-diagram svg{max-width:18rem}.gastric-depth-diagram svg text{font-size:13px;fill:#292520}.gastric-depth-diagram p,.gastric-shape-diagram p{margin:.35rem 0 0}
 .gastric-shape-diagram{margin:1rem 0}.gastric-shape-diagram ul{grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;margin:.5rem 0}.gastric-shape-diagram li{min-width:0}.gastric-shape-diagram svg{max-width:9rem}
+.borrmann-photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.85rem}.borrmann-photo-grid figure{margin:.35rem 0}.borrmann-photo-grid figcaption{margin:.3rem 0}.borrmann-crop{position:relative;overflow:hidden;border-radius:.45rem}.borrmann-crop img{position:absolute;max-width:none;max-height:none;object-fit:fill;border-radius:0}@media print{.borrmann-crop img{max-height:none}}
 .gastric-borrmann-diagram ul{grid-template-columns:repeat(2,minmax(0,1fr))}.gastric-borrmann-diagram svg{max-width:15rem}
 @media screen and (max-width:36rem){.gastric-shape-diagram ul{grid-template-columns:repeat(2,minmax(0,1fr))}.gastric-depth-diagram figure{padding:.45rem}.gastric-depth-diagram svg text{font-size:15px}}
 @media print{.gastric-depth-diagram,.gastric-shape-diagram{break-inside:avoid}.gastric-depth-diagram svg,.gastric-shape-diagram svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
@@ -886,12 +887,23 @@ main{width:100%;padding:0}
     <p>연한 분홍색은 위벽, 진한 붉은색은 암이 퍼진 범위를 나타냅니다. 네 유형은 위암이 자라는 모양을 구분합니다.</p>
   </figure>
   <h4>진행성 위암 실제 내시경 사진</h4>
-  <figure class="gastric-stage-gallery">
-    <a href="https://www.frontiersin.org/files/Articles/1829364/xml-images/fonc-16-1829364-g002.webp" target="_blank" rel="noopener noreferrer">
-      <img src="https://www.frontiersin.org/files/Articles/1829364/xml-images/fonc-16-1829364-g002.webp" width="2253" height="1906" alt="보만 IV형 사례. D와 E는 위 안쪽이 좁아지고 벽이 뻣뻣해진 모습을 보여주는 위내시경 사진입니다.">
-    </a>
-    <figcaption>보만 IV형 사례입니다. D와 E의 내시경 사진에서 위 안쪽이 좁아진 모습을 볼 수 있습니다. A~C는 CT·MRI, F는 조직 사진입니다. <a href="https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1829364/full#f2" target="_blank" rel="noopener noreferrer">Frontiers in Oncology, 그림 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption>
-  </figure>
+  <div class="borrmann-photo-grid">
+    <figure class="gastric-stage-gallery">
+      <figcaption><strong>II형 궤양형</strong> · 중앙 궤양을 둘러싼 가장자리가 솟아 있습니다.</figcaption>
+      <div class="borrmann-crop" style="aspect-ratio:359/327"><img src="https://f6publishing.blob.core.windows.net/fe41c125-a674-4fe5-8bd5-fc977f95a4f9/WJG-23-7047-g001.jpg" alt="보만 II형 위암 내시경. 중앙 궤양과 솟은 경계" style="width:308.635%;left:0.000%;top:0.000%"></div>
+      <figcaption><a href="https://www.wjgnet.com/1007-9327/full/v23/i38/7047.htm" target="_blank" rel="noopener noreferrer">Manabe 등, 그림 1A만 발췌</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a></figcaption>
+    </figure>
+    <figure class="gastric-stage-gallery">
+      <figcaption><strong>III형 궤양침윤형</strong> · 불규칙하게 패인 병변과 주변 점막의 변화가 함께 보입니다.</figcaption>
+      <img src="https://media.springernature.com/lw685/springer-static/image/art%3A10.1186%2Fs12957-018-1311-z/MediaObjects/12957_2018_1311_Fig2_HTML.gif" alt="보만 III형 위암 내시경. 위 전정부에 불규칙하게 패인 병변">
+      <figcaption><a href="https://link.springer.com/article/10.1186/s12957-018-1311-z/figures/2" target="_blank" rel="noopener noreferrer">Dai 등, 그림 2</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption>
+    </figure>
+    <figure class="gastric-stage-gallery">
+      <figcaption><strong>IV형 미만침윤형</strong> · 위벽이 두꺼워지고 위 안쪽 공간이 좁아져 있습니다.</figcaption>
+      <div class="borrmann-crop" style="aspect-ratio:684/645"><img src="https://www.frontiersin.org/files/Articles/1829364/xml-images/fonc-16-1829364-g002.webp" alt="보만 IV형 위암 내시경. 두꺼워진 위벽에 둘러싸인 좁은 위 내강" style="width:329.386%;left:-1.316%;top:-82.326%"></div>
+      <figcaption><a href="https://www.frontiersin.org/journals/oncology/articles/10.3389/fonc.2026.1829364/full#f2" target="_blank" rel="noopener noreferrer">Lin 등, 그림 2D만 발췌</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></figcaption>
+    </figure>
+  </div>
   <p>진행성 위암은 암이 위벽의 <strong>근육층 또는 그보다 깊은 층</strong>까지 침범한 경우입니다. 보만 분류는 병변의 모양과 주변으로 퍼지는 양상을 네 가지로 설명합니다.</p>
   <ul>
     <li><strong>I형 융기형</strong> · 덩어리가 위 안쪽으로 튀어나오고 주변과 경계가 뚜렷합니다.</li>
@@ -899,7 +911,7 @@ main{width:100%;padding:0}
     <li><strong>III형 궤양침윤형</strong> · 가운데의 패인 부분 주변으로 암이 퍼져 경계가 불분명해 보입니다.</li>
     <li><strong>IV형 미만침윤형</strong> · 암이 위벽을 따라 넓게 퍼집니다. 뚜렷한 덩어리 없이 위벽이 두꺼워지고 잘 늘어나지 않을 수 있습니다.</li>
   </ul>
-  <p><a href="https://oncohemakey.com/gastric-cancer-endoscopic-diagnosis-and-staging/" target="_blank" rel="noopener noreferrer">보만 I~IV형 사례 비교 · 원문 그림 1~4</a></p>
+  <p><a href="https://oncohemakey.com/gastric-cancer-endoscopic-diagnosis-and-staging/" target="_blank" rel="noopener noreferrer">I형 내시경 사례 및 전체 비교 · 원문 그림 1~4</a></p>
   <p><strong>모양과 병기는 각각 다른 정보를 알려줍니다.</strong> 보만 IV형의 ‘IV’는 내시경에서 보이는 모양을 뜻합니다. 병기는 위벽 침범 깊이, 주변 림프절, 다른 장기로의 전이 여부를 영상과 병리 검사 결과 등을 종합해 판단합니다.</p>
   <p><a href="https://www.cancer.go.kr/lay1/program/S1T211C213/cancer/view.do?cancer_seq=4661&amp;menu_seq=4674" target="_blank" rel="noopener noreferrer">국가암정보센터 위암 안내</a></p>
 </section>
@@ -1774,6 +1786,39 @@ const gastroscopyGuides = [
  }
 ];
 productGuides.push(['endoscopy-gastroscopy', gastroscopyGuides]);
+const colonoscopyGuides = [
+ {
+  "id": "polyps",
+  "name": "대장용종",
+  "desc": "어떤 소견인가요?\n대장 안쪽 점막에서 튀어나오거나 납작하게 자란 병변입니다. 선종과 일부 톱니모양 병변은 시간이 지나 대장암으로 진행할 수 있습니다.\n\n검사 후 무엇을 확인하나요?\n제거 여부와 조직검사 결과를 확인하세요. 용종의 종류, 크기, 개수, 제거가 완전했는지에 따라 다음 대장내시경 시기가 달라집니다.",
+  "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6531"
+ },
+ {
+  "id": "colorectal-cancer",
+  "name": "대장암",
+  "desc": "어떻게 확인하나요?\n대장이나 직장에 생기는 암입니다. 내시경에서 의심되는 병변을 발견하면 조직검사로 확인합니다. 암이 확인되면 영상검사 등으로 범위를 평가해 치료를 계획합니다.\n\n어떤 증상이 있나요?\n초기에는 증상이 없을 수 있습니다. 혈변, 지속되는 배변 습관 변화, 이유 없는 체중 감소나 빈혈이 있으면 진료를 받으세요.",
+  "url": "https://www.cancer.go.kr/lay1/program/S1T211C214/cancer/view.do?cancer_seq=3797&menu_seq=3806"
+ },
+ {
+  "id": "diverticular-disease",
+  "name": "대장게실증",
+  "desc": "어떤 소견인가요?\n대장벽의 일부가 바깥쪽으로 작은 주머니처럼 돌출된 상태입니다. 증상이 없으면 내시경에서 우연히 발견되기도 합니다.\n\n언제 진료를 받아야 하나요?\n게실에 염증이 생기면 복통이나 열이 날 수 있습니다. 복통이 심하거나 열이 동반되거나 혈변이 나오면 진료를 받으세요.",
+  "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=3447"
+ },
+ {
+  "id": "ulcerative-colitis",
+  "name": "궤양성 대장염",
+  "desc": "어떤 질환인가요?\n대장 점막에 염증이 반복되는 질환으로, 보통 직장에서 시작해 연속적으로 퍼집니다. 혈변, 설사, 배변이 급한 느낌이 생길 수 있습니다.\n\n어떻게 확인하나요?\n증상, 내시경과 조직검사 소견을 함께 보고 감염 등 다른 원인도 확인합니다. 진단 후에는 치료와 내시경 추적 계획을 의료진과 상의하세요.",
+  "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5800"
+ },
+ {
+  "id": "crohns-disease",
+  "name": "크론병",
+  "desc": "어떤 질환인가요?\n소화관에 만성 염증이 생기는 질환으로, 소장 끝이나 대장에서 흔하며 염증이 띄엄띄엄 나타날 수 있습니다. 오래가는 설사, 복통, 체중 감소, 항문 주위 증상이 생길 수 있습니다.\n\n어떻게 확인하나요?\n대장내시경과 조직검사 소견에 증상, 혈액·대변 검사, 필요하면 소장 영상검사를 종합해 판단합니다.",
+  "url": "https://helpline.kdca.go.kr/cdchelp/ph/rdiz/selectRdizInfDetail.do?menu=A0100&rdizCd=RA201810504"
+ }
+];
+productGuides.push(['endoscopy-colonoscopy', colonoscopyGuides]);
 
 const lipidResultGuides = [
  {
@@ -1809,9 +1854,10 @@ for (const [topic, products] of productGuides) {
  menu.className = 'condition-nav product-nav';
  const isGastroscopy = topic === 'endoscopy-gastroscopy';
  const isLipidResult = topic === 'dyslipidemia-results';
- menu.setAttribute('aria-label', isGastroscopy ? '위내시경 하위 메뉴' : isLipidResult ? '지질검사 항목' : overview.querySelector('summary').textContent + ((topic === 'hypertension-medicine' || products.some(product => product.medicines)) ? ' 계열별 안내' : ' 상품별 안내'));
+ const isColonoscopy = topic === 'endoscopy-colonoscopy';
+ menu.setAttribute('aria-label', isGastroscopy ? '위내시경 하위 메뉴' : isColonoscopy ? '대장내시경 하위 메뉴' : isLipidResult ? '지질검사 항목' : overview.querySelector('summary').textContent + ((topic === 'hypertension-medicine' || products.some(product => product.medicines)) ? ' 계열별 안내' : ' 상품별 안내'));
  menu.hidden = true;
- const overviewLabel = isGastroscopy ? '검사 후 주의사항' : isLipidResult ? '한눈에 보기' : topic.startsWith('vaccination-') ? '접종 안내' : '약물 안내';
+ const overviewLabel = (isGastroscopy || isColonoscopy) ? '검사 후 주의사항' : isLipidResult ? '한눈에 보기' : topic.startsWith('vaccination-') ? '접종 안내' : '약물 안내';
  const overviewLink = element('a', overviewLabel);
  overviewLink.href = '/#' + topic;
  menu.append(overviewLink);
