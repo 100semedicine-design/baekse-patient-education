@@ -69,7 +69,7 @@ main{width:100%;padding:0}
 .emergency-guide h3{display:flex;align-items:center;gap:.45rem;color:#8d2341}.emergency-guide h3 svg{flex:none}.emergency-call{border-left:4px solid #a84650;background:#fcf1f2;padding:.55rem .75rem;break-inside:avoid}
 .helicobacter-visual{white-space:normal}.helicobacter-visual figure{margin-top:.5rem}.helicobacter-visual h3{margin-bottom:.5rem}
 .gastric-photo-comparison{white-space:normal}
-.hypertension-drug-class{margin:.75rem 0;padding:.7rem .9rem;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}.hypertension-drug-class h4{margin:0}.hypertension-drug-class ul{margin:.35rem 0 0}
+.medicine-summary{white-space:normal;margin:.8rem 0;padding:.65rem .85rem;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}.medicine-summary h4,.medicine-summary p{margin:.2rem 0}.medicine-summary dl{margin:.5rem 0}.medicine-summary dt{font-weight:700}.medicine-summary dd{margin:0 0 .45rem}.hypertension-drug-class{margin:.75rem 0;padding:.7rem .9rem;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}.hypertension-drug-class h4{margin:0}.hypertension-drug-class ul{margin:.35rem 0 0}
 .gastric-depth-diagram,.gastric-shape-diagram ul{display:grid;gap:.65rem;grid-template-columns:repeat(2,minmax(0,1fr))}
 .gastric-depth-diagram figure,.gastric-shape-diagram li{margin:0;padding:.65rem .75rem;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}
 .gastric-depth-diagram svg,.gastric-shape-diagram svg{width:100%;display:block;height:auto}
@@ -2072,6 +2072,244 @@ const lipidResultGuides = [
 ];
 productGuides.push(['dyslipidemia-results', lipidResultGuides]);
 
+const drugSummaries = {
+ "diabetes-medicine": {
+  "metformin": [
+   "제2형 당뇨병의 혈당 조절에 사용합니다. 제품마다 연령과 제형이 다릅니다.",
+   "제2형 당뇨병에서 진단 기준을 충족하면 메트포르민 단독요법을 우선 인정합니다. 추가 병용은 별도 조건에 따릅니다.",
+   "설사, 메스꺼움, 복부 불편이 생길 수 있습니다. 장기 복용 시 비타민 B12가 낮아질 수 있습니다."
+  ],
+  "dpp4": [
+   "식사와 운동에 더해 제2형 당뇨병의 혈당을 조절합니다.",
+   "제2형 당뇨병에서 기존 치료와 혈당 조절 상태, 허용되는 병용 조합을 당뇨병용제 일반원칙에 따라 확인합니다.",
+   "두통이나 코·목 불편이 생길 수 있습니다. 다른 혈당약과 병용하면 저혈당 위험이 달라집니다."
+  ],
+  "sglt2": [
+   "제2형 당뇨병의 혈당 조절에 사용합니다. 일부 제품은 심부전이나 만성콩팥병에도 별도 허가가 있습니다.",
+   "제2형 당뇨병에서 기존 치료와 혈당 조절 상태, 허용되는 병용 조합을 당뇨병용제 일반원칙에 따라 확인합니다. 심부전·콩팥병은 해당 제품의 개별 기준을 확인합니다.",
+   "생식기 곰팡이 감염, 소변 증가, 어지럼이나 탈수가 생길 수 있습니다. 드물게 케톤산증이 생깁니다."
+  ],
+  "glp1": [
+   "제2형 당뇨병에서 혈당 조절을 돕는 주사입니다. 제품별 추가 적응증은 허가사항에서 확인합니다.",
+   "기존 약으로 혈당 조절이 충분하지 않은 제2형 당뇨병에서 동반 조건과 병용약을 제품별 기준으로 확인합니다.",
+   "메스꺼움, 구토, 설사 또는 변비가 생길 수 있습니다."
+  ],
+  "gip-glp1": [
+   "마운자로는 제2형 당뇨병 혈당 조절 및 허가 조건을 충족하는 성인 체중 관리에 사용합니다.",
+   "당뇨병 치료 목적의 급여 등재 여부와 개별 인정기준을 처방 전에 확인하세요. 체중 관리 비용과는 별도로 판단합니다.",
+   "메스꺼움, 구토, 설사, 변비가 생길 수 있습니다. 인슐린이나 설포닐우레아를 함께 쓰면 저혈당 위험이 높아질 수 있습니다."
+  ],
+  "sulfonylurea": [
+   "제2형 당뇨병의 혈당 조절에 사용합니다.",
+   "메트포르민을 사용할 수 없는 경우 근거를 갖춰 단독요법을 인정할 수 있습니다. 병용 시에는 당뇨병용제 기준을 확인합니다.",
+   "저혈당과 체중 증가가 대표적입니다. 식사를 거르거나 신장 기능이 낮으면 저혈당 위험이 커질 수 있습니다."
+  ],
+  "tzd": [
+   "제2형 당뇨병의 혈당 조절에 사용합니다.",
+   "제2형 당뇨병에서 기존 치료와 혈당 조절 상태, 허용되는 병용 조합을 당뇨병용제 일반원칙에 따라 확인합니다.",
+   "체중 증가와 부종이 생길 수 있습니다. 심부전을 악화시킬 수 있습니다."
+  ],
+  "agi": [
+   "식후 혈당 증가를 줄이는 제2형 당뇨병 약입니다.",
+   "제2형 당뇨병에서 기존 치료와 혈당 조절 상태, 허용되는 병용 조합을 당뇨병용제 일반원칙에 따라 확인합니다.",
+   "가스, 복부 팽만, 설사가 생길 수 있습니다."
+  ],
+  "insulin": [
+   "인슐린이 필요한 당뇨병의 혈당 조절에 사용합니다. 기저 인슐린과 식사 인슐린의 작용 시간과 용도가 다릅니다.",
+   "당뇨병 유형, 혈당 상태, 기존 치료와 인슐린 종류에 따라 확인합니다. 제2형 당뇨병의 경구제 병용은 일반원칙의 인슐린 항목을 확인합니다.",
+   "저혈당이 대표적이며 주사 부위 반응과 체중 증가가 생길 수 있습니다."
+  ],
+  "combinations": [
+   "두 성분으로 제2형 당뇨병의 혈당 조절을 돕습니다. 제품별 허가된 사용 조건을 확인합니다.",
+   "제2형 당뇨병에서 기존 치료와 혈당 조절 상태, 허용되는 병용 조합을 당뇨병용제 일반원칙에 따라 확인합니다. 복합제는 각 구성 성분의 병용 기준을 확인합니다.",
+   "성분에 따라 위장 불편, 생식기 감염 또는 탈수가 생길 수 있습니다."
+  ]
+ },
+ "dyslipidemia-medicine": {
+  "statin": [
+   "고콜레스테롤혈증이나 혼합형 이상지질혈증에서 LDL을 낮춥니다. 심혈관 사건 예방 적응증은 성분별로 다릅니다.",
+   "기저 LDL과 심혈관 위험도, 이전 치료 및 허가 범위에 따라 고지혈증 치료제 일반원칙을 적용합니다.",
+   "근육통과 소화 불편이 생길 수 있습니다. 간효소가 오르거나 드물게 심한 근육 이상이 생길 수 있습니다."
+  ],
+  "ezetimibe": [
+   "원발성 고콜레스테롤혈증에서 단독 또는 스타틴과 함께 LDL을 낮춥니다.",
+   "기저 LDL과 심혈관 위험도, 이전 치료 및 허가 범위에 따라 고지혈증 치료제 일반원칙을 적용합니다.",
+   "설사, 복부 불편, 피로가 생길 수 있습니다. 스타틴과 함께 쓰면 근육통이나 간효소 상승도 확인합니다."
+  ],
+  "combo": [
+   "스타틴과 에제티미브 두 성분으로 원발성 고콜레스테롤혈증 등의 LDL을 낮춥니다.",
+   "기저 LDL과 심혈관 위험도, 이전 치료 및 허가 범위에 따라 고지혈증 치료제 일반원칙을 적용합니다. 복합제의 구성 성분과 허가된 용량을 확인합니다.",
+   "근육통, 소화 불편, 간효소 상승이 생길 수 있습니다."
+  ],
+  "pcsk9": [
+   "원발성 고콜레스테롤혈증 등에서 LDL을 낮추는 주사입니다. 가족성 유형과 심혈관 적응증은 제품별로 확인합니다.",
+   "가족성 고콜레스테롤혈증은 별도 진단·치료 조건을 적용합니다. 죽상경화성 심혈관질환 초고위험군에서는 최대내약용량 스타틴과 에제티미브를 함께 써도 LDL이 기저치보다 50% 이상 줄지 않거나 70 mg/dL 이상일 때 추가 투여 기준을 확인합니다.",
+   "주사 부위의 통증·발적, 감기와 비슷한 증상이 생길 수 있습니다."
+  ],
+  "sirna": [
+   "성인의 원발성 고콜레스테롤혈증 또는 혼합형 이상지질혈증에서 LDL을 낮춥니다.",
+   "건강보험 적용 여부는 처방일 기준의 품목 등재와 개별 기준을 확인하세요. 항체 주사의 인정기준이 그대로 적용되지는 않습니다.",
+   "주사 부위 통증, 발적, 발진이 대표적입니다."
+  ],
+  "fibrate": [
+   "페노피브레이트는 고중성지방혈증과 일부 혼합형 이상지질혈증에 사용합니다.",
+   "치료 전 중성지방 수치와 동반 위험요인, 이전 식사·생활요법 및 병용약에 따라 고지혈증 치료제 기준을 적용합니다.",
+   "복부 불편, 간효소 상승, 근육통이 생길 수 있습니다. 스타틴을 함께 쓰면 근육 증상에 주의합니다."
+  ],
+  "omega3": [
+   "처방용 오메가-3는 식사요법과 함께 높은 중성지방을 낮추는 데 사용합니다.",
+   "치료 전 중성지방 수치와 동반 위험요인, 이전 식사·생활요법 및 병용약에 따라 고지혈증 치료제 기준을 적용합니다.",
+   "트림, 소화 불편, 메스꺼움이 생길 수 있습니다. 항응고제 복용이나 심방세동 병력을 알려주세요."
+  ]
+ },
+ "hypertension-medicine": {
+  "arb": [
+   "고혈압 치료에 사용합니다. 심부전이나 당뇨병성 콩팥병 적응증은 성분에 따라 다릅니다.",
+   "급여 등재 품목을 허가 범위에서 처방할 때 적용합니다. 복합제는 구성 성분과 품목에 따라 별도 기준이 적용될 수 있습니다.",
+   "어지럼과 혈중 칼륨 상승이 생길 수 있습니다."
+  ],
+  "acei": [
+   "고혈압 치료에 사용합니다. 일부는 심부전이나 심근경색 후에도 사용합니다.",
+   "급여 등재 품목을 허가 범위에서 처방할 때 적용합니다. 복합제는 구성 성분과 품목에 따라 별도 기준이 적용될 수 있습니다.",
+   "마른기침, 어지럼, 혈중 칼륨 상승이 생길 수 있습니다. 드물게 입술이나 혀가 붓는 혈관부종이 생길 수 있습니다."
+  ],
+  "ccb": [
+   "혈관에 주로 작용하는 칼슘통로차단제는 고혈압과 일부 협심증에 사용합니다.",
+   "급여 등재 품목을 허가 범위에서 처방할 때 적용합니다. 복합제는 구성 성분과 품목에 따라 별도 기준이 적용될 수 있습니다.",
+   "발목 부종, 홍조, 두통이 대표적입니다."
+  ],
+  "diuretics": [
+   "티아지드 계열 약을 고혈압에 사용합니다. 일부 품목은 부종에도 사용합니다.",
+   "급여 등재 품목을 허가 범위에서 처방할 때 적용합니다. 복합제는 구성 성분과 품목에 따라 별도 기준이 적용될 수 있습니다.",
+   "저나트륨혈증, 저칼륨혈증, 요산 상승이 생길 수 있습니다."
+  ],
+  "beta": [
+   "고혈압이나 일부 심장질환에 사용하며 적응증은 성분별로 다릅니다.",
+   "급여 등재 품목을 허가 범위에서 처방할 때 적용합니다. 복합제는 구성 성분과 품목에 따라 별도 기준이 적용될 수 있습니다.",
+   "느린 맥박, 피로, 어지럼이 생길 수 있습니다."
+  ],
+  "mra": [
+   "성분에 따라 고혈압, 심부전 또는 알도스테론 관련 질환에 사용합니다.",
+   "급여 등재 품목을 허가 범위에서 처방할 때 적용합니다. 복합제는 구성 성분과 품목에 따라 별도 기준이 적용될 수 있습니다.",
+   "혈중 칼륨 상승이 대표적이며, 스피로놀락톤은 유방 통증이나 유방이 커지는 증상을 일으킬 수 있습니다."
+  ]
+ },
+ "injection": {
+  "wegovy": [
+   "성인과 별도 조건을 충족하는 청소년의 체중 관리에 사용합니다.",
+   "비만 치료 목적으로 처방하는 비용은 일반적으로 건강보험이 적용되지 않습니다. 다른 허가 적응증으로 쓰는 경우 해당 품목과 적응증의 기준을 따로 확인합니다.",
+   "메스꺼움, 설사, 변비, 구토가 대표적입니다. 심한 복통이 계속되면 진료받으세요."
+  ],
+  "mounjaro": [
+   "성인의 체중 관리와 제2형 당뇨병의 혈당 조절에 각각 허가 조건이 있습니다.",
+   "비만 치료 목적으로 처방하는 비용은 일반적으로 건강보험이 적용되지 않습니다. 다른 허가 적응증으로 쓰는 경우 해당 품목과 적응증의 기준을 따로 확인합니다.",
+   "메스꺼움, 설사, 변비, 구토가 대표적입니다. 심한 복통이 계속되면 진료받으세요."
+  ],
+  "saxenda": [
+   "성인과 별도 조건을 충족하는 청소년의 체중 관리에 사용합니다.",
+   "비만 치료 목적으로 처방하는 비용은 일반적으로 건강보험이 적용되지 않습니다. 다른 허가 적응증으로 쓰는 경우 해당 품목과 적응증의 기준을 따로 확인합니다.",
+   "메스꺼움, 설사, 변비, 구토가 대표적입니다. 심한 복통이 계속되면 진료받으세요."
+  ],
+  "epe": [
+   "당뇨병이 없는 성인 중 허가된 BMI 및 동반질환 기준을 충족할 때 체중 관리에 사용합니다.",
+   "비만 치료 목적으로 처방하는 비용은 일반적으로 건강보험이 적용되지 않습니다. 다른 허가 적응증으로 쓰는 경우 해당 품목과 적응증의 기준을 따로 확인합니다.",
+   "메스꺼움, 설사, 변비, 구토가 대표적입니다. 심한 복통이 계속되면 진료받으세요."
+  ]
+ }
+};
+const drugSummaryOverrides = {
+ "jardiance": [
+  "제2형 당뇨병의 혈당 조절 외에도 성인 만성 심부전·만성콩팥병 등 품목 허가 조건에 따라 사용합니다."
+ ],
+ "forsuga": [
+  "제2형 당뇨병의 혈당 조절과 성인 만성 심부전·만성콩팥병 등에 품목 허가 조건에 따라 사용합니다."
+ ],
+ "enblo": [
+  "제2형 당뇨병의 혈당 조절에 사용합니다.",
+  "제2형 당뇨병에서 기존 치료와 혈당 조절 상태, 허용되는 병용 조합을 당뇨병용제 일반원칙에 따라 확인합니다."
+ ],
+ "ozempic": [
+  "제2형 당뇨병의 혈당 조절에 사용하는 세마글루티드 주사입니다.",
+  "오젬픽 개별 급여기준에 따라 이전 치료, 혈당 조절 상태, 병용요법 조건을 확인합니다."
+ ],
+ "trulicity": [
+  "제2형 당뇨병 혈당 조절에 사용하는 둘라글루타이드 주사입니다.",
+  "트루리시티의 치료 이력과 병용요법 조건을 확인합니다."
+ ],
+ "repatha": [
+  "원발성 고콜레스테롤혈증과 혼합형 이상지질혈증, 동형접합 가족성 고콜레스테롤혈증 등에 사용합니다. 확립된 죽상경화성 심혈관질환에서는 심혈관 사건 위험 감소 적응증도 있습니다."
+ ],
+ "praluent": [
+  "성인의 원발성 고콜레스테롤혈증, 혼합형 이상지질혈증 및 허가된 심혈관 위험 감소 적응증에 사용합니다."
+ ],
+ "trajenta-duo": [
+  null,
+  null,
+  "메트포르민으로 인한 설사, 메스꺼움, 복부 불편이 생길 수 있습니다."
+ ],
+ "jardiance-duo": [
+  null,
+  null,
+  "위장 불편, 생식기 곰팡이 감염, 소변 증가나 탈수가 생길 수 있습니다."
+ ],
+ "enblomet": [
+  null,
+  null,
+  "위장 불편, 생식기 곰팡이 감염, 소변 증가나 탈수가 생길 수 있습니다."
+ ],
+ "zemidapa": [
+  null,
+  null,
+  "생식기 곰팡이 감염, 소변 증가나 탈수가 생길 수 있습니다."
+ ]
+};
+const drugCoverageLinks = {
+ "diabetes-medicine": [
+  "건강보험심사평가원 · 당뇨병용제 일반원칙",
+  "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20261201&mtgMtrRegSno=0008&sno=1"
+ ],
+ "dyslipidemia-medicine": [
+  "건강보험심사평가원 · 고지혈증 치료제 일반원칙",
+  "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20140301&mtgMtrRegSno=0004&sno=1"
+ ],
+ "hypertension-medicine": [
+  "건강보험심사평가원 · 보험인정기준",
+  "https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrList.do"
+ ],
+ "injection": [
+  "국가법령정보센터 · 건강보험 요양급여의 기준에 관한 규칙",
+  "https://www.law.go.kr/법령/국민건강보험요양급여의기준에관한규칙"
+ ]
+};
+function drugSummary(topic, family, medicine) {
+ const common = drugSummaries[topic]?.[family];
+ if (!common) return null;
+ const details = element('section');
+ details.className = 'medicine-summary';
+ details.append(element('h4', '허가사항·급여기준·대표 부작용'));
+ const records = element('dl');
+ const productInfo = medicine ? drugSummaryOverrides[medicine.id] : undefined;
+ for (const [index, label] of ['허가사항', '급여기준', '대표 부작용'].entries()) {
+  records.append(element('dt', label), element('dd', productInfo?.[index] ?? common[index]));
+ }
+ details.append(records);
+ const productCoverage = {
+  repatha: ['심평원 · 레파타 개별 급여기준', 'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20240301&mtgMtrRegSno=0004&sno=1'],
+  praluent: ['심평원 · 프랄런트 개별 급여기준', 'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20240301&mtgMtrRegSno=0003&sno=1'],
+  ozempic: ['대한당뇨병학회 · 오젬픽 급여기준 질의응답', 'https://diabetes.or.kr/bbs/download.php?code=insurance&number=3100']
+ };
+ const [referenceTitle, referenceUrl] = productCoverage[medicine?.id] ?? drugCoverageLinks[topic];
+ const reference = element('p');
+ reference.append(link(referenceUrl, referenceTitle));
+ if (medicine?.url) reference.append(' · ', link(medicine.url, '식약처 품목 허가정보'));
+ details.append(reference);
+ return details;
+}
+for (const card of document.querySelectorAll('#topic-hypertension-medicine .hypertension-drug-class')) {
+ const family = card.dataset.drugClass ?? (card.querySelector('h4').textContent.includes('베타') ? 'beta' : 'mra');
+ card.append(drugSummary('hypertension-medicine', family));
+}
+
 for (const [topic, products] of productGuides) {
  const overview = document.getElementById(topic === 'injection' ? 'weight-injection-guide' : 'topic-' + topic);
  const menu = element('nav');
@@ -2139,6 +2377,8 @@ for (const [topic, products] of productGuides) {
      const template = document.getElementById('gastric-photo-' + medicine.id);
      medicineGuide.querySelector('.content').prepend(template.content.cloneNode(true));
     }
+    const summary = drugSummary(topic, product.id, medicine);
+    if (summary) medicineGuide.querySelector('.content').append(summary);
     medicineGuide.hidden = true;
     overview.before(medicineGuide);
     productRoutes.set(medicineRoute, { topic, guide: medicineGuide, itemLink: medicineLink, classRoute: route });
