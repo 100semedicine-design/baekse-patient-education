@@ -2620,6 +2620,33 @@ function printMaterial(title, body) {
 }
 window.addEventListener('afterprint', () => document.body.classList.remove('printing-material'));
 
+async function renderMeasurementFigure(svg) {
+ const source = svg.cloneNode(true);
+ const viewBox = svg.viewBox.baseVal;
+ const longest = Math.max(viewBox.width, viewBox.height);
+ if (!longest || !viewBox.width || !viewBox.height) throw Error('Invalid measurement illustration');
+ const scale = 300 / longest;
+ const canvas = document.createElement('canvas');
+ canvas.width = Math.max(1, Math.round(viewBox.width * scale));
+ canvas.height = Math.max(1, Math.round(viewBox.height * scale));
+ source.setAttribute('width', String(canvas.width));
+ source.setAttribute('height', String(canvas.height));
+ const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(source)], { type: 'image/svg+xml;charset=utf-8' }));
+ try {
+  const image = new Image();
+  image.src = url;
+  await image.decode();
+  const context = canvas.getContext('2d');
+  if (!context) throw Error('Could not render measurement illustration');
+  context.fillStyle = '#fff';
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return { png: canvas.toDataURL('image/png'), width: canvas.width, height: canvas.height };
+ } finally {
+  URL.revokeObjectURL(url);
+ }
+}
+
 async function downloadMaterial(title, body) {
  const [JsPDF, font] = await loadPdfDependencies();
  const pdf = new JsPDF({ format: 'a4', compress: true, putOnlyUsedFonts: true });
@@ -2670,6 +2697,15 @@ async function downloadMaterial(title, body) {
  printable.querySelector('.lipid-form')?.remove();
  printable.querySelectorAll('.helicobacter-visual svg').forEach(svg => svg.remove());
  printable.querySelector('[data-meal-plate]')?.remove();
+ const measurementSource = body.closest('#topic-hypertension-measure')?.querySelector('.measurement-steps');
+ const measurementList = measurementSource ? printable.querySelector('.measurement-steps') : null;
+ const measurementMarker = '\u0000';
+ const measurementSteps = measurementList ? await Promise.all(Array.from(measurementSource.children, async row => ({
+  title: row.querySelector('strong').textContent.trim(),
+  detail: row.querySelector('p').textContent.trim(),
+  figure: await renderMeasurementFigure(row.querySelector('svg'))
+ }))) : [];
+ if (measurementSteps.length) measurementList.replaceWith(document.createTextNode('\n' + measurementMarker + '\n'));
  for (const ref of printable.querySelectorAll('a[href^="http"]')) {
   const href = ref.getAttribute('href');
   ref.replaceWith(document.createTextNode(ref.textContent + ' (' + href + ')'));
@@ -2692,7 +2728,34 @@ async function downloadMaterial(title, body) {
   item.append('\n');
  }
  for (const block of printable.querySelectorAll('p, h3, ul, figcaption')) block.append('\n');
- write(printable.textContent.replace(/\n{3,}/g, '\n\n').trim(), 12, 6);
+ const bodyText = printable.textContent.replace(/\n{3,}/g, '\n\n').trim();
+ if (measurementSteps.length) {
+  const [before, after] = bodyText.split(measurementMarker, 2);
+  write(before.trim(), 12, 6);
+  y += 2;
+  for (const step of measurementSteps) {
+   pdf.setFontSize(12);
+   const titleLines = pdf.splitTextToSize(step.title, 146);
+   pdf.setFontSize(11);
+   const detailLines = pdf.splitTextToSize(step.detail, 146);
+   const rowHeight = Math.max(25, 6 * titleLines.length + 5.5 * detailLines.length + 7);
+   if (y + rowHeight > 279) { pdf.addPage(); y = 18; }
+   pdf.setDrawColor('#ccddd4');
+   pdf.roundedRect(17, y, 176, rowHeight, 2, 2, 'S');
+   const imageScale = 19 / Math.max(step.figure.width, step.figure.height);
+   const w = step.figure.width * imageScale, h = step.figure.height * imageScale;
+   pdf.addImage(step.figure.png, 'PNG', 21 + (19 - w) / 2, y + (rowHeight - h) / 2, w, h);
+   pdf.setFontSize(12);
+   pdf.text(titleLines, 44, y + 6, { lineHeightFactor: 1.42 });
+   pdf.setFontSize(11);
+   pdf.text(detailLines, 44, y + 6 + 6 * titleLines.length, { lineHeightFactor: 1.42 });
+   y += rowHeight + 3;
+  }
+  y += 2;
+  write(after.trim(), 12, 6);
+ } else {
+  write(bodyText, 12, 6);
+ }
  pdf.save(title.replace(/[<>:"/\\|?*]/g, '-') + '.pdf');
 }
 
