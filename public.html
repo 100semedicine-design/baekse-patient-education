@@ -80,6 +80,16 @@ main{width:100%;padding:0}
 .comic-bubble-doctor b{color:#245847}
 @media(max-width:39rem){.education-comic-panels{grid-template-columns:1fr}.education-comic-lines{padding:.65rem}.comic-bubble{max-width:100%}}
 @media print{.education-comic-panels{grid-template-columns:repeat(2,minmax(0,1fr))}.education-comic-panel{print-color-adjust:exact}.education-comic-panel img{height:40mm;object-fit:contain}.comic-bubble{padding:.35rem .5rem}}
+.education-comic--clinic .education-comic-panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center}
+.education-comic--clinic .education-comic-panel img{aspect-ratio:1;object-fit:contain;background:#e7ddcf}
+.education-comic--clinic .education-comic-question{margin:0 0 .1rem;color:#4e655b;font-size:1rem;font-weight:650}
+.education-comic--clinic .education-comic-lines{align-content:center}
+.education-comic--clinic .comic-bubble:first-of-type{max-width:96%}
+.education-comic--clinic .comic-bubble-doctor{max-width:94%}
+.education-comic--clinic .education-comic-help{border-color:#bc7f68;background:#f9ece6}
+.education-comic--clinic .education-comic-help b{color:#773623}
+@media(max-width:39rem){.education-comic--clinic .education-comic-panel{grid-template-columns:1fr}.education-comic--clinic .comic-bubble{max-width:100%}}
+@media print{.education-comic--clinic .education-comic-panel{grid-template-columns:1fr 2fr}.education-comic--clinic .education-comic-panel img{height:35mm}}
 .measurement-steps{list-style:none;padding:0;margin:.75rem 0 1.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 .measurement-steps li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.75rem;align-items:center;padding:.75rem;border:1px solid #d6e3da;background:#f5f8f5;border-radius:.55rem;break-inside:avoid}
 .measurement-steps svg{width:100%;height:auto}
@@ -2909,9 +2919,48 @@ injectionGuide.append(materialActions(
  injectionGuide.querySelector('.guide-body')
 ));
 
+const educationComics = {/* PUBLIC_EDUCATION_COMICS */};
+function clinicComic(slug, spec) {
+ const [imageName, title, lines] = spec;
+ const section = element('section');
+ section.className = 'education-comic education-comic--clinic';
+ section.setAttribute('data-education-comic', '');
+ const heading = element('h3', '웹툰으로 다시 보는 진료실');
+ heading.id = slug + '-comic-title';
+ heading.className = 'education-comic-heading';
+ section.setAttribute('aria-labelledby', heading.id);
+ const panel = element('figure');
+ panel.className = 'education-comic-panel';
+ const artwork = element('img');
+ artwork.src = '/assets/education-webtoon-' + imageName + '.webp';
+ artwork.alt = '';
+ artwork.loading = 'lazy';
+ artwork.decoding = 'async';
+ artwork.width = 608;
+ artwork.height = 608;
+ const caption = element('figcaption');
+ caption.className = 'education-comic-lines';
+ const question = element('h4', title);
+ question.className = 'education-comic-question';
+ caption.append(question);
+ for (const [i, sentence] of lines.entries()) {
+  const answer = i % 2 === 1;
+  const bubble = element('div');
+  bubble.className = 'comic-bubble' + (answer ? ' comic-bubble-doctor' : '');
+  if (answer && slug === 'diabetes-urgent') bubble.classList.add('education-comic-help');
+  bubble.append(element('b', answer ? '의사' : '환자'), element('p', sentence));
+  caption.append(bubble);
+ }
+ panel.append(artwork, caption);
+ section.append(heading, panel);
+ return section;
+}
 for (const topic of topicLinks) {
- const guide = document.getElementById('topic-' + topic.dataset.topic);
- guide.append(materialActions(topic.textContent, guide.querySelector('.guide-body')));
+ const slug = topic.dataset.topic;
+ const guide = document.getElementById('topic-' + slug);
+ const body = guide.querySelector('.guide-body');
+ if (Object.hasOwn(educationComics, slug)) body.append(clinicComic(slug, educationComics[slug]));
+ guide.append(materialActions(topic.textContent, body));
 }
 
 const exerciseGuides = [/* PUBLIC_EXERCISE_GUIDES */];

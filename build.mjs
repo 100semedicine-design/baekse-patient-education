@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { clinicMaterials } from './worker/clinic-materials.js';
+import { educationComics } from './worker/education-comics.js';
 
 fs.mkdirSync('dist/server',{recursive:true});
 fs.mkdirSync('dist/.openai',{recursive:true});
@@ -15,7 +16,8 @@ const exerciseGuides = exerciseGuideIds.map(id => {
 });
 const exerciseGuideJson = JSON.stringify(exerciseGuides).replaceAll('<', '\\u003c');
 const publicHtml=fs.readFileSync('public.html','utf8')
- .replace('[/* PUBLIC_EXERCISE_GUIDES */]', () => exerciseGuideJson);
+ .replace('[/* PUBLIC_EXERCISE_GUIDES */]', () => exerciseGuideJson)
+ .replace('{/* PUBLIC_EDUCATION_COMICS */}', () => JSON.stringify(educationComics).replaceAll('<', '\\u003c'));
 const mealGuidePdf=fs.readFileSync('materials/weight-management-meal.pdf').toString('base64');
 const pdfAssets = Object.fromEntries([
  ['jspdf.umd.min.js', 'text/javascript; charset=utf-8'],
@@ -24,7 +26,8 @@ const pdfAssets = Object.fromEntries([
  ['chair-webtoon-stand.webp', 'image/webp'],
  ['chair-webtoon-lower.webp', 'image/webp'],
  ['chair-webtoon-ask.webp', 'image/webp'],
- ['chair-webtoon-answer.webp', 'image/webp']
+ ['chair-webtoon-answer.webp', 'image/webp'],
+ ...['bp','glucose','lipid'].flatMap(group => ['test','food','talk'].map(scene => [`education-webtoon-${group}-${scene}.webp`, 'image/webp']))
 ].map(([file, type]) => ['/assets/' + file, { type, base64: fs.readFileSync('assets/' + file).toString('base64') }]));
 const router=`
 const headers={"Content-Type":"text/html; charset=utf-8","X-Content-Type-Options":"nosniff","Cache-Control":"no-store"};
