@@ -54,6 +54,18 @@ main{width:100%;padding:0}
 .meal-figure li+li{margin-top:.55rem}
 @media(max-width:34rem){.meal-figure{grid-template-columns:1fr}}
 @media print{.meal-figure{grid-template-columns:44mm 1fr}.meal-plate{width:42mm}}
+/* Chair-rise illustration: the surrounding exercise advice is unchanged. */
+.exercise-visual{margin:0 0 1.35rem;padding:clamp(.75rem,2.35vw,1.25rem);background:#f2f8f3;border:1px solid #cfdfd4;border-radius:.8rem}
+.exercise-visual h3{margin:0 0 .75rem;color:#163e31;font-size:1.12rem}
+.exercise-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style:none;padding:0;margin:0}
+.exercise-frames li{min-width:0;padding:.6rem;background:#fff;border:1px solid #d3e1d6;border-radius:.55rem;break-inside:avoid}
+.exercise-frames svg{display:block;width:100%;height:auto;max-height:10rem;background:#e9f4ee;border-radius:.4rem}
+.exercise-frame-caption{display:grid;grid-template-columns:1.45rem minmax(0,1fr);gap:.25rem .45rem;align-items:start;padding:.55rem .15rem .2rem}
+.exercise-frame-no{grid-row:span 2;border-radius:50%;text-align:center;font-size:.89rem;line-height:1.45rem;font-weight:750;background:#21584a;color:#fff}
+.exercise-frame-caption strong{display:block;color:#183f32;line-height:1.38}
+.exercise-frame-caption p{margin:0;color:#385449;font-size:.91rem;line-height:1.5}
+@media(max-width:35rem){.exercise-frames{grid-template-columns:1fr}.exercise-frames li{display:grid;grid-template-columns:minmax(5.25rem,.72fr) minmax(0,1fr);gap:.55rem;align-items:center}.exercise-frame-caption{padding:0}.exercise-frames svg{max-height:7rem}}
+@media print{.exercise-visual{break-inside:avoid;print-color-adjust:exact}.exercise-frames{grid-template-columns:repeat(3,minmax(0,1fr))}.exercise-frames li{display:block}}
 .measurement-steps{list-style:none;padding:0;margin:.75rem 0 1.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 .measurement-steps li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.75rem;align-items:center;padding:.75rem;border:1px solid #d6e3da;background:#f5f8f5;border-radius:.55rem;break-inside:avoid}
 .measurement-steps svg{width:100%;height:auto}
@@ -264,6 +276,14 @@ main{width:100%;padding:0}
    <details id="topic-exercise-strength" hidden open>
     <summary>근력운동</summary>
     <div class="guide-body">
+     <section class="exercise-visual" aria-labelledby="chair-rise-title" data-exercise-visual>
+      <h3 id="chair-rise-title">그림으로 보는 의자에서 일어나기</h3>
+      <ol class="exercise-frames" role="list">
+       <li><svg viewBox="0 0 144 112" aria-hidden="true" focusable="false"><path d="M14 100h116" stroke="#adccbc" stroke-width="2" stroke-linecap="round"/><path d="M36 48v24h38m-35 0v27m32-27v27" fill="none" stroke="#80563f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 68l24 1 5 26m-22-28 24 1 6 27" fill="none" stroke="#153b3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 97h9m-1 0h9" stroke="#153b3c" stroke-width="4" stroke-linecap="round"/><path d="M59 67l8-25" stroke="#1a5244" stroke-width="13" stroke-linecap="round"/><circle cx="70" cy="29" r="9.5" fill="#efbc9a"/><path d="M65 45l12 11 13 2" fill="none" stroke="#1a5244" stroke-width="5.5" stroke-linecap="round"/></svg><div class="exercise-frame-caption"><span class="exercise-frame-no" aria-hidden="true">1</span><strong>앉아서 준비</strong><p>의자 앞쪽에 앉아 두 발을 바닥에 붙여요.</p></div></li>
+       <li><svg viewBox="0 0 144 112" aria-hidden="true" focusable="false"><path d="M14 100h116" stroke="#adccbc" stroke-width="2" stroke-linecap="round"/><path d="M36 48v24h38m-35 0v27m32-27v27" fill="none" stroke="#80563f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M93 58l-1 21 4 16m-4-36-7 21 3 15" fill="none" stroke="#153b3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 97h9m-1 0h9" stroke="#153b3c" stroke-width="4" stroke-linecap="round"/><path d="M92 57l1-24" stroke="#1a5244" stroke-width="13" stroke-linecap="round"/><circle cx="94" cy="19" r="9.5" fill="#efbc9a"/><path d="M95 35l8 11 11 2" fill="none" stroke="#1a5244" stroke-width="5.5" stroke-linecap="round"/><path d="M121 75V55m-6 6 6-6 6 6" fill="none" stroke="#a4522c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="exercise-frame-caption"><span class="exercise-frame-no" aria-hidden="true">2</span><strong>천천히 일어서기</strong><p>상체를 살짝 앞으로 기울여 일어서요.</p></div></li>
+       <li><svg viewBox="0 0 144 112" aria-hidden="true" focusable="false"><path d="M14 100h116" stroke="#adccbc" stroke-width="2" stroke-linecap="round"/><path d="M36 48v24h38m-35 0v27m32-27v27" fill="none" stroke="#80563f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 61l19 13 3 21m-22-34 25 11 5 23" fill="none" stroke="#153b3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 97h9m-1 0h9" stroke="#153b3c" stroke-width="4" stroke-linecap="round"/><path d="M66 60l17-23" stroke="#1a5244" stroke-width="13" stroke-linecap="round"/><circle cx="90" cy="24" r="9.5" fill="#efbc9a"/><path d="M81 40l12 10 15 1" fill="none" stroke="#1a5244" stroke-width="5.5" stroke-linecap="round"/><path d="M123 54v22m-6-6 6 6 6-6" fill="none" stroke="#a4522c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="exercise-frame-caption"><span class="exercise-frame-no" aria-hidden="true">3</span><strong>천천히 다시 앉기</strong><p>엉덩이가 의자에 닿을 때까지 천천히 내려가요.</p></div></li>
+      </ol>
+     </section>
      <h3>자세를 유지할 수 있는 강도로 운동하세요</h3>
      <ul>
       <li><strong>낮은 강도 · 반복을 마쳐도 여유가 있어요</strong><br>높은 의자에서 천천히 일어나기, 벽 밀기, 의자를 잡고 뒤꿈치 들기. 동작마다 6~10회씩 1세트부터 시작하세요.</li>
@@ -2708,6 +2728,7 @@ async function downloadMaterial(title, body) {
  }
  const printable = body.cloneNode(true);
  printable.querySelector('.lipid-form')?.remove();
+ printable.querySelector('[data-exercise-visual]')?.remove();
  printable.querySelectorAll('.helicobacter-visual svg').forEach(svg => svg.remove());
  printable.querySelector('[data-meal-plate]')?.remove();
  const measurementSource = body.closest('#topic-hypertension-measure')?.querySelector('.measurement-steps');
