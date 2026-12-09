@@ -2968,6 +2968,12 @@ function addComicJump(guide, comic) {
  jump.type = 'button';
  jump.setAttribute('aria-controls', heading.id);
  jump.addEventListener('click', () => {
+  const header = document.querySelector('.site-header');
+  // On desktop the fixed-in-view menu must not cover the jump destination.
+  const headerHeight = header && getComputedStyle(header).position === 'sticky'
+   ? Math.ceil(header.getBoundingClientRect().height)
+   : 0;
+  heading.style.scrollMarginBlockStart = headerHeight ? `calc(1rem + ${headerHeight}px)` : '';
   heading.focus({ preventScroll: true });
   heading.scrollIntoView({ block: 'start', behavior: 'instant' });
  });
