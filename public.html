@@ -86,6 +86,12 @@ main{width:100%;padding:0}
 .diet-comparison table{table-layout:fixed;min-width:0;line-height:1.45}.diet-comparison th:first-child{width:19%}.diet-comparison td:nth-child(2){white-space:normal}.diet-comparison th,.diet-comparison td{padding:.45rem .55rem;overflow-wrap:break-word}@media(max-width:36rem){.diet-comparison th,.diet-comparison td{font-size:.86rem;padding:.38rem .35rem}}
 .metaplasia-grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;list-style:none;padding:0}.metaplasia-grades li{border:1px solid #d6e3da;border-radius:.45rem;padding:.55rem .65rem;break-inside:avoid}.metaplasia-grades p{margin:.25rem 0 0}@media(max-width:35rem){.metaplasia-grades{grid-template-columns:1fr}}
 
+.lipid-start{display:flex;justify-content:space-between;align-items:center;gap:.8rem 1.1rem;flex-wrap:wrap;padding:.85rem 1rem;background:#eef7f1;border:1px solid #cfdfd6;border-radius:.6rem}
+.lipid-start-copy{flex:1 1 18rem;min-width:0}
+.lipid-start h3{margin:0 0 .2rem;color:#173b2d;font-size:1.06rem}
+.lipid-start p{margin:0;color:#344f43;font-size:.9375rem;line-height:1.6}
+.lipid-start button{flex:0 1 auto;max-width:100%;text-align:left}
+@media(max-width:30rem){.lipid-start{padding:.75rem}.lipid-start button{flex:1 1 100%;justify-content:center;text-align:center}}
 .lipid-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}.lipid-fields label{display:grid;gap:.3rem}.lipid-form input,.lipid-form select{font:inherit;max-width:100%;min-width:0;padding:.5rem;border:1px solid #9aafa5;border-radius:.4rem;background:white;color:inherit}.lipid-form fieldset{margin:1rem 0;border:1px solid #cbdcd3;border-radius:.5rem;padding:1rem}.lipid-question{display:grid;grid-template-columns:minmax(0,1fr) 7rem;align-items:center;gap:.7rem;margin:.7rem 0}.lipid-result{padding:1rem;background:#eaf4ed;border-left:4px solid #16634f;white-space:pre-line}.lipid-form button{font:inherit;padding:.55rem 1rem;border:1px solid #16634f;color:#16634f;background:white;border-radius:.4rem;cursor:pointer}@media(max-width:30rem){.lipid-fields{grid-template-columns:1fr}.lipid-question{grid-template-columns:1fr}}@media print{.lipid-form{display:none}}
 /* Patient-facing presentation. Print and document styles above stay intact. */
 @media screen{
@@ -611,7 +617,14 @@ main{width:100%;padding:0}
  <div class="guide-body">
  <p><strong>이상지질혈증</strong>은 LDL·중성지방 등이 높거나 HDL이 낮은 상태입니다. 대개 증상이 없어 혈액검사로 확인합니다. LDL이 혈관벽에 쌓이면 죽상경화반이 생기고, 혈관이 좁아지거나 혈전이 생겨 심근경색·뇌경색 위험이 높아질 수 있습니다.</p>
  <p>검사 수치만으로 실제 혈관의 좁아진 정도를 알 수는 없습니다. <a href="/#dyslipidemia-followup">혈관 변화와 합병증 그림 보기</a></p>
- <form id="lipid-interview" class="lipid-form" autocomplete="off">
+ <form id="lipid-interview" class="lipid-form" autocomplete="off" aria-labelledby="lipid-start-title">
+ <div class="lipid-start">
+  <div class="lipid-start-copy">
+   <h3 id="lipid-start-title">진료실 문진용</h3>
+   <p id="lipid-start-note">메뉴를 오가면 입력이 남을 수 있습니다. 다음 환자 문진 전에는 초기화하세요.</p>
+  </div>
+  <button type="reset" aria-describedby="lipid-start-note">다음 환자 · 입력 초기화</button>
+ </div>
  <p>진료 중 함께 확인하는 문진표입니다. 이름·주민번호는 입력하지 않습니다. 입력 내용은 서버나 브라우저 저장소에 저장되지 않으며, 새로고침하면 지워집니다.</p>
  <fieldset><legend>검사 수치 (mg/dL)</legend><div class="lipid-fields">
 <label>총콜레스테롤 (TC)<input name="tc" type="number" min="1" step="any" inputmode="decimal" placeholder="검사 결과 입력"></label><label>중성지방 (TG)<input name="tg" type="number" min="1" step="any" inputmode="decimal" placeholder="검사 결과 입력"></label><label>HDL 콜레스테롤<input name="hdl" type="number" min="1" step="any" inputmode="decimal" placeholder="검사 결과 입력"></label><label>LDL 콜레스테롤<input name="ldl" type="number" min="1" step="any" inputmode="decimal" placeholder="검사 결과 입력"></label></div></fieldset>
