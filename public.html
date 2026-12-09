@@ -59,13 +59,27 @@ main{width:100%;padding:0}
 .exercise-visual h3{margin:0 0 .75rem;color:#163e31;font-size:1.12rem}
 .exercise-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style:none;padding:0;margin:0}
 .exercise-frames li{min-width:0;padding:.6rem;background:#fff;border:1px solid #d3e1d6;border-radius:.55rem;break-inside:avoid}
-.exercise-frames svg{display:block;width:100%;height:auto;max-height:10rem;background:#e9f4ee;border-radius:.4rem}
+.exercise-frames img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;background:#e9f4ee;border-radius:.4rem}
 .exercise-frame-caption{display:grid;grid-template-columns:1.45rem minmax(0,1fr);gap:.25rem .45rem;align-items:start;padding:.55rem .15rem .2rem}
 .exercise-frame-no{grid-row:span 2;border-radius:50%;text-align:center;font-size:.89rem;line-height:1.45rem;font-weight:750;background:#21584a;color:#fff}
 .exercise-frame-caption strong{display:block;color:#183f32;line-height:1.38}
 .exercise-frame-caption p{margin:0;color:#385449;font-size:.91rem;line-height:1.5}
-@media(max-width:35rem){.exercise-frames{grid-template-columns:1fr}.exercise-frames li{display:grid;grid-template-columns:minmax(5.25rem,.72fr) minmax(0,1fr);gap:.55rem;align-items:center}.exercise-frame-caption{padding:0}.exercise-frames svg{max-height:7rem}}
-@media print{.exercise-visual{break-inside:avoid;print-color-adjust:exact}.exercise-frames{grid-template-columns:repeat(3,minmax(0,1fr))}.exercise-frames li{display:block}}
+@media(max-width:35rem){.exercise-frames{grid-template-columns:1fr}.exercise-frame-caption{padding:.65rem .15rem .3rem}}
+@media print{.exercise-visual{break-inside:avoid;print-color-adjust:exact}.exercise-frames{grid-template-columns:repeat(3,minmax(0,1fr))}.exercise-frames li{display:block}.exercise-frames img{height:33mm;width:100%;object-fit:contain}}
+.education-comic{margin-top:1.5rem;padding-top:1.1rem;border-top:1px solid #d3e2d9}
+.education-comic-heading{margin:0 0 .2rem;color:#183f32}
+.education-comic-intro{margin:0 0 .9rem;color:#3c584e}
+.education-comic-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.education-comic-panel{min-width:0;margin:0;overflow:hidden;border:1px solid #d3e0d6;background:#f1f7f2;border-radius:.65rem;break-inside:avoid}
+.education-comic-panel img{display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 45%;background:#eee5d7}
+.education-comic-lines{display:grid;gap:.65rem;padding:.85rem}
+.comic-bubble{position:relative;max-width:94%;padding:.7rem .85rem;border:1px solid #d9d3c5;border-radius:0 .85rem .85rem .85rem;background:#fffdf8;color:#263c32}
+.comic-bubble p{margin:.25rem 0 0;line-height:1.55}
+.comic-bubble b{display:block;font-size:.875rem;color:#6c452f}
+.comic-bubble-doctor{justify-self:end;border-color:#c0d8c9;border-radius:.85rem 0 .85rem .85rem;background:#e0efe5}
+.comic-bubble-doctor b{color:#245847}
+@media(max-width:39rem){.education-comic-panels{grid-template-columns:1fr}.education-comic-lines{padding:.65rem}.comic-bubble{max-width:100%}}
+@media print{.education-comic-panels{grid-template-columns:repeat(2,minmax(0,1fr))}.education-comic-panel{print-color-adjust:exact}.education-comic-panel img{height:40mm;object-fit:contain}.comic-bubble{padding:.35rem .5rem}}
 .measurement-steps{list-style:none;padding:0;margin:.75rem 0 1.5rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
 .measurement-steps li{display:grid;grid-template-columns:4.5rem minmax(0,1fr);gap:.75rem;align-items:center;padding:.75rem;border:1px solid #d6e3da;background:#f5f8f5;border-radius:.55rem;break-inside:avoid}
 .measurement-steps svg{width:100%;height:auto}
@@ -279,9 +293,9 @@ main{width:100%;padding:0}
      <section class="exercise-visual" aria-labelledby="chair-rise-title" data-exercise-visual>
       <h3 id="chair-rise-title">그림으로 보는 의자에서 일어나기</h3>
       <ol class="exercise-frames" role="list">
-       <li><svg viewBox="0 0 144 112" aria-hidden="true" focusable="false"><path d="M14 100h116" stroke="#adccbc" stroke-width="2" stroke-linecap="round"/><path d="M36 48v24h38m-35 0v27m32-27v27" fill="none" stroke="#80563f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M59 68l24 1 5 26m-22-28 24 1 6 27" fill="none" stroke="#153b3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 97h9m-1 0h9" stroke="#153b3c" stroke-width="4" stroke-linecap="round"/><path d="M59 67l8-25" stroke="#1a5244" stroke-width="13" stroke-linecap="round"/><circle cx="70" cy="29" r="9.5" fill="#efbc9a"/><path d="M65 45l12 11 13 2" fill="none" stroke="#1a5244" stroke-width="5.5" stroke-linecap="round"/></svg><div class="exercise-frame-caption"><span class="exercise-frame-no" aria-hidden="true">1</span><strong>앉아서 준비</strong><p>의자 앞쪽에 앉아 두 발을 바닥에 붙여요.</p></div></li>
-       <li><svg viewBox="0 0 144 112" aria-hidden="true" focusable="false"><path d="M14 100h116" stroke="#adccbc" stroke-width="2" stroke-linecap="round"/><path d="M36 48v24h38m-35 0v27m32-27v27" fill="none" stroke="#80563f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M93 58l-1 21 4 16m-4-36-7 21 3 15" fill="none" stroke="#153b3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 97h9m-1 0h9" stroke="#153b3c" stroke-width="4" stroke-linecap="round"/><path d="M92 57l1-24" stroke="#1a5244" stroke-width="13" stroke-linecap="round"/><circle cx="94" cy="19" r="9.5" fill="#efbc9a"/><path d="M95 35l8 11 11 2" fill="none" stroke="#1a5244" stroke-width="5.5" stroke-linecap="round"/><path d="M121 75V55m-6 6 6-6 6 6" fill="none" stroke="#a4522c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="exercise-frame-caption"><span class="exercise-frame-no" aria-hidden="true">2</span><strong>천천히 일어서기</strong><p>상체를 살짝 앞으로 기울여 일어서요.</p></div></li>
-       <li><svg viewBox="0 0 144 112" aria-hidden="true" focusable="false"><path d="M14 100h116" stroke="#adccbc" stroke-width="2" stroke-linecap="round"/><path d="M36 48v24h38m-35 0v27m32-27v27" fill="none" stroke="#80563f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M66 61l19 13 3 21m-22-34 25 11 5 23" fill="none" stroke="#153b3c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 97h9m-1 0h9" stroke="#153b3c" stroke-width="4" stroke-linecap="round"/><path d="M66 60l17-23" stroke="#1a5244" stroke-width="13" stroke-linecap="round"/><circle cx="90" cy="24" r="9.5" fill="#efbc9a"/><path d="M81 40l12 10 15 1" fill="none" stroke="#1a5244" stroke-width="5.5" stroke-linecap="round"/><path d="M123 54v22m-6-6 6 6 6-6" fill="none" stroke="#a4522c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="exercise-frame-caption"><span class="exercise-frame-no" aria-hidden="true">3</span><strong>천천히 다시 앉기</strong><p>엉덩이가 의자에 닿을 때까지 천천히 내려가요.</p></div></li>
+       <li><img src="/assets/chair-webtoon-sit.webp" alt="두 발을 바닥에 붙이고 의자 앞쪽에 앉은 모습" width="600" height="600" decoding="async" loading="lazy"><div class="exercise-frame-caption"><span class="exercise-frame-no" aria-hidden="true">1</span><strong>앉아서 준비</strong><p>의자 앞쪽에 앉아 두 발을 바닥에 붙여요.</p></div></li>
+       <li><img src="/assets/chair-webtoon-stand.webp" alt="두 발을 바닥에 붙인 채 의자 앞에서 일어선 모습" width="600" height="600" decoding="async" loading="lazy"><div class="exercise-frame-caption"><span class="exercise-frame-no" aria-hidden="true">2</span><strong>천천히 일어서기</strong><p>상체를 살짝 앞으로 기울여 일어서요.</p></div></li>
+       <li><img src="/assets/chair-webtoon-lower.webp" alt="무릎을 굽히고 몸을 살짝 앞으로 기울이며 의자 쪽으로 내려가는 모습" width="600" height="600" decoding="async" loading="lazy"><div class="exercise-frame-caption"><span class="exercise-frame-no" aria-hidden="true">3</span><strong>천천히 다시 앉기</strong><p>엉덩이가 의자에 닿을 때까지 천천히 내려가요.</p></div></li>
       </ol>
      </section>
      <h3>자세를 유지할 수 있는 강도로 운동하세요</h3>
@@ -292,6 +306,26 @@ main{width:100%;padding:0}
      </ul>
      <p>다리·엉덩이·등·가슴·팔 등 큰 근육을 주 2회 이상 운동하세요. 힘을 줄 때 숨을 내쉬고, 같은 근육은 하루 쉬고 다시 운동하세요. 날카로운 관절 통증이 생기는 동작은 멈추세요.</p>
      <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6251">질병관리청 성인 신체활동 안내</a></p>
+     <section class="education-comic" aria-labelledby="chair-comic-title" data-education-comic>
+      <h3 class="education-comic-heading" id="chair-comic-title">웹툰으로 다시 보는 진료실</h3>
+      <p class="education-comic-intro">의자에서 일어나기, 어떻게 시작할까요?</p>
+      <div class="education-comic-panels">
+       <figure class="education-comic-panel">
+        <img src="/assets/chair-webtoon-ask.webp" alt="" width="720" height="720" decoding="async" loading="lazy">
+        <figcaption class="education-comic-lines">
+         <div class="comic-bubble"><b>환자</b><p>선생님, 의자 운동은 뭐부터 하면 돼요?</p></div>
+         <div class="comic-bubble comic-bubble-doctor"><b>의사</b><p>의자 앞쪽에 앉아 두 발을 바닥에 붙이세요. 몸을 살짝 앞으로 기울여 천천히 일어서요.</p></div>
+        </figcaption>
+       </figure>
+       <figure class="education-comic-panel">
+        <img src="/assets/chair-webtoon-answer.webp" alt="" width="720" height="720" decoding="async" loading="lazy">
+        <figcaption class="education-comic-lines">
+         <div class="comic-bubble"><b>환자</b><p>다 앉을 때까지 천천히 내려가야 해요?</p></div>
+         <div class="comic-bubble comic-bubble-doctor"><b>의사</b><p>네. 엉덩이가 의자에 닿을 때까지 천천히 내려가세요.</p></div>
+        </figcaption>
+       </figure>
+      </div>
+     </section>
     </div>
    </details>
    <div id="exercise-strength-guides"></div>
@@ -2729,6 +2763,7 @@ async function downloadMaterial(title, body) {
  const printable = body.cloneNode(true);
  printable.querySelector('.lipid-form')?.remove();
  printable.querySelector('[data-exercise-visual]')?.remove();
+ printable.querySelector('[data-education-comic]')?.remove();
  printable.querySelectorAll('.helicobacter-visual svg').forEach(svg => svg.remove());
  printable.querySelector('[data-meal-plate]')?.remove();
  const measurementSource = body.closest('#topic-hypertension-measure')?.querySelector('.measurement-steps');

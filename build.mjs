@@ -19,7 +19,12 @@ const publicHtml=fs.readFileSync('public.html','utf8')
 const mealGuidePdf=fs.readFileSync('materials/weight-management-meal.pdf').toString('base64');
 const pdfAssets = Object.fromEntries([
  ['jspdf.umd.min.js', 'text/javascript; charset=utf-8'],
- ['NanumGothic-Regular.ttf', 'font/ttf']
+ ['NanumGothic-Regular.ttf', 'font/ttf'],
+ ['chair-webtoon-sit.webp', 'image/webp'],
+ ['chair-webtoon-stand.webp', 'image/webp'],
+ ['chair-webtoon-lower.webp', 'image/webp'],
+ ['chair-webtoon-ask.webp', 'image/webp'],
+ ['chair-webtoon-answer.webp', 'image/webp']
 ].map(([file, type]) => ['/assets/' + file, { type, base64: fs.readFileSync('assets/' + file).toString('base64') }]));
 const router=`
 const headers={"Content-Type":"text/html; charset=utf-8","X-Content-Type-Options":"nosniff","Cache-Control":"no-store"};
