@@ -2353,6 +2353,8 @@ for (const [topic, products] of productGuides) {
    const media = document.getElementById('injection-media-' + product.id);
    if (media) guide.querySelector('.content').prepend(media.content.cloneNode(true));
   }
+  const summary = drugSummary(topic, product.id, topic === 'injection' ? product : undefined);
+  if (summary) guide.querySelector('.content').append(summary);
   guide.hidden = true;
   overview.before(guide);
   productRoutes.set(route, { topic, guide, itemLink });
