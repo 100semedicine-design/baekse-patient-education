@@ -68,6 +68,11 @@ main{width:100%;padding:0}
 @media print{.exercise-visual{break-inside:avoid;print-color-adjust:exact}.exercise-frames{grid-template-columns:repeat(3,minmax(0,1fr))}.exercise-frames li{display:block}.exercise-frames img{height:33mm;width:100%;object-fit:contain}}
 .education-comic{margin-top:1.5rem;padding-top:1.1rem;border-top:1px solid #d3e2d9}
 .education-comic-heading{margin:0 0 .2rem;color:#183f32}
+.comic-jump{display:inline-flex;align-items:center;min-height:2.75rem;margin:.45rem 0 .1rem;padding:.35rem .8rem;border:1px solid #4b7866;border-radius:.5rem;background:#edf6ef;color:#174b39;font:inherit;font-weight:650;cursor:pointer}
+.comic-jump:hover{background:#dceee1}
+.comic-jump:focus-visible,.education-comic-heading:focus{outline:2px solid #16634f;outline-offset:3px}
+.education-comic-heading[tabindex="-1"]{scroll-margin-block-start:1rem}
+@media print{.comic-jump{display:none!important}}
 .education-comic-intro{margin:0 0 .9rem;color:#3c584e}
 .education-comic-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
 .education-comic-panel{min-width:0;margin:0;overflow:hidden;border:1px solid #d3e0d6;background:#f1f7f2;border-radius:.65rem;break-inside:avoid}
@@ -2955,11 +2960,27 @@ function clinicComic(slug, spec) {
  section.append(heading, panel);
  return section;
 }
+function addComicJump(guide, comic) {
+ const heading = comic.querySelector('.education-comic-heading');
+ heading.tabIndex = -1;
+ const jump = element('button', '웹툰 먼저 보기');
+ jump.className = 'comic-jump';
+ jump.type = 'button';
+ jump.setAttribute('aria-controls', heading.id);
+ jump.addEventListener('click', () => {
+  heading.focus({ preventScroll: true });
+  heading.scrollIntoView({ block: 'start', behavior: 'instant' });
+ });
+ guide.querySelector('summary').after(jump);
+}
 for (const topic of topicLinks) {
  const slug = topic.dataset.topic;
  const guide = document.getElementById('topic-' + slug);
  const body = guide.querySelector('.guide-body');
  if (Object.hasOwn(educationComics, slug)) body.append(clinicComic(slug, educationComics[slug]));
+ const comic = body.querySelector('[data-education-comic]');
+ // Leave urgent instructions and the clinician's intake form first, with no bypass.
+ if (comic && !slug.endsWith('-urgent') && slug !== 'dyslipidemia-interview') addComicJump(guide, comic);
  guide.append(materialActions(topic.textContent, body));
 }
 
