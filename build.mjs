@@ -28,7 +28,6 @@ const filledHtml = publicHtml
  .replaceAll('%%ADDRESS%%', escapeHtml(siteInfo.address))
  .replaceAll('%%PHONE_DIGITS%%', siteInfo.phone.replace(/\D/g, ''))
  .replaceAll('%%PHONE%%', escapeHtml(siteInfo.phone))
- .replaceAll('%%HOURS%%', siteInfo.hours.map(escapeHtml).join(' · '))
  .replaceAll('%%HOMEPAGE%%', escapeHtml(siteInfo.homepage));
 if (/%%[A-Z_]+%%/.test(filledHtml)) throw new Error('Unfilled site-info token in public.html');
 const routes = collectRoutes(filledHtml, siteInfo);
