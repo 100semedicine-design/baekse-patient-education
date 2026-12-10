@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>백세 교육서재 | 환자 교육자료</title>
+<!-- SEO_HEAD -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%23175848%22/%3E%3Cpath d=%22M16 10c-3-2.2-5.7-2.2-8.5-1.5v13c2.8-.7 5.5-.7 8.5 1.5 3-2.2 5.7-2.2 8.5-1.5v-13c-2.8-.7-5.5-.7-8.5 1.5Zm0 0v13%22 fill=%22none%22 stroke=%22white%22 stroke-width=%221.8%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#175848">
 <style>
 :root{color-scheme:light;font-family:system-ui,sans-serif;color:#173b35;background:#f5f8f5;line-height:1.65}*{box-sizing:border-box}body{margin:0}header,main,footer{width:min(100% - 2rem,52rem);margin:auto}header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem 0;border-bottom:1px solid #d6e3da}header>a{font-size:1.1rem;font-weight:750;text-decoration:none;color:inherit}nav{display:flex;gap:.3rem;flex-wrap:wrap}nav a{display:block;padding:.35rem .65rem;border-radius:.5rem;color:#225d4c;text-decoration:none}nav a[aria-current]{background:#dcece1;font-weight:700}main{padding:2.5rem 0}h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.2;margin:0 0 .7rem}h2{font-size:1.35rem;margin:0 0 .75rem}.intro{margin:0 0 2rem;color:#4b6058}section{margin-bottom:2rem}details,.empty{background:white;border:1px solid #d6e3da;border-radius:.7rem;margin:0 0 .65rem;padding:1rem}summary{cursor:pointer;font-weight:700}.content{white-space:pre-wrap;overflow-wrap:anywhere;color:#344b42;margin:1rem 0}a{color:#16634f}a:focus-visible,summary:focus-visible{outline:2px solid #16634f;outline-offset:3px}footer{border-top:1px solid #d6e3da;padding:1rem 0 2rem;color:#4b6058;font-size:.9rem}@media(max-width:27rem){header{align-items:flex-start;flex-direction:column;gap:.35rem}main{padding-top:1.5rem}}
 .shell{width:min(100% - 2rem,56rem);margin-inline:auto}
@@ -200,24 +203,89 @@ main{width:100%;padding:0}
  }
  @media(max-width:18rem){.home-topic-grid{grid-template-columns:1fr}}
 }
+
+/* Header tools, search, review notes, footer */
+.brand-row{justify-content:space-between;gap:.5rem}
+.header-tools{display:flex;gap:.35rem;flex:none}
+.tool-button{display:inline-flex;align-items:center;gap:.3rem;min-height:2.75rem;padding:.3rem .7rem;border:1px solid #ccddd4;border-radius:.55rem;background:#fff;color:#17382f;font:inherit;font-size:.95rem;font-weight:650;cursor:pointer}
+.tool-button svg{width:1.1rem;height:1.1rem}
+.tool-button[aria-pressed="true"],.tool-button[aria-expanded="true"]{background:#dcece1;border-color:#16634f}
+.text-size-icon{font-weight:800;font-size:1.1em}
+.site-search{display:none;padding:.2rem 0 .75rem}
+.site-search.is-open,.is-library-home .site-search{display:block}
+.hero .site-search{padding:1rem 0 0;max-width:40rem}
+.site-search label{display:block;font-weight:700;margin-bottom:.3rem}
+.site-search input{width:100%;min-height:3rem;padding:.55rem .8rem;border:1px solid #9aafa5;border-radius:.6rem;font:inherit;font-size:1.05rem;background:#fff;color:inherit}
+.search-status{margin:.4rem 0 0;font-size:.95rem;color:#3f5b52}
+.search-status:empty{display:none}
+.search-results{list-style:none;margin:.4rem 0 0;padding:0;max-height:60vh;overflow-y:auto;border:1px solid #ccddd4;border-radius:.6rem;background:#fff}
+.search-results li+li{border-top:1px solid #e4ebe6}
+.search-results a{display:grid;gap:.1rem;padding:.7rem .85rem;min-height:2.75rem;color:#17382f;text-decoration:none}
+.search-results a:hover,.search-results a:focus-visible{background:#edf6ef}
+.search-results strong{font-size:1.02rem}
+.search-results span{font-size:.85rem;color:#16634f;font-weight:650}
+.search-results small{font-size:.9rem;color:#3f5b52;line-height:1.45}
+.review-note{margin:1.5rem 0 0;padding:.85rem 1rem;border:1px solid #ccddd4;border-left:4px solid #16634f;border-radius:.6rem;background:#fff;font-size:.95rem;color:#3f5b52}
+.review-note p{margin:0}
+.review-note p+p{margin-top:.35rem}
+.review-meta{display:flex;flex-wrap:wrap;gap:.25rem .4rem;color:#17382f}
+.site-footer{display:grid;gap:.6rem}
+.site-footer p{margin:0}
+.footer-disclaimer{font-size:.9rem}
+.footer-clinic{display:flex;flex-wrap:wrap;gap:.2rem .9rem;font-style:normal}
+.footer-clinic strong{flex-basis:100%;color:#17382f}
+.footer-clinic span{display:inline-flex;align-items:center;gap:.3rem;min-height:2.75rem}
+.footer-links a{padding-inline:0}
+.footer-links{display:flex;flex-wrap:wrap;gap:0 1.2rem}
+.footer-privacy{font-size:.85rem}
+.footer-privacy strong{margin-right:.35rem}
+.print-note{margin-top:8mm;font-size:9pt;border-top:1px solid #999;padding-top:3mm}
+/* Bigger tap area for links inside paragraphs (e.g. "참고 자료 보기") */
+.guide-body p a,.panels .content a{padding-block:.72rem}
+/* Larger text option */
+html.large-text{font-size:118.75%}
+@media print{.header-tools,.site-search,.review-note{display:none!important}}
+@media(max-width:40rem){
+ .tool-button{padding-inline:.5rem;font-size:.9rem}
+ .tabs{display:flex!important;flex-wrap:nowrap!important;gap:.3rem;overflow-x:auto;scrollbar-width:none;padding-bottom:.45rem;scroll-snap-type:x proximity}
+ .tabs::-webkit-scrollbar,.condition-nav::-webkit-scrollbar{display:none}
+ .tabs a{flex:none;padding-inline:.85rem!important;scroll-snap-align:start}
+ .condition-nav:not([hidden]),#panel-hypertension .condition-nav:not([hidden]){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:.4rem;padding-bottom:.2rem}
+ .condition-nav a{flex:none;white-space:nowrap}
+}
+.is-library-home .tabs,.is-library-home #search-toggle{display:none!important}
+@media(max-width:22rem){#text-size-toggle{font-size:0;gap:0}#text-size-toggle .text-size-icon{font-size:1.1rem}#search-toggle{font-size:0;gap:0}}
 </style>
 </head>
 <body class="is-library-home">
 <header class="site-header">
  <div class="shell">
-  <div class="brand-row"><a class="brand" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C9 4.3 6.3 4.3 3.5 5v13c2.8-.7 5.5-.7 8.5 1.5 3-2.2 5.7-2.2 8.5-1.5V5c-2.8-.7-5.5-.7-8.5 1.5Zm0 0v13"/></svg>백세 교육서재</a></div>
+  <div class="brand-row"><a class="brand" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C9 4.3 6.3 4.3 3.5 5v13c2.8-.7 5.5-.7 8.5 1.5 3-2.2 5.7-2.2 8.5-1.5V5c-2.8-.7-5.5-.7-8.5 1.5Zm0 0v13"/></svg>백세 교육서재</a>
+   <div class="header-tools">
+    <button type="button" class="tool-button" id="search-toggle" aria-controls="site-search" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>검색</button>
+    <button type="button" class="tool-button" id="text-size-toggle" aria-pressed="false"><span aria-hidden="true" class="text-size-icon">가</span>글자 크게</button>
+   </div>
+  </div>
+  <div class="site-search" id="site-search" role="search">
+   <form id="search-form" autocomplete="off">
+    <label for="search-input">자료 검색</label>
+    <input id="search-input" type="search" placeholder="예: 메트포르민, 혈압 재는 법, 대장내시경" enterkeyhint="search">
+   </form>
+   <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+   <ul id="search-results" class="search-results" hidden></ul>
+  </div>
   <nav class="tabs" aria-label="환자 교육자료">
-   <a href="/#hypertension" data-section="hypertension">고혈압</a>
-   <a href="/#diabetes" data-section="diabetes">당뇨</a>
-   <a href="/#dyslipidemia" data-section="dyslipidemia">고지혈증</a>
-   <a href="/#diet" id="diet-tab">다이어트</a>
-   <a href="/#endoscopy" data-section="endoscopy">내시경</a>
-   <a href="/#vaccination" data-section="vaccination">예방접종</a>
+   <a href="/hypertension" data-section="hypertension">고혈압</a>
+   <a href="/diabetes" data-section="diabetes">당뇨</a>
+   <a href="/dyslipidemia" data-section="dyslipidemia">고지혈증</a>
+   <a href="/diet" id="diet-tab">다이어트</a>
+   <a href="/endoscopy" data-section="endoscopy">내시경</a>
+   <a href="/vaccination" data-section="vaccination">예방접종</a>
   </nav>
   <nav id="diet-nav" class="diet-nav" aria-label="다이어트 하위 메뉴" hidden>
-   <a href="/#diet" data-section="diet">식단</a>
-   <a href="/#exercise" data-section="exercise">운동</a>
-   <a href="/#injection" data-section="injection">주사 치료</a>
+   <a href="/diet" data-section="diet">식단</a>
+   <a href="/exercise" data-section="exercise">운동</a>
+   <a href="/injection" data-section="injection">주사 치료</a>
   </nav>
  </div>
 </header>
@@ -232,12 +300,12 @@ main{width:100%;padding:0}
  <nav class="shell home-topics" id="home-topics" aria-labelledby="home-topics-title">
   <h2 id="home-topics-title">주제별 자료 찾기</h2>
   <ul class="home-topic-grid">
-   <li><a href="/#hypertension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.9a4.8 4.8 0 0 0-6.8 0l-2 2-2-2a4.8 4.8 0 0 0-6.8 6.8l8.8 8.8 8.8-8.8a4.8 4.8 0 0 0 0-6.8Z"/><path d="M4 12h4l1.6-2.7 2.3 5.3 1.8-2.6H20"/></svg><span><strong>고혈압</strong><small>집에서 혈압 재기, 혈압약</small></span></a></li>
-   <li><a href="/#diabetes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3C10 6.3 6 10.7 6 14.4a6 6 0 1 0 12 0C18 10.7 14 6.3 12 3Z"/><path d="M9 15.2a3.2 3.2 0 0 0 2.4 2.7"/></svg><span><strong>당뇨</strong><small>혈당 재는 법, 생활습관</small></span></a></li>
-   <li><a href="/#dyslipidemia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4.5h16v15H4zM7.6 16v-3m4.4 3V8m4.4 8v-5"/></svg><span><strong>고지혈증</strong><small>콜레스테롤 검사와 약</small></span></a></li>
-   <li><a href="/#diet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M12 12h8.5"/></svg><span><strong>다이어트</strong><small>식단, 운동, 주사 치료</small></span></a></li>
-   <li><a href="/#endoscopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9 4.5V3h6v1.5M9 9h6m-6 4h6m-6 4h3"/></svg><span><strong>내시경</strong><small>위·대장내시경 안내</small></span></a></li>
-   <li><a href="/#vaccination"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.3 2.6 7.7 7 10 4.4-2.3 7-5.7 7-10V6l-7-3Z"/><path d="M12 8v7m-3.5-3.5h7"/></svg><span><strong>예방접종</strong><small>백신별 접종 안내</small></span></a></li>
+   <li><a href="/hypertension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.9a4.8 4.8 0 0 0-6.8 0l-2 2-2-2a4.8 4.8 0 0 0-6.8 6.8l8.8 8.8 8.8-8.8a4.8 4.8 0 0 0 0-6.8Z"/><path d="M4 12h4l1.6-2.7 2.3 5.3 1.8-2.6H20"/></svg><span><strong>고혈압</strong><small>집에서 혈압 재기, 혈압약</small></span></a></li>
+   <li><a href="/diabetes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3C10 6.3 6 10.7 6 14.4a6 6 0 1 0 12 0C18 10.7 14 6.3 12 3Z"/><path d="M9 15.2a3.2 3.2 0 0 0 2.4 2.7"/></svg><span><strong>당뇨</strong><small>혈당 재는 법, 생활습관</small></span></a></li>
+   <li><a href="/dyslipidemia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4.5h16v15H4zM7.6 16v-3m4.4 3V8m4.4 8v-5"/></svg><span><strong>고지혈증</strong><small>콜레스테롤 검사와 약</small></span></a></li>
+   <li><a href="/diet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M12 12h8.5"/></svg><span><strong>다이어트</strong><small>식단, 운동, 주사 치료</small></span></a></li>
+   <li><a href="/endoscopy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9 4.5V3h6v1.5M9 9h6m-6 4h6m-6 4h3"/></svg><span><strong>내시경</strong><small>위·대장내시경 안내</small></span></a></li>
+   <li><a href="/vaccination"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 5 6v5c0 4.3 2.6 7.7 7 10 4.4-2.3 7-5.7 7-10V6l-7-3Z"/><path d="M12 8v7m-3.5-3.5h7"/></svg><span><strong>예방접종</strong><small>백신별 접종 안내</small></span></a></li>
   </ul>
  </nav>
  <div class="shell panels" id="reading-panels">
@@ -290,8 +358,8 @@ main{width:100%;padding:0}
    <h2 id="exercise-title">운동</h2>
 
    <nav class="condition-nav" aria-label="운동 종류">
-    <a href="/#exercise-aerobic" data-topic="exercise-aerobic" data-topic-group="exercise">유산소 운동</a>
-    <a href="/#exercise-strength" data-topic="exercise-strength" data-topic-group="exercise">근력운동</a>
+    <a href="/exercise-aerobic" data-topic="exercise-aerobic" data-topic-group="exercise">유산소 운동</a>
+    <a href="/exercise-strength" data-topic="exercise-strength" data-topic-group="exercise">근력운동</a>
    </nav>
    <details id="topic-exercise-aerobic" hidden open>
     <summary>유산소 운동</summary>
@@ -327,7 +395,7 @@ main{width:100%;padding:0}
      <p>다리·엉덩이·등·가슴·팔 등 큰 근육을 주 2회 이상 운동하세요. 힘을 줄 때 숨을 내쉬고, 같은 근육은 하루 쉬고 다시 운동하세요. 날카로운 관절 통증이 생기는 동작은 멈추세요.</p>
      <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6251">질병관리청 성인 신체활동 안내</a></p>
      <section class="education-comic" aria-labelledby="chair-comic-title" data-education-comic>
-      <h3 class="education-comic-heading" id="chair-comic-title">웹툰으로 다시 보는 진료실</h3>
+      <h3 class="education-comic-heading" id="chair-comic-title">웹툰으로 다시 보는 진료실 · 의자에서 일어나기</h3>
       <p class="education-comic-intro">의자에서 일어나기, 어떻게 시작할까요?</p>
       <div class="education-comic-panels">
        <figure class="education-comic-panel">
@@ -360,36 +428,36 @@ main{width:100%;padding:0}
      <div class="injection-comparison" role="region" aria-label="체중 관리 주사제 비교표" tabindex="0">
       <table>
        <caption>체중 관리 주사제 한눈에 비교</caption>
-       <thead><tr><th scope="col">제품·성분</th><th scope="col">주사 횟수</th><th scope="col">임상시험 평균 체중 감소</th><th scope="col">흔히 보고된 부작용</th></tr></thead>
+       <thead><tr><th scope="col">성분</th><th scope="col">주사 횟수</th><th scope="col">임상시험 평균 체중 감소</th><th scope="col">흔히 보고된 부작용</th></tr></thead>
        <tbody>
-        <tr><th scope="row"><a href="/#injection-wegovy">위고비</a><br><span>세마글루티드</span></th><td>주 1회</td><td><strong>14.9% 감소</strong><br>68주 · 2.4 mg<br>위약군 2.4% 감소 · <a href="https://pubmed.ncbi.nlm.nih.gov/33567185/" target="_blank" rel="noopener noreferrer" aria-label="위고비 연구 근거">근거</a></td><td>메스꺼움, 설사, 구토, 변비</td></tr>
-        <tr><th scope="row"><a href="/#injection-mounjaro">마운자로</a><br><span>터제파타이드</span></th><td>주 1회</td><td><strong>15.0~20.9% 감소</strong><br>72주 · 5~15 mg<br>위약군 3.1% 감소 · <a href="https://pubmed.ncbi.nlm.nih.gov/35658024/" target="_blank" rel="noopener noreferrer" aria-label="마운자로 연구 근거">근거</a></td><td>메스꺼움, 설사, 변비, 구토</td></tr>
-        <tr><th scope="row"><a href="/#injection-saxenda">삭센다</a><br><span>리라글루티드</span></th><td>하루 1회</td><td><strong>8.0% 감소</strong><br>56주 · 3 mg<br>위약군 2.6% 감소 · <a href="https://www.jacc.org/doi/10.1016/j.jacc.2025.05.024" target="_blank" rel="noopener noreferrer" aria-label="삭센다 연구 근거">근거</a></td><td>메스꺼움, 설사, 변비, 구토</td></tr>
-        <tr><th scope="row"><a href="/#injection-epe">에페오토인젝터</a><br><span>에페글레나타이드</span></th><td>주 1회</td><td><strong>9.02% 감소</strong><br>40주 · 10 mg<br>위약군 0.89% 감소 · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202603059" target="_blank" rel="noopener noreferrer" aria-label="에페오토인젝터 연구 근거">근거</a></td><td>설사, 메스꺼움, 소화불량, 변비, 주사 부위 반응, 구토</td></tr>
+        <tr><th scope="row"><a href="/injection-semaglutide">세마글루티드</a></th><td>주 1회</td><td><strong>14.9% 감소</strong><br>68주 · 2.4 mg<br>위약군 2.4% 감소 · <a href="https://pubmed.ncbi.nlm.nih.gov/33567185/" target="_blank" rel="noopener noreferrer" aria-label="세마글루티드 연구 근거">근거</a></td><td>메스꺼움, 설사, 구토, 변비</td></tr>
+        <tr><th scope="row"><a href="/injection-tirzepatide">터제파타이드</a></th><td>주 1회</td><td><strong>15.0~20.9% 감소</strong><br>72주 · 5~15 mg<br>위약군 3.1% 감소 · <a href="https://pubmed.ncbi.nlm.nih.gov/35658024/" target="_blank" rel="noopener noreferrer" aria-label="터제파타이드 연구 근거">근거</a></td><td>메스꺼움, 설사, 변비, 구토</td></tr>
+        <tr><th scope="row"><a href="/injection-liraglutide">리라글루티드</a></th><td>하루 1회</td><td><strong>8.0% 감소</strong><br>56주 · 3 mg<br>위약군 2.6% 감소 · <a href="https://www.jacc.org/doi/10.1016/j.jacc.2025.05.024" target="_blank" rel="noopener noreferrer" aria-label="리라글루티드 연구 근거">근거</a></td><td>메스꺼움, 설사, 변비, 구토</td></tr>
+        <tr><th scope="row"><a href="/injection-efpeglenatide">에페글레나타이드</a></th><td>주 1회</td><td><strong>9.02% 감소</strong><br>40주 · 10 mg<br>위약군 0.89% 감소 · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202603059" target="_blank" rel="noopener noreferrer" aria-label="에페글레나타이드 연구 근거">근거</a></td><td>설사, 메스꺼움, 소화불량, 변비, 주사 부위 반응, 구토</td></tr>
        </tbody>
       </table>
      </div>
      <p>체중 감소율은 치료 시작 전 체중을 기준으로 한 연구 참가자 평균입니다. 모든 연구에서 식사·활동 관리를 함께 했고, 연구 기간과 참여자 특성이 달라 표의 수치로 제품 간 순위를 매기기 어렵습니다. 위약군은 시험약 성분이 없는 주사를 맞은 비교군입니다.</p>
-     <p>삭센다는 식약처에 공급중단이 보고됐습니다. 에페오토인젝터는 국내 허가를 받았으며, 실제 공급과 조제 가능 여부는 의료기관이나 약국에 확인하세요.</p>
+     <p>리라글루티드 체중 관리용 제품은 식약처에 공급중단이 보고됐습니다. 에페글레나타이드 제품은 국내 허가를 받았으며, 실제 공급과 조제 가능 여부는 의료기관이나 약국에 확인하세요.</p>
      <h3>누가 치료를 상담할 수 있나요?</h3>
      <p>성인의 일반적인 허가 기준은 초기 BMI 30 이상, 또는 BMI 27 이상 30 미만이면서 고혈압 등 체중 관련 질환이 있는 경우입니다. 연령, 동반 질환, 제품별 허가 조건에 따라 달라집니다. 같은 성분이라도 당뇨병용 제품과 체중 관리용 제품의 허가와 사용법은 다릅니다.</p>
      <h3>진료 전에 알려주세요</h3>
      <p>임신 중이거나 계획 중인 경우, 췌장염이나 담낭질환을 앓은 적이 있는 경우, 본인이나 가족에게 갑상선 수질암 병력이 있는 경우, 인슐린 등 혈당약을 쓰는 경우는 진료 때 알려주세요. 수술이나 수면내시경이 예정되어 있다면 시술팀에 제품명과 마지막 투여일을 알리세요.</p>
      <h3>치료 중 주의사항</h3>
      <p>메스꺼움, 구토, 설사 또는 변비가 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 처방받은 제품과 일정에 맞춰 사용하고, 용량을 스스로 바꾸거나 다른 체중 관리 주사제와 함께 쓰지 마세요.</p>
-     <p>참고 자료 · <a href="https://www.mfds.go.kr/brd/m_68/view.do?seq=50383" target="_blank" rel="noopener noreferrer">식약처 비만치료제 안전사용 안내</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202301384" target="_blank" rel="noopener noreferrer">위고비</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202301984" target="_blank" rel="noopener noreferrer">마운자로</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=201705815" target="_blank" rel="noopener noreferrer">삭센다</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202603059" target="_blank" rel="noopener noreferrer">에페오토인젝터</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBAF10/getList?commandNo=PPCAB10" target="_blank" rel="noopener noreferrer">식약처 공급중단·부족 현황</a></p>
+     <p>참고 자료 · <a href="https://www.mfds.go.kr/brd/m_68/view.do?seq=50383" target="_blank" rel="noopener noreferrer">식약처 비만치료제 안전사용 안내</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202301384" target="_blank" rel="noopener noreferrer">세마글루티드 허가정보</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202301984" target="_blank" rel="noopener noreferrer">터제파타이드 허가정보</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=201705815" target="_blank" rel="noopener noreferrer">리라글루티드 허가정보</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202603059" target="_blank" rel="noopener noreferrer">에페글레나타이드 허가정보</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBAF10/getList?commandNo=PPCAB10" target="_blank" rel="noopener noreferrer">식약처 공급중단·부족 현황</a></p>
     </div>
    </details>
   </section>
   <section id="panel-hypertension" aria-labelledby="hypertension-title" hidden>
    <h2 id="hypertension-title">고혈압</h2>
    <nav class="condition-nav" aria-label="고혈압 하위 메뉴">
-    <a href="/#hypertension-measure" data-topic="hypertension-measure" data-topic-group="hypertension">집에서 혈압 재기</a>
-    <a href="/#hypertension-medicine" data-topic="hypertension-medicine" data-topic-group="hypertension">혈압약 복용</a>
-    <a href="/#hypertension-food" data-topic="hypertension-food" data-topic-group="hypertension">식단</a>
-    <a href="/#hypertension-activity" data-topic="hypertension-activity" data-topic-group="hypertension">운동과 생활습관</a>
-    <a href="/#hypertension-urgent" data-topic="hypertension-urgent" data-topic-group="hypertension">언제 병원에 가나요?</a>
-    <a href="/#hypertension-followup" data-topic="hypertension-followup" data-topic-group="hypertension">합병증과 정기검사</a>
+    <a href="/hypertension-measure" data-topic="hypertension-measure" data-topic-group="hypertension">집에서 혈압 재기</a>
+    <a href="/hypertension-medicine" data-topic="hypertension-medicine" data-topic-group="hypertension">혈압약 복용</a>
+    <a href="/hypertension-food" data-topic="hypertension-food" data-topic-group="hypertension">식단</a>
+    <a href="/hypertension-activity" data-topic="hypertension-activity" data-topic-group="hypertension">운동과 생활습관</a>
+    <a href="/hypertension-urgent" data-topic="hypertension-urgent" data-topic-group="hypertension">언제 병원에 가나요?</a>
+    <a href="/hypertension-followup" data-topic="hypertension-followup" data-topic-group="hypertension">합병증과 정기검사</a>
    </nav>
    <details id="topic-hypertension-measure" hidden open>
     <summary>집에서 혈압 재기</summary>
@@ -485,7 +553,7 @@ main{width:100%;padding:0}
      <p>국·찌개는 건더기 위주로 먹고 국물은 남기세요. 양념과 소스는 따로 받아 조금씩 찍어 드세요.</p>
      <p>김치·젓갈·가공육의 양을 줄이고, 신선한 채소와 두부·생선 같은 반찬을 챙기세요. 포장식품은 영양정보의 나트륨을 비교하세요.</p>
      <p>외식할 때는 덜 짜게 조리해 달라고 요청하세요. 콩팥병이 있거나 칼륨 제한을 안내받았다면 저염 소금이나 칼륨 보충제를 쓰기 전에 의료진에게 확인하세요.</p>
-     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6855" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/#diet">다이어트 식단 자료</a></p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6855" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/diet">다이어트 식단 자료</a></p>
     </div>
    </details>
    <details id="topic-hypertension-activity" hidden open>
@@ -559,7 +627,7 @@ main{width:100%;padding:0}
      <p>처음 진단을 받았거나 약을 바꾼 시기에는 더 가까운 간격으로, 혈압이 안정되면 진료팀과 정한 간격으로 확인하세요. 외래에서는 혈압 목표와 약 복용 여부, 필요한 콩팥 기능·소변검사 등을 함께 살핍니다.</p>
      <h3>두통이나 어지럼이 반복될 때</h3>
      <p>두통, 어지럼, 두근거림은 혈압 외에도 여러 원인으로 생길 수 있습니다. 증상이 반복되면 발생 시간, 당시 혈압, 복용약을 적어 진료 때 보여주세요. 약을 바꾼 뒤 일어설 때 어지럽거나 발목이 붓는다면 복용량을 스스로 바꾸지 말고 의료진과 상의하세요.</p>
-     <p>진료 전 5~7일 동안 가능하면 아침과 저녁에 잰 혈압과 최근 검진 결과·약 목록을 가져오세요. <a href="/#hypertension-measure">집에서 혈압 재는 방법</a></p>
+     <p>진료 전 5~7일 동안 가능하면 아침과 저녁에 잰 혈압과 최근 검진 결과·약 목록을 가져오세요. <a href="/hypertension-measure">집에서 혈압 재는 방법</a></p>
      <p><a href="https://kdca.go.kr/bbs/kdca/49/246722/download.do" target="_blank" rel="noopener noreferrer">질병관리청 · 일차 의료용 고혈압 권고안</a></p>
     </div>
    </details>
@@ -581,12 +649,12 @@ main{width:100%;padding:0}
   <section id="panel-diabetes" aria-labelledby="diabetes-title" hidden>
    <h2 id="diabetes-title">당뇨</h2>
    <nav class="condition-nav" aria-label="당뇨 하위 메뉴">
-    <a href="/#diabetes-measure" data-topic="diabetes-measure" data-topic-group="diabetes">집에서 혈당 재기</a>
-    <a href="/#diabetes-medicine" data-topic="diabetes-medicine" data-topic-group="diabetes">당뇨약과 인슐린</a>
-    <a href="/#diabetes-food" data-topic="diabetes-food" data-topic-group="diabetes">식단</a>
-    <a href="/#diabetes-activity" data-topic="diabetes-activity" data-topic-group="diabetes">운동과 생활습관</a>
-    <a href="/#diabetes-urgent" data-topic="diabetes-urgent" data-topic-group="diabetes">저혈당과 응급 대처</a>
-    <a href="/#diabetes-followup" data-topic="diabetes-followup" data-topic-group="diabetes">합병증과 정기검사</a>
+    <a href="/diabetes-measure" data-topic="diabetes-measure" data-topic-group="diabetes">집에서 혈당 재기</a>
+    <a href="/diabetes-medicine" data-topic="diabetes-medicine" data-topic-group="diabetes">당뇨약과 인슐린</a>
+    <a href="/diabetes-food" data-topic="diabetes-food" data-topic-group="diabetes">식단</a>
+    <a href="/diabetes-activity" data-topic="diabetes-activity" data-topic-group="diabetes">운동과 생활습관</a>
+    <a href="/diabetes-urgent" data-topic="diabetes-urgent" data-topic-group="diabetes">저혈당과 응급 대처</a>
+    <a href="/diabetes-followup" data-topic="diabetes-followup" data-topic-group="diabetes">합병증과 정기검사</a>
    </nav>
    <details id="topic-diabetes-measure" hidden open>
     <summary>집에서 혈당 재기</summary>
@@ -606,7 +674,7 @@ main{width:100%;padding:0}
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 53h56M17 51a20 20 0 0 1 40 0M37 11v11M14 23l7 8m39-8-7 8" fill="#f3d898"/></svg><div><strong>아침 공복</strong><p>일어나서 음식이나 열량이 있는 음료를 먹기 전에 확인하세요.</p></div></li>
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="36" r="22" fill="#d9eaf5"/><circle cx="32" cy="36" r="12"/><circle cx="55" cy="54" r="14" fill="#fff"/><path d="M55 46v8h6"/></svg><div><strong>식사 직전과 식후 2시간</strong><p>식후 2시간은 첫 숟가락부터 셉니다. 같은 끼니의 전후 수치를 비교해 보세요.</p></div></li>
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 59h55M12 59V33m0 15h49v11m-46-11v-8h15c11 0 15 4 15 8M52 10a16 16 0 1 0 14 20A15 15 0 0 1 52 10z" fill="#d9eaf5"/></svg><div><strong>잠들기 전이나 운동 전후</strong><p>인슐린이나 저혈당을 일으킬 수 있는 약을 쓴다면 진료팀과 정한 시간에 재세요.</p></div></li>
-      <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 59 35 16a3 3 0 0 1 5 0l21 43z" fill="#f3d898"/><path d="M37 29v13m0 8h.1" stroke-width="4"/></svg><div><strong>식은땀·떨림·어지럼이 있을 때</strong><p>저혈당이 의심되면 바로 확인하고 <a href="/#diabetes-urgent">저혈당 대처 안내</a>를 따르세요.</p></div></li>
+      <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 59 35 16a3 3 0 0 1 5 0l21 43z" fill="#f3d898"/><path d="M37 29v13m0 8h.1" stroke-width="4"/></svg><div><strong>식은땀·떨림·어지럼이 있을 때</strong><p>저혈당이 의심되면 바로 확인하고 <a href="/diabetes-urgent">저혈당 대처 안내</a>를 따르세요.</p></div></li>
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="17" width="50" height="41" rx="6" fill="#ceeadc"/><path d="M37 27v21M26 37h22" stroke-width="5"/></svg><div><strong>아프거나 약이 바뀌었을 때</strong><p>평소와 다른 수치가 반복될 때에도 평소보다 자주 재야 하는지 진료팀에 문의하세요.</p></div></li>
      </ul>
      <p>치료 방법에 따라 필요한 측정 횟수와 시간은 다릅니다. 나에게 맞는 측정 계획과 목표는 진료 때 확인하세요.</p>
@@ -619,7 +687,7 @@ main{width:100%;padding:0}
     <div class="guide-body">
      <p>위에서 약 계열을 선택하면 대표 성분명, 국내 상품명과 주의사항을 볼 수 있습니다. 같은 성분의 다른 상품이 많으니, 약 봉투나 처방전의 성분명을 함께 확인하세요.</p>
      <p>약을 잊었거나 아파서 식사를 못 하거나 검사를 앞두고 금식해야 할 때는 약마다 대처가 다릅니다. 처방한 곳에 문의하세요.</p>
-     <p><a href="/#diabetes-urgent">저혈당과 응급 대처 보기</a></p>
+     <p><a href="/diabetes-urgent">저혈당과 응급 대처 보기</a></p>
      <p>참고 자료 · <a href="https://www.diabetes.or.kr/bbs/?code=guide&amp;mode=view&amp;number=2099" target="_blank" rel="noopener noreferrer">대한당뇨병학회 진료지침</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6471" target="_blank" rel="noopener noreferrer">질병관리청 약물요법</a></p>
     </div>
    </details>
@@ -651,7 +719,7 @@ main{width:100%;padding:0}
     <div class="guide-body">
      <p>처음에는 편한 신발을 신고 평지 걷기부터 시작하세요. 몸이 적응하면 시간을 조금씩 늘리세요.</p>
      <p>인슐린이나 저혈당을 일으킬 수 있는 약을 사용 중이면 운동 전후 혈당 확인 계획을 세우고 포도당을 휴대하세요. 발에 상처가 있거나 감각이 둔하면 운동 종류와 강도를 진료 때 확인하세요.</p>
-     <p><a href="https://www.diabetes.or.kr/bbs/?category=M&amp;code=faq" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/#exercise">다이어트 운동 자료</a></p>
+     <p><a href="https://www.diabetes.or.kr/bbs/?category=M&amp;code=faq" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/exercise">다이어트 운동 자료</a></p>
     </div>
    </details>
    <details id="topic-diabetes-urgent" hidden open>
@@ -677,20 +745,20 @@ main{width:100%;padding:0}
   <section id="panel-dyslipidemia" aria-labelledby="dyslipidemia-title" hidden>
    <h2 id="dyslipidemia-title">고지혈증</h2>
    <nav class="condition-nav" aria-label="고지혈증 하위 메뉴">
-<a href="/#dyslipidemia-interview" data-topic="dyslipidemia-interview" data-topic-group="dyslipidemia">문진과 LDL 목표</a>
-    <a href="/#dyslipidemia-results" data-topic="dyslipidemia-results" data-topic-group="dyslipidemia">검사 결과 읽기</a>
-    <a href="/#dyslipidemia-medicine" data-topic="dyslipidemia-medicine" data-topic-group="dyslipidemia">콜레스테롤약 복용</a>
-    <a href="/#dyslipidemia-food" data-topic="dyslipidemia-food" data-topic-group="dyslipidemia">식단</a>
-    <a href="/#dyslipidemia-activity" data-topic="dyslipidemia-activity" data-topic-group="dyslipidemia">운동과 생활습관</a>
-    <a href="/#dyslipidemia-urgent" data-topic="dyslipidemia-urgent" data-topic-group="dyslipidemia">언제 병원에 가나요?</a>
-    <a href="/#dyslipidemia-followup" data-topic="dyslipidemia-followup" data-topic-group="dyslipidemia">합병증과 정기검사</a>
+<a href="/dyslipidemia-interview" data-topic="dyslipidemia-interview" data-topic-group="dyslipidemia">문진과 LDL 목표</a>
+    <a href="/dyslipidemia-results" data-topic="dyslipidemia-results" data-topic-group="dyslipidemia">검사 결과 읽기</a>
+    <a href="/dyslipidemia-medicine" data-topic="dyslipidemia-medicine" data-topic-group="dyslipidemia">콜레스테롤약 복용</a>
+    <a href="/dyslipidemia-food" data-topic="dyslipidemia-food" data-topic-group="dyslipidemia">식단</a>
+    <a href="/dyslipidemia-activity" data-topic="dyslipidemia-activity" data-topic-group="dyslipidemia">운동과 생활습관</a>
+    <a href="/dyslipidemia-urgent" data-topic="dyslipidemia-urgent" data-topic-group="dyslipidemia">언제 병원에 가나요?</a>
+    <a href="/dyslipidemia-followup" data-topic="dyslipidemia-followup" data-topic-group="dyslipidemia">합병증과 정기검사</a>
    </nav>
 
 <details id="topic-dyslipidemia-interview" hidden open>
  <summary>환자 문진과 나의 LDL 목표</summary>
  <div class="guide-body">
  <p><strong>이상지질혈증</strong>은 LDL·중성지방 등이 높거나 HDL이 낮은 상태입니다. 대개 증상이 없어 혈액검사로 확인합니다. LDL이 혈관벽에 쌓이면 죽상경화반이 생기고, 혈관이 좁아지거나 혈전이 생겨 심근경색·뇌경색 위험이 높아질 수 있습니다.</p>
- <p>검사 수치만으로 실제 혈관의 좁아진 정도를 알 수는 없습니다. <a href="/#dyslipidemia-followup">혈관 변화와 합병증 그림 보기</a></p>
+ <p>검사 수치만으로 실제 혈관의 좁아진 정도를 알 수는 없습니다. <a href="/dyslipidemia-followup">혈관 변화와 합병증 그림 보기</a></p>
  <form id="lipid-interview" class="lipid-form" autocomplete="off" aria-labelledby="lipid-start-title">
  <div class="lipid-start">
   <div class="lipid-start-copy">
@@ -764,7 +832,7 @@ main{width:100%;padding:0}
     <div class="guide-body">
      <p>삼겹살·버터·가공육을 자주 먹는다면 생선·콩·두부나 기름기 적은 고기로 바꿔 보세요. 채소, 통곡물, 콩처럼 식이섬유가 많은 음식을 챙기세요.</p>
      <p>중성지방이 높다면 술과 단 음료, 달콤한 간식부터 줄이세요. 중성지방이 매우 높아 별도 식단을 안내받았다면 그 계획을 따르세요.</p>
-     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6714" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/#diet">다이어트 식단 자료</a></p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6714" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/diet">다이어트 식단 자료</a></p>
     </div>
    </details>
    <details id="topic-dyslipidemia-activity" hidden open>
@@ -772,7 +840,7 @@ main{width:100%;padding:0}
     <div class="guide-body">
      <p>걷기나 자전거처럼 계속할 수 있는 운동을 고르세요. 짧은 시간부터 시작해 조금씩 늘리고, 오래 앉아 있다면 중간에 일어나 움직이세요.</p>
      <p>금연하고 술을 줄이세요. 체중 관리가 필요한 경우 한 끼 식사와 활동 계획을 작게 정해 꾸준히 실천하세요.</p>
-     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6715" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/#exercise">다이어트 운동 자료</a></p>
+     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6715" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/exercise">다이어트 운동 자료</a></p>
     </div>
    </details>
    <details id="topic-dyslipidemia-urgent" hidden open>
@@ -845,7 +913,7 @@ main{width:100%;padding:0}
  <p class="emergency-call"><strong>119에 현재 위치와 증상을 말하세요.</strong> 증상이 시작된 시각을 아는 경우 함께 알려주세요. 직접 운전하지 말고 구급대 안내를 따르세요.</p>
  <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?cntnts_sn=176">질병관리청 심근경색·뇌졸중 조기증상 안내</a></p>
 </section>
-     <p>LDL을 낮추고 혈압·혈당을 관리하고 금연하면 이런 합병증의 위험을 줄일 수 있습니다. <a href="/#dyslipidemia-medicine">콜레스테롤약의 효과와 안전성 보기</a></p>
+     <p>LDL을 낮추고 혈압·혈당을 관리하고 금연하면 이런 합병증의 위험을 줄일 수 있습니다. <a href="/dyslipidemia-medicine">콜레스테롤약의 효과와 안전성 보기</a></p>
      <p>중성지방이 매우 높으면 급성 췌장염 위험도 높아집니다.</p>
      <p><a href="https://www.nhlbi.nih.gov/health/atherosclerosis/living-with">미국 국립심장·폐·혈액연구소 동맥경화 안내</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/ntcnInfo/healthSourc/thtimtCntnts/thtimtCntntsView.do?cntnts_sn=176">질병관리청 심뇌혈관질환 안내</a></p>
      <p>약을 시작하거나 변경한 뒤에는 혈액검사로 치료 효과를 확인합니다. 다음 검사 날짜와 금식이 필요한지 미리 확인하세요.</p>
@@ -858,18 +926,18 @@ main{width:100%;padding:0}
   <section id="panel-vaccination" aria-labelledby="vaccination-title" hidden>
    <h2 id="vaccination-title">예방접종</h2>
    <nav class="condition-nav" aria-label="예방접종 하위 메뉴">
-    <a href="/#vaccination-shingles" data-topic="vaccination-shingles" data-topic-group="vaccination">대상포진</a>
-    <a href="/#vaccination-pneumococcal" data-topic="vaccination-pneumococcal" data-topic-group="vaccination">폐렴구균</a>
-    <a href="/#vaccination-tetanus" data-topic="vaccination-tetanus" data-topic-group="vaccination">파상풍</a>
-    <a href="/#vaccination-hepatitis-b" data-topic="vaccination-hepatitis-b" data-topic-group="vaccination">B형간염</a>
-    <a href="/#vaccination-hepatitis-a" data-topic="vaccination-hepatitis-a" data-topic-group="vaccination">A형간염</a>
-    <a href="/#vaccination-rsv" data-topic="vaccination-rsv" data-topic-group="vaccination">RSV</a>
-    <a href="/#vaccination-varicella" data-topic="vaccination-varicella" data-topic-group="vaccination">수두</a>
+    <a href="/vaccination-shingles" data-topic="vaccination-shingles" data-topic-group="vaccination">대상포진</a>
+    <a href="/vaccination-pneumococcal" data-topic="vaccination-pneumococcal" data-topic-group="vaccination">폐렴구균</a>
+    <a href="/vaccination-tetanus" data-topic="vaccination-tetanus" data-topic-group="vaccination">파상풍</a>
+    <a href="/vaccination-hepatitis-b" data-topic="vaccination-hepatitis-b" data-topic-group="vaccination">B형간염</a>
+    <a href="/vaccination-hepatitis-a" data-topic="vaccination-hepatitis-a" data-topic-group="vaccination">A형간염</a>
+    <a href="/vaccination-rsv" data-topic="vaccination-rsv" data-topic-group="vaccination">RSV</a>
+    <a href="/vaccination-varicella" data-topic="vaccination-varicella" data-topic-group="vaccination">수두</a>
    </nav>
    <details id="topic-vaccination-shingles" hidden open>
     <summary>대상포진 예방접종</summary>
     <div class="guide-body">
-     <h3>국내 백신 상품명</h3><p>재조합 백신은 싱그릭스주, 약독화 생백신은 스카이조스터주입니다. 조스타박스주는 과거 접종 기록에서 볼 수 있는 생백신 상품명입니다. 현재 접종 가능한 제품은 접종기관에 확인하세요.</p>
+     <h3>백신 종류</h3><p>재조합 백신과 약독화 생백신이 있습니다. 예전 접종 기록에는 지금은 공급되지 않는 생백신이 적혀 있을 수 있습니다. 현재 접종 가능한 백신은 접종기관에 확인하세요.</p>
      <h3>누가 맞나요?</h3>
      <p>50세 이상 성인이 접종 대상입니다. 질환이나 치료로 면역이 약해졌거나 약해질 가능성이 큰 18세 이상 성인은 재조합 백신 접종을 상담하세요.</p>
      <h3>어떤 효과가 있나요?</h3>
@@ -887,7 +955,7 @@ main{width:100%;padding:0}
    <details id="topic-vaccination-pneumococcal" hidden open>
     <summary>폐렴구균 예방접종</summary>
     <div class="guide-body">
-     <h3>국내 백신 상품명</h3><p>단백결합 백신은 프리베나13(13가), 박스뉴반스(15가), 프리베나20(20가), 캡박시브(21가)입니다. 다당 백신은 프로디악스-23(23가)이며, 65세 이상 국가 지원은 23가 다당 백신에 해당합니다. 연령과 접종 이력에 따라 사용할 수 있는 제품이 다릅니다.</p><p><a href="https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101">질병관리청 국가예방접종 제품 목록</a></p>
+     <h3>백신 종류</h3><p>단백결합 백신은 13가(PCV13), 15가(PCV15), 20가(PCV20), 21가(PCV21)가 있습니다. 다당 백신은 23가(PPSV23)이며, 65세 이상 국가 지원은 23가 다당 백신에 해당합니다. 연령과 접종 이력에 따라 사용할 수 있는 백신이 다릅니다.</p><p><a href="https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101">질병관리청 국가예방접종 제품 목록</a></p>
      <h3>누가 맞나요?</h3>
      <p>65세 이상 성인은 접종 기록을 확인하세요. 65세 미만이어도 만성 심장·폐질환, 당뇨병, 면역저하 등이 있으면 접종 대상일 수 있습니다.</p>
      <h3>어떤 효과가 있나요?</h3>
@@ -903,7 +971,7 @@ main{width:100%;padding:0}
    <details id="topic-vaccination-tetanus" hidden open>
     <summary>파상풍 예방접종</summary>
     <div class="guide-body">
-     <h3>국내 백신 상품명</h3><p>성인·청소년용 Tdap은 아다셀주·아다셀프리필드시린지, 부스트릭스프리필드시린지입니다. Td는 디티부스터주, 녹십자 티디백신프리필드시린지입니다.</p><p>어린이는 연령과 일정에 따라 보령디티에이피백신주 또는 테트락심, 인판릭스IPV주, 펜탁심주, 인판릭스아이피브이힙주, 헥사심프리필드시린지주 등 파상풍 성분이 포함된 소아용 혼합백신을 사용합니다.</p><p><a href="https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101">질병관리청 국가예방접종 제품 목록</a></p>
+     <h3>백신 종류</h3><p>청소년과 성인은 백일해 성분까지 포함한 Tdap 또는 파상풍·디프테리아만 포함한 Td를 맞습니다.</p><p>어린이는 연령과 일정에 따라 DTaP 또는 폴리오·Hib·B형간염 성분을 더한 4가·5가·6가 혼합백신 등 파상풍 성분이 포함된 소아용 백신을 사용합니다.</p><p><a href="https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101">질병관리청 국가예방접종 제품 목록</a></p>
      <h3>누가 맞나요?</h3>
      <p>기초접종을 마친 성인은 보통 10년마다 추가접종합니다. 성인용 백일해 포함 백신(Tdap)을 맞은 기록이 없거나 기초접종 기록이 불분명하면 의료진과 일정을 확인하세요.</p>
      <h3>어떤 효과가 있나요?</h3>
@@ -926,8 +994,8 @@ main{width:100%;padding:0}
      <p>B형간염 바이러스 감염과 만성 B형간염을 예방해, 이후 간경변이나 간암으로 진행할 위험을 줄이는 데 도움이 됩니다. 이미 B형간염이 있다면 진료를 받아 관리합니다.</p>
      <h3>접종 일정</h3>
      <p>단독 백신의 기본 일정은 첫 접종, 1개월 뒤, 첫 접종에서 6개월 뒤입니다. 영아는 혼합백신 사용 여부에 따라 일정이 다를 수 있습니다. B형간염 감염 산모에게서 태어난 아기는 출생 직후 백신과 면역글로불린이 필요하므로 분만 의료진과 미리 상의하세요.</p>
-     <h3>국내 백신 상품명</h3>
-     <p>단독 백신은 유박스비주·유박스비프리필드주, 헤파뮨주·헤파뮨프리필드시린지가 있습니다. 영아 일정에 쓰는 6가 혼합백신에는 헥사심프리필드시린지주가 있습니다.</p>
+     <h3>백신 종류</h3>
+     <p>B형간염만 예방하는 재조합 단독 백신과, 영아 일정에 쓰는 6가 혼합백신이 있습니다.</p>
      <h3>접종 전후 주의사항</h3>
      <p>이전 접종과 항원·항체 검사 결과가 있으면 가져오세요. 주사 부위 통증이나 미열이 생길 수 있습니다. 감염자의 혈액에 찔리거나 노출됐다면 정기 접종을 기다리지 말고 바로 진료받으세요.</p>
      <p>접종 후 20~30분은 접종기관에 머물러 상태를 살피세요. 숨이 차거나 입술·혀가 붓거나 쓰러지면 즉시 의료진에게 알리거나 119에 전화하세요.</p>
@@ -943,8 +1011,8 @@ main{width:100%;padding:0}
      <p>A형간염 바이러스 감염으로 인한 급성 간염을 예방합니다. 오염된 음식이나 물로도 전파되므로 손 씻기와 충분히 익혀 먹기도 함께 실천하세요.</p>
      <h3>접종 일정</h3>
      <p>보통 2회 접종하며, 두 번째 접종은 첫 접종 후 6개월 이상 지난 뒤 제품별 권장 간격에 맞춥니다.</p>
-     <h3>국내 백신 상품명</h3>
-     <p>질병관리청 지침에 하브릭스, 박타, 아박심, 보령 A형간염 백신이 안내되어 있습니다. 소아용과 성인용은 허가 연령이 다를 수 있습니다.</p>
+     <h3>백신 종류</h3>
+     <p>불활성화 A형간염 백신을 사용하며, 질병관리청 지침에 여러 제품이 안내되어 있습니다. 소아용과 성인용은 허가 연령이 다를 수 있습니다.</p>
      <h3>접종 전후 주의사항</h3>
      <p>접종 이력과 심한 알레르기 병력을 알려주세요. 접종 뒤 팔이 아프거나 미열이 날 수 있습니다. 최근 확진자와 밀접하게 접촉했다면 가능한 한 빨리 의료기관에 연락하세요. 노출 후 예방은 시기가 중요합니다.</p>
      <p>접종 후 20~30분은 접종기관에 머물러 상태를 살피세요. 숨이 차거나 입술·혀가 붓거나 쓰러지면 즉시 의료진에게 알리거나 119에 전화하세요.</p>
@@ -955,17 +1023,17 @@ main{width:100%;padding:0}
     <summary>RSV 예방접종</summary>
     <div class="guide-body">
      <h3>누가 맞나요?</h3>
-     <p>60세 이상 또는 만성 심장·폐질환 등으로 중증 위험이 높은 성인은 상담하세요. 더 젊은 고위험 성인의 허가 연령은 제품마다 다릅니다. 임신 28~36주에는 아브리스보 접종을 산부인과에서 상담할 수 있습니다.</p>
+     <p>60세 이상 또는 만성 심장·폐질환 등으로 중증 위험이 높은 성인은 상담하세요. 더 젊은 고위험 성인의 허가 연령은 제품마다 다릅니다. 임신 28~36주에는 임신부 접종 적응증이 있는 RSV 백신을 산부인과에서 상담할 수 있습니다.</p>
      <h3>어떤 효과가 있나요?</h3>
      <p>성인 백신은 RSV로 인한 폐렴 등 하기도 질환의 위험을 줄입니다. 임신 중 접종하면 항체가 아기에게 전달되어 생후 초기 RSV 하기도 질환을 예방하는 데 도움이 됩니다.</p>
-     <h3>국내 백신 상품명</h3>
-     <p>성인용으로 아렉스비주, 엠레스비아, 아브리스보주가 허가되어 있습니다. 이 가운데 임신부 접종 적응증이 확인된 제품은 아브리스보주입니다. 개인별 접종 적합성과 일정은 진료 때 확인하세요.</p>
+     <h3>백신 종류</h3>
+     <p>성인용으로 재조합 단백 백신과 mRNA 백신이 허가되어 있습니다. 이 가운데 한 재조합 백신은 임신부 접종 적응증도 있습니다. 개인별 접종 적합성과 일정은 진료 때 확인하세요.</p>
      <h3>아기에게 사용하는 예방항체</h3>
-     <p>베이포투스(니르세비맙), 엔플론시아(클레스로비맙), 시나지스(팔리비주맙)는 영유아에게 항체를 직접 주는 예방 주사입니다. 백신과 구분되며, 아기의 나이·기저질환·유행 시기와 산모 접종 여부에 따라 소아청소년과에서 결정합니다.</p>
+     <p>니르세비맙, 클레스로비맙, 팔리비주맙은 영유아에게 항체를 직접 주는 예방 주사입니다. 백신과 구분되며, 아기의 나이·기저질환·유행 시기와 산모 접종 여부에 따라 소아청소년과에서 결정합니다.</p>
      <h3>접종 전후 주의사항</h3>
      <p>임신 주수, 기저질환, 이전 RSV 예방 주사와 중증 알레르기 병력을 알려주세요. 접종 뒤 팔 통증, 피로, 근육통이 생길 수 있습니다.</p>
      <p>접종 후 20~30분은 접종기관에 머물러 상태를 살피세요. 숨이 차거나 입술·혀가 붓거나 쓰러지면 즉시 의료진에게 알리거나 119에 전화하세요.</p>
-     <p>참고 자료 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6958" target="_blank" rel="noopener noreferrer">질병관리청 RSV 안내</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202602372" target="_blank" rel="noopener noreferrer">식약처 아브리스보 허가사항</a></p>
+     <p>참고 자료 · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6958" target="_blank" rel="noopener noreferrer">질병관리청 RSV 안내</a> · <a href="https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202602372" target="_blank" rel="noopener noreferrer">식약처 임신부 접종 RSV 백신 허가사항</a></p>
     </div>
    </details>
    <details id="topic-vaccination-varicella" hidden open>
@@ -975,8 +1043,8 @@ main{width:100%;padding:0}
      <p>국내 어린이 표준 일정은 생후 12~15개월에 1회입니다. 수두를 앓았거나 접종한 기록이 없는 청소년과 성인은 면역 여부와 접종 필요성을 상담하세요. 면역이 없는 13세 이상은 보통 4~8주 간격으로 2회 접종합니다.</p>
      <h3>어떤 효과가 있나요?</h3>
      <p>수두에 걸릴 위험과 수두로 인해 증상이 심해질 위험을 줄입니다.</p>
-     <h3>국내 백신 상품명</h3>
-     <p>2026년 국가예방접종 지침에 배리셀라주, 스카이바리셀라주, 바리-엘백신이 안내되어 있습니다. 공급 상황은 접종기관에 확인하세요.</p>
+     <h3>백신 종류</h3>
+     <p>단독 수두 생백신을 사용하며, 2026년 국가예방접종 지침에 여러 제품이 안내되어 있습니다. 공급 상황은 접종기관에 확인하세요.</p>
      <h3>접종 전후 주의사항</h3>
      <p>수두 백신은 생백신입니다. 임신 중에는 접종하지 않으며, 면역이 약하거나 최근 수혈 또는 면역글로불린 치료를 받았다면 의료진에게 먼저 알려주세요. 접종 뒤 미열이나 가벼운 발진이 생길 수 있습니다. 임신부나 면역저하자가 수두 환자에게 노출되면 바로 의료기관에 연락하세요.</p>
      <p>접종 후 20~30분은 접종기관에 머물러 상태를 살피세요. 숨이 차거나 입술·혀가 붓거나 쓰러지면 즉시 의료진에게 알리거나 119에 전화하세요.</p>
@@ -990,9 +1058,9 @@ main{width:100%;padding:0}
   <section id="panel-endoscopy" aria-labelledby="endoscopy-title" hidden>
    <h2 id="endoscopy-title">내시경</h2>
    <nav class="condition-nav" aria-label="내시경 종류">
-    <a href="/#endoscopy-gastroscopy" data-topic="endoscopy-gastroscopy" data-topic-group="endoscopy">위내시경</a>
-    <a href="/#endoscopy-colonoscopy" data-topic="endoscopy-colonoscopy" data-topic-group="endoscopy">대장내시경</a>
-    <a href="/#endoscopy-ercp" data-topic="endoscopy-ercp" data-topic-group="endoscopy">ERCP</a>
+    <a href="/endoscopy-gastroscopy" data-topic="endoscopy-gastroscopy" data-topic-group="endoscopy">위내시경</a>
+    <a href="/endoscopy-colonoscopy" data-topic="endoscopy-colonoscopy" data-topic-group="endoscopy">대장내시경</a>
+    <a href="/endoscopy-ercp" data-topic="endoscopy-ercp" data-topic-group="endoscopy">ERCP</a>
    </nav>
    <details id="topic-endoscopy-gastroscopy" hidden open>
     <summary>위내시경 검사 후 안내</summary>
@@ -1319,7 +1387,7 @@ main{width:100%;padding:0}
 <li>12F</li>
 <li>19A</li>
 <li>22F</li>
-<li>33F</li></ul></div><div class="serotype-group"><h4>프리베나20에만 · 10종</h4><ul><li>1</li>
+<li>33F</li></ul></div><div class="serotype-group"><h4>PCV20에만 · 10종</h4><ul><li>1</li>
 <li>4</li>
 <li>5</li>
 <li>6B</li>
@@ -1328,7 +1396,7 @@ main{width:100%;padding:0}
 <li>15B</li>
 <li>18C</li>
 <li>19F</li>
-<li>23F</li></ul></div><div class="serotype-group"><h4>캡박시브에만 · 11종</h4><ul><li>9N</li>
+<li>23F</li></ul></div><div class="serotype-group"><h4>PCV21에만 · 11종</h4><ul><li>9N</li>
 <li>15A</li>
 <li>15C</li>
 <li>16F</li>
@@ -1343,50 +1411,69 @@ main{width:100%;padding:0}
 <h4>국내 성인 다기관 연구 · 2019년 7월~2021년 6월</h4><p>만 19세 이상 침습성 감염 160건 중 혈청형 확인 116건. 11혈청군은 여러 혈청형을 묶어 보고하므로 백신 포함 여부를 따로 표시했습니다.</p><ul class="serotype-bars"><li><strong>3</strong><span class="serotype-track" aria-hidden="true"><span style="width:92%"></span></span><span>13.8% · 둘 다</span></li>
 <li><strong>19A</strong><span class="serotype-track" aria-hidden="true"><span style="width:63.33333333333333%"></span></span><span>9.5% · 둘 다</span></li>
 <li><strong>11혈청군</strong><span class="serotype-track" aria-hidden="true"><span style="width:46%"></span></span><span>6.9% · 세부 혈청형 확인 필요</span></li>
-<li><strong>23A</strong><span class="serotype-track" aria-hidden="true"><span style="width:46%"></span></span><span>6.9% · 캡박시브</span></li>
+<li><strong>23A</strong><span class="serotype-track" aria-hidden="true"><span style="width:46%"></span></span><span>6.9% · PCV21</span></li>
 <li><strong>10A</strong><span class="serotype-track" aria-hidden="true"><span style="width:28.666666666666668%"></span></span><span>4.3% · 둘 다</span></li>
-<li><strong>15B</strong><span class="serotype-track" aria-hidden="true"><span style="width:28.666666666666668%"></span></span><span>4.3% · 프리베나20 직접 포함</span></li></ul>
+<li><strong>15B</strong><span class="serotype-track" aria-hidden="true"><span style="width:28.666666666666668%"></span></span><span>4.3% · PCV20 직접 포함</span></li></ul>
 <p><a href="https://pubmed.ncbi.nlm.nih.gov/35282927/">2019~2021년 국내 성인 연구</a></p>
 <h4>국내 다기관 연구 · 2017~2019년</h4><p>소아와 성인을 포함한 16개 병원의 침습성 분리균 411건. 34형은 두 제품의 직접 포함 목록에 없습니다.</p><ul class="serotype-bars"><li><strong>3</strong><span class="serotype-track" aria-hidden="true"><span style="width:81.33333333333333%"></span></span><span>12.2% · 둘 다</span></li>
 <li><strong>10A</strong><span class="serotype-track" aria-hidden="true"><span style="width:63.33333333333333%"></span></span><span>9.5% · 둘 다</span></li>
 <li><strong>34</strong><span class="serotype-track" aria-hidden="true"><span style="width:48.666666666666664%"></span></span><span>7.3% · 두 제품에 없음</span></li>
 <li><strong>19A</strong><span class="serotype-track" aria-hidden="true"><span style="width:45.33333333333333%"></span></span><span>6.8% · 둘 다</span></li>
-<li><strong>23A</strong><span class="serotype-track" aria-hidden="true"><span style="width:42%"></span></span><span>6.3% · 캡박시브</span></li>
+<li><strong>23A</strong><span class="serotype-track" aria-hidden="true"><span style="width:42%"></span></span><span>6.3% · PCV21</span></li>
 <li><strong>22F</strong><span class="serotype-track" aria-hidden="true"><span style="width:40.666666666666664%"></span></span><span>6.1% · 둘 다</span></li>
-<li><strong>35B</strong><span class="serotype-track" aria-hidden="true"><span style="width:38.666666666666664%"></span></span><span>5.8% · 캡박시브</span></li>
+<li><strong>35B</strong><span class="serotype-track" aria-hidden="true"><span style="width:38.666666666666664%"></span></span><span>5.8% · PCV21</span></li>
 <li><strong>11A</strong><span class="serotype-track" aria-hidden="true"><span style="width:34%"></span></span><span>5.1% · 둘 다</span></li></ul>
 <p><a href="https://pubmed.ncbi.nlm.nih.gov/36045056/">2017~2019년 국내 다기관 연구</a></p><h3>내 접종 일정 확인하기</h3><p>대한감염학회는 65세 이상 및 위험요인이 있는 19~64세 성인에게 접종 이력에 따라 PCV20 1회, PCV21 1회 또는 PCV15와 PPSV23을 순서대로 접종하는 선택지를 제시합니다. 국가예방접종사업의 65세 이상 지원 백신은 PPSV23입니다. 접종 후 팔 통증, 피로, 근육통 등이 생길 수 있습니다.</p><p><a href="https://m.icjournal.org/search.php?code=0086IC&amp;id=10.3947%2Fic.2026.0063&amp;vmode=FULL&amp;where=aview">대한감염학회 성인 접종 지침</a> · <a href="https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=135&amp;menuLv=1">질병관리청 국가예방접종 안내</a></p></section></template>
-<template id="injection-media-wegovy">
+<template id="injection-media-semaglutide">
  <section class="injection-media">
-  <h3>주사기 모식도와 사용법 영상</h3>
+  <h3>세마글루티드 주사기 형태 모식도</h3>
   <figure class="gastric-shape-diagram"><figcaption><strong>주사기 형태 예시</strong></figcaption><ul><li><strong>용량 표시창이 있는 펜</strong><svg viewBox="0 0 200 76" aria-hidden="true"><rect x="28" y="24" width="140" height="28" rx="10" fill="#e4f0ed" stroke="#315b56" stroke-width="2"/><path d="M48 25V51 M155 25V51" stroke="#315b56" stroke-width="2"/><rect x="126" y="32" width="17" height="12" rx="2" fill="white" stroke="#315b56"/></svg></li></ul></figure>
   <p>받은 펜의 제품명과 용량은 처방전에서 확인하세요.</p>
-
-  <p><a href="https://www.novonordisk.co.kr/patient/how-to-use-injectables-for-obesity-products.html" target="_blank" rel="noopener noreferrer">노보 노디스크 공식 사용법 영상 보기</a></p>
+  <p>사용법은 처방받은 제품의 설명서와 의료진·약사의 사용 교육을 따르세요.</p>
  </section>
 </template>
-<template id="injection-media-mounjaro">
+<template id="injection-media-tirzepatide">
  <section class="injection-media">
-  <h3>주사기 모식도와 사용법 영상</h3>
+  <h3>터제파타이드 주사기 형태 모식도</h3>
   <figure class="gastric-shape-diagram"><figcaption><strong>주사기 형태 예시</strong></figcaption><ul><li><strong>1회용 자동주사기</strong><svg viewBox="0 0 200 76" aria-hidden="true"><rect x="28" y="24" width="140" height="28" rx="10" fill="#e4f0ed" stroke="#315b56" stroke-width="2"/><path d="M48 25V51 M155 25V51" stroke="#315b56" stroke-width="2"/><rect x="157" y="28" width="19" height="20" rx="5" fill="#49837a"/></svg></li></ul></figure>
-  <p>모식도와 영상은 1회용 프리필드펜에 해당합니다. 퀵펜이나 바이알을 받았다면 해당 제품의 설명서를 따르세요.</p>
-  <iframe class="glucose-video" src="https://delivery-p137454-e1438138.adobeaemcloud.com/adobe/assets/urn:aaid:aem:b5201b5f-d845-4bde-af6c-5a8cf8ab8fd3/play?assetname=kr-mounjaro-injection-guide-2-v1.mp4" title="마운자로 1회용 프리필드펜주 사용법 영상" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-  <p><a href="https://www.lilly.com/kr/medicines/current/video-mounjaro" target="_blank" rel="noopener noreferrer">한국릴리 영상 전체 보기</a></p>
+  <p>모식도는 1회용 펜 형태의 예시입니다. 다른 제형을 받았다면 해당 제품의 설명서를 따르세요.</p>
+  <p>사용법은 처방받은 제품의 설명서와 의료진·약사의 사용 교육을 따르세요.</p>
  </section>
 </template>
-<template id="injection-media-epe">
+<template id="injection-media-efpeglenatide">
  <section class="injection-media">
-  <h3>주사기 모식도와 사용법 영상</h3>
+  <h3>에페글레나타이드 주사기 형태 모식도</h3>
   <figure class="gastric-shape-diagram"><figcaption><strong>주사기 형태 예시</strong></figcaption><ul><li><strong>1회용 자동주사기</strong><svg viewBox="0 0 200 76" aria-hidden="true"><rect x="28" y="24" width="140" height="28" rx="10" fill="#e4f0ed" stroke="#315b56" stroke-width="2"/><path d="M48 25V51 M155 25V51" stroke="#315b56" stroke-width="2"/><rect x="157" y="28" width="19" height="20" rx="5" fill="#49837a"/></svg></li></ul></figure>
   <p>일회용 자동주사기입니다. 처음 사용하기 전에 의료진에게 사용 교육을 받으세요.</p>
-  <iframe class="glucose-video" src="https://media.hanmi.co.kr/hvp/player.php?ucc_=9afaad0a&amp;9afaad0a&amp;v=3" title="에페오토인젝터주 사용법 영상" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-  <p><a href="https://media.hanmi.co.kr/hvp/player.php?ucc_=9afaad0a&amp;9afaad0a&amp;v=3" target="_blank" rel="noopener noreferrer">한미약품 사용법 영상 열기</a></p>
  </section>
 </template>
-<footer class="shell site-footer"><span>백세내과의원</span><a href="/research" id="research-link">논문 요약</a></footer>
+<footer class="shell site-footer">
+ <p class="footer-disclaimer">이 사이트의 자료는 진료 후 다시 읽어보도록 만든 일반적인 건강 정보이며, 진료나 처방을 대신하지 않습니다. 약을 바꾸거나 끊기 전에는 진료팀과 상의하세요. 갑자기 숨이 차거나 가슴이 아프거나 의식이 흐려지면 119에 연락하세요.</p>
+ <address class="footer-clinic">
+  <strong>%%CLINIC_NAME%%</strong>
+  <span>%%ADDRESS%%</span>
+  <span>전화 <a href="tel:%%PHONE_DIGITS%%">%%PHONE%%</a></span>
+ </address>
+ <nav class="footer-links" aria-label="사이트 정보">
+  <a href="%%HOMEPAGE%%">병원 홈페이지</a>
+  <a href="/research" id="research-link">논문 요약</a>
+ </nav>
+ <p class="footer-privacy"><strong>개인정보 안내</strong> 이 사이트는 회원가입이나 개인정보 입력을 받지 않습니다. 글자 크기 설정만 이 기기의 브라우저에 저장됩니다.</p>
+</footer>
 <article id="print-material"></article>
 <script>
 const research = location.pathname === '/research';
+// Each topic has its own address (/hypertension-measure). Old /#topic links keep working.
+function routeFromLocation() {
+ if (research) return '';
+ const path = decodeURIComponent(location.pathname.slice(1)).replace(/\/+$/, '');
+ let route = path || location.hash.slice(1);
+ if (route === 'colonoscopy') route = 'endoscopy-colonoscopy';
+ return Object.hasOwn(legacyRoutes, route) ? legacyRoutes[route] : route;
+}
+function isKnownRoute(route) {
+ return productRoutes.has(route) || topics.has(route) || sections.has(route);
+}
 const sectionLinks = [...document.querySelectorAll('[data-section]')];
 const primaryLinks = [...document.querySelectorAll('.tabs a')];
 const dietTab = document.getElementById('diet-tab');
@@ -1409,224 +1496,154 @@ const topics = new Map(topicLinks.map(link => [link.dataset.topic, link.dataset.
 const vaccineProducts = {
  "shingles": [
   {
-   "id": "shingrix",
-   "name": "싱그릭스",
-   "desc": "싱그릭스주는 재조합 백신입니다. 50세 이상 성인과 질병·치료 때문에 대상포진 위험이 높은 18세 이상이 대상입니다. 보통 2~6개월 간격으로 2회 맞습니다. 접종 후 팔 통증, 피로, 근육통이 생길 수 있습니다. 면역억제 치료 중이면 접종 시점을 상의하세요.",
+   "id": "recombinant",
+   "name": "재조합 백신",
+   "desc": "재조합 대상포진 백신입니다. 50세 이상 성인과 질병·치료 때문에 대상포진 위험이 높은 18세 이상이 대상입니다. 보통 2~6개월 간격으로 2회 맞습니다. 접종 후 팔 통증, 피로, 근육통이 생길 수 있습니다. 면역억제 치료 중이면 접종 시점을 상의하세요.",
    "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202106382"
   },
   {
-   "id": "skyzoster",
-   "name": "스카이조스터",
-   "desc": "스카이조스터주는 약독화 생백신입니다. 50세 이상 성인의 대상포진 예방에 1회 사용합니다. 임신 중이거나 면역결핍 또는 면역억제 치료 중이면 접종하지 않으므로, 현재 복용약과 치료를 미리 알리세요.",
+   "id": "live",
+   "name": "약독화 생백신",
+   "desc": "약독화 생백신입니다. 50세 이상 성인의 대상포진 예방에 1회 사용합니다. 임신 중이거나 면역결핍 또는 면역억제 치료 중이면 접종하지 않으므로, 현재 복용약과 치료를 미리 알리세요.\n\n예전 접종 기록에는 지금은 국내 공급이 중단된 생백신이 적혀 있을 수 있습니다. 기록이 있으면 접종 날짜를 확인해 다음 접종이 필요한지 상담하세요.",
    "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=201707343"
-  },
-  {
-   "id": "zostavax",
-   "name": "조스타박스",
-   "desc": "국내 공급이 중단된 제품으로, 예전 접종 기록에서 볼 수 있습니다. 50세 이상 성인의 대상포진 예방에 1회 사용했던 약독화 생백신입니다. 기록에 이 이름이 있으면 접종 날짜를 확인해 다음 접종이 필요한지 상담하세요.",
-   "url": "https://kind.krx.co.kr/external/2026/03/12/002250/20260312005092/11011.htm"
   }
  ],
  "pneumococcal": [
   {
-   "id": "prevenar13",
-   "name": "프리베나13",
-   "desc": "13종의 폐렴구균을 대상으로 하는 단백결합 백신(PCV13)입니다. 이전에 이 제품을 맞았다면 제품명과 날짜를 알려주세요. 추가접종 여부와 간격은 연령, 기저질환, 이전 백신에 따라 달라집니다.",
+   "id": "pcv13",
+   "name": "13가 단백결합 백신 (PCV13)",
+   "desc": "13종의 폐렴구균을 대상으로 하는 단백결합 백신(PCV13)입니다. 이전에 맞았다면 접종 기록과 날짜를 알려주세요. 추가접종 여부와 간격은 연령, 기저질환, 이전 백신에 따라 달라집니다.",
    "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
   },
   {
-   "id": "vaxneuvance",
-   "name": "박스뉴반스",
+   "id": "pcv15",
+   "name": "15가 단백결합 백신 (PCV15)",
    "desc": "15종의 폐렴구균을 대상으로 하는 단백결합 백신(PCV15)입니다. 소아 또는 성인에서 사용할 수 있으며, 필요한 횟수와 다른 백신을 추가할지는 접종 이력과 위험도에 따라 결정합니다.",
    "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
   },
   {
-   "id": "prevenar20",
-   "name": "프리베나20",
-   "desc": "프리베나20은 폐렴구균의 혈청형 20종을 포함하는 단백결합 백신(PCV20)입니다. 국내 허가상 생후 6주부터 사용할 수 있으며, 성인은 보통 1회 접종합니다. 소아 일정은 나이와 앞서 맞은 백신에 따라 달라집니다.\n\n해당 혈청형으로 인한 폐렴과 침습성 감염(균혈증, 수막염 등)을 예방하는 데 사용합니다. 소아 허가에는 급성 중이염 예방도 포함됩니다. 아래 그림에서 두 제품이 함께 포함하는 혈청형과 각 제품에만 들어 있는 혈청형을 확인할 수 있습니다.\n\n프리베나13에서 무엇이 추가됐나요?\n프리베나20은 프리베나13(PCV13)에 들어 있는 13종을 모두 포함하고, 여기에 7종을 더한 백신입니다.\n• 기존 13종 · 1, 3, 4, 5, 6A, 6B, 7F, 9V, 14, 18C, 19A, 19F, 23F\n• 새로 추가된 7종 · 8, 10A, 11A, 12F, 15B, 22F, 33F\n\n왜 20가 백신이 개발됐나요?\n프리베나13이 도입된 뒤 백신에 들어 있는 혈청형이 일으키는 감염은 줄었습니다. 하지만 13가 백신에 들어 있지 않은 혈청형도 폐렴이나 침습성 감염을 계속 일으켰습니다. 프리베나20은 이런 감염 중 더 많은 부분을 예방할 수 있도록 단백결합 백신이 대상으로 삼는 혈청형을 넓힌 제품입니다.\n\n국내에서도 추가된 혈청형이 확인됐나요?\n2017~2019년 국내 16개 병원의 침습성 감염 분리균 411건에서, 프리베나20에 추가된 혈청형 중 10A형은 9.5%, 22F형은 6.1%, 11A형은 5.1%였습니다. 아래 막대그래프에서 전체 결과를 볼 수 있습니다.\nhttps://pubmed.ncbi.nlm.nih.gov/36045056/\n\n프리베나13을 이미 맞았다면\n프리베나20이 필요한지와 접종 간격은 나이, 기저질환, 프리베나13·23가 백신 등 이전 접종 기록에 따라 달라집니다. 접종 기록을 가지고 의료진과 상의하세요.\n\n프리베나13과 프리베나20의 구성 비교 자료\nhttps://www.cdc.gov/mmwr/volumes/71/wr/mm7104a1.htm",
+   "id": "pcv20",
+   "name": "20가 단백결합 백신 (PCV20)",
+   "desc": "20가 단백결합 백신은 폐렴구균의 혈청형 20종을 포함하는 단백결합 백신(PCV20)입니다. 국내 허가상 생후 6주부터 사용할 수 있으며, 성인은 보통 1회 접종합니다. 소아 일정은 나이와 앞서 맞은 백신에 따라 달라집니다.\n\n해당 혈청형으로 인한 폐렴과 침습성 감염(균혈증, 수막염 등)을 예방하는 데 사용합니다. 소아 허가에는 급성 중이염 예방도 포함됩니다. 아래 그림에서 두 백신이 함께 포함하는 혈청형과 각 백신에만 들어 있는 혈청형을 확인할 수 있습니다.\n\n13가 백신에서 무엇이 추가됐나요?\n20가 백신(PCV20)은 13가 백신(PCV13)에 들어 있는 13종을 모두 포함하고, 여기에 7종을 더한 백신입니다.\n• 기존 13종 · 1, 3, 4, 5, 6A, 6B, 7F, 9V, 14, 18C, 19A, 19F, 23F\n• 새로 추가된 7종 · 8, 10A, 11A, 12F, 15B, 22F, 33F\n\n왜 20가 백신이 개발됐나요?\n13가 백신이 도입된 뒤 백신에 들어 있는 혈청형이 일으키는 감염은 줄었습니다. 하지만 13가 백신에 들어 있지 않은 혈청형도 폐렴이나 침습성 감염을 계속 일으켰습니다. 20가 백신은 이런 감염 중 더 많은 부분을 예방할 수 있도록 단백결합 백신이 대상으로 삼는 혈청형을 넓힌 백신입니다.\n\n국내에서도 추가된 혈청형이 확인됐나요?\n2017~2019년 국내 16개 병원의 침습성 감염 분리균 411건에서, 20가 백신에 추가된 혈청형 중 10A형은 9.5%, 22F형은 6.1%, 11A형은 5.1%였습니다. 아래 막대그래프에서 전체 결과를 볼 수 있습니다.\nhttps://pubmed.ncbi.nlm.nih.gov/36045056/\n\n13가 백신을 이미 맞았다면\n20가 백신이 필요한지와 접종 간격은 나이, 기저질환, 13가·23가 백신 등 이전 접종 기록에 따라 달라집니다. 접종 기록을 가지고 의료진과 상의하세요.\n\n13가와 20가 백신의 구성 비교 자료\nhttps://www.cdc.gov/mmwr/volumes/71/wr/mm7104a1.htm",
    "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202402578"
   },
   {
-   "id": "capvaxive",
-   "name": "캡박시브",
-   "desc": "캡박시브는 만 18세 이상 성인용 폐렴구균 단백결합 백신(PCV21)으로 보통 1회 접종합니다. 해당 혈청형으로 인한 폐렴과 침습성 감염(균혈증, 수막염 등)을 예방하는 데 사용합니다.\n\n15B는 백신에 직접 들어 있는 성분이 아닙니다. 대한감염학회는 15C에 대한 교차면역을 근거로 침습성 감염 예방 범위에 15B를 포함해 설명합니다. 비침습성 폐렴에서 평가하는 범위는 직접 포함된 21개 혈청형입니다.",
+   "id": "pcv21",
+   "name": "21가 단백결합 백신 (PCV21)",
+   "desc": "21가 단백결합 백신(PCV21)은 만 18세 이상 성인용 폐렴구균 백신으로 보통 1회 접종합니다. 해당 혈청형으로 인한 폐렴과 침습성 감염(균혈증, 수막염 등)을 예방하는 데 사용합니다.\n\n15B는 백신에 직접 들어 있는 성분이 아닙니다. 대한감염학회는 15C에 대한 교차면역을 근거로 침습성 감염 예방 범위에 15B를 포함해 설명합니다. 비침습성 폐렴에서 평가하는 범위는 직접 포함된 21개 혈청형입니다.",
    "url": "https://nedrug.mfds.go.kr/pbp/cmn/pdfDownload/202502247/UD"
   },
   {
-   "id": "pneumovax23",
-   "name": "프로디악스-23",
-   "desc": "23종을 대상으로 하는 다당 백신(PPSV23)입니다. 65세 이상 국가예방접종 지원에 쓰이는 제품입니다. 65세 전에 맞았거나 다른 폐렴구균 백신을 맞았다면 추가접종 전에 날짜와 제품명을 확인하세요.",
+   "id": "ppsv23",
+   "name": "23가 다당 백신 (PPSV23)",
+   "desc": "23종을 대상으로 하는 다당 백신(PPSV23)입니다. 65세 이상 국가예방접종 지원에 쓰이는 백신입니다. 65세 전에 맞았거나 다른 폐렴구균 백신을 맞았다면 추가접종 전에 접종 기록과 날짜를 확인하세요.",
    "url": "https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=135&menuLv=1"
   }
  ],
  "tetanus": [
   {
-   "id": "adacel",
-   "name": "아다셀",
-   "desc": "아다셀은 파상풍·디프테리아·백일해를 한 번에 예방하는 Tdap 백신입니다. Td는 파상풍과 디프테리아 성분을 포함하며, Tdap에는 백일해 성분도 들어 있습니다.\n\n누가 언제 맞나요?\n아다셀의 국내 허가에는 소아 기초접종을 완료한 만 10~64세의 추가접종이 포함됩니다. 국내 표준 일정은 11~12세 Tdap 추가접종과 이후 매 10년 Td 또는 Tdap 추가접종입니다. 접종 기록이 없거나 만 65세 이상이면 의료진과 기초접종 여부 및 적합한 제품을 확인하세요. 생후 12개월 미만 아기를 돌보는 가족과 돌봄 종사자도 이전 Tdap 기록을 확인하세요.\n\n임신 중 접종\n매 임신 27~36주에 Tdap 접종을 권장합니다. 아다셀프리필드시린지는 국내 허가에 임신 3기 접종을 통한 영아 초기 백일해 예방이 포함됩니다. 임신 중 생긴 항체가 태반을 통해 아기에게 전달되어 첫 예방접종 전 보호에 도움이 됩니다.\n\n깊게 찔렸거나 흙이 묻은 상처가 생기면\n상처를 씻고 가능한 한 빨리 진료받으세요. 기초접종을 완료한 경우라도 마지막 파상풍 접종이 5년 이상 전이면 깊거나 오염된 상처에 추가접종이 필요할 수 있습니다. 깨끗하고 작은 상처는 보통 10년을 기준으로 봅니다. 기초접종이 불완전하거나 기록이 없으면 백신과 파상풍 면역글로불린이 필요한지 의료진이 판단합니다.\n\n접종 전후 확인할 점\n이전 접종 후 심한 알레르기 반응이 있었거나 백일해 백신 접종 뒤 7일 이내에 원인을 알 수 없는 뇌병증이 있었다면 접종 전에 알리세요. 접종 후 팔 통증, 붓기, 두통, 피로, 미열이 생길 수 있습니다. 호흡이 어렵거나 얼굴·목이 붓는 심한 증상이 생기면 즉시 119에 연락하세요.\n\n질병관리청 임신 중 예방접종\nhttps://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6953\nCDC 상처의 파상풍 예방 지침\nhttps://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html",
+   "id": "tdap",
+   "name": "Tdap (청소년·성인)",
+   "desc": "Tdap 백신은 파상풍·디프테리아·백일해를 한 번에 예방합니다. Td는 파상풍과 디프테리아 성분을 포함하며, Tdap에는 백일해 성분도 들어 있습니다.\n\n누가 언제 맞나요?\n허가 연령은 제품마다 다르며, 보통 소아 기초접종을 완료한 10세 이후의 추가접종에 씁니다. 국내 표준 일정은 11~12세 Tdap 추가접종과 이후 매 10년 Td 또는 Tdap 추가접종입니다. 접종 기록이 없거나 만 65세 이상이면 의료진과 기초접종 여부 및 적합한 제품을 확인하세요. 생후 12개월 미만 아기를 돌보는 가족과 돌봄 종사자도 이전 Tdap 기록을 확인하세요.\n\n임신 중 접종\n매 임신 27~36주에 Tdap 접종을 권장합니다. 일부 Tdap 제품은 국내 허가에 임신 3기 접종을 통한 영아 초기 백일해 예방이 포함됩니다. 접종 시기와 제품은 산부인과에서 확인하세요. 임신 중 생긴 항체가 태반을 통해 아기에게 전달되어 첫 예방접종 전 보호에 도움이 됩니다.\n\n깊게 찔렸거나 흙이 묻은 상처가 생기면\n상처를 씻고 가능한 한 빨리 진료받으세요. 기초접종을 완료한 경우라도 마지막 파상풍 접종이 5년 이상 전이면 깊거나 오염된 상처에 추가접종이 필요할 수 있습니다. 깨끗하고 작은 상처는 보통 10년을 기준으로 봅니다. 기초접종이 불완전하거나 기록이 없으면 백신과 파상풍 면역글로불린이 필요한지 의료진이 판단합니다.\n\n접종 전후 확인할 점\n이전 접종 후 심한 알레르기 반응이 있었거나 백일해 백신 접종 뒤 7일 이내에 원인을 알 수 없는 뇌병증이 있었다면 접종 전에 알리세요. 접종 후 팔 통증, 붓기, 두통, 피로, 미열이 생길 수 있습니다. 호흡이 어렵거나 얼굴·목이 붓는 심한 증상이 생기면 즉시 119에 연락하세요.\n\n질병관리청 임신 중 예방접종\nhttps://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6953\nCDC 상처의 파상풍 예방 지침\nhttps://www.cdc.gov/tetanus/hcp/clinical-guidance/index.html",
    "url": "https://www.health.kr/drug/2009090300007"
   },
   {
-   "id": "boostrix",
-   "name": "부스트릭스",
-   "desc": "파상풍·디프테리아·백일해를 함께 예방하는 Tdap 백신입니다. 국내 제품명은 부스트릭스프리필드시린지입니다. 임신 중 접종을 고려할 때는 산부인과에서 시기를 확인하세요.",
+   "id": "td",
+   "name": "Td (파상풍·디프테리아)",
+   "desc": "파상풍과 디프테리아를 예방하는 Td 백신입니다. 백일해 예방 성분은 들어 있지 않습니다. 정기 추가접종 또는 상처 진료 때 접종 이력을 확인합니다. 이전에 Td 또는 Tdap을 맞은 날짜를 가져오세요.",
    "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
   },
   {
-   "id": "dt-booster",
-   "name": "디티부스터",
-   "desc": "디티부스터주는 파상풍과 디프테리아를 예방하는 Td 백신입니다. 백일해 예방 성분은 들어 있지 않습니다. 정기 추가접종 또는 상처 진료 때 접종 이력을 확인합니다.",
-   "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
-  },
-  {
-   "id": "gc-td",
-   "name": "녹십자 티디백신",
-   "desc": "국내 제품명은 녹십자 티디백신프리필드시린지입니다. 파상풍·디프테리아 예방용 Td 백신입니다. 이전에 Td 또는 Tdap을 맞은 날짜를 가져오세요.",
-   "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
-  },
-  {
-   "id": "boryung-dtap",
-   "name": "보령디티에이피",
+   "id": "dtap",
+   "name": "DTaP (어린이)",
    "desc": "파상풍·디프테리아·백일해를 예방하는 소아용 DTaP 백신입니다. 어린이 기초·추가접종에 쓰이는 혼합백신입니다. 접종 가능한 나이와 횟수는 어린이 예방접종 일정과 이전 접종 기록에 따라 확인합니다.",
    "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
   },
   {
-   "id": "tetraxim",
-   "name": "테트락심",
-   "desc": "DTaP에 폴리오 예방 성분을 더한 4가 혼합백신입니다. 어린이 기초·추가접종에 쓰이는 혼합백신입니다. 접종 가능한 나이와 횟수는 어린이 예방접종 일정과 이전 접종 기록에 따라 확인합니다.",
+   "id": "dtap-ipv",
+   "name": "DTaP-IPV 4가 혼합백신",
+   "desc": "DTaP에 폴리오 예방 성분을 더한 4가 혼합백신입니다. 어린이 기초·추가접종에 쓰입니다. 접종 가능한 나이와 횟수는 어린이 예방접종 일정과 이전 접종 기록에 따라 확인합니다.",
    "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
   },
   {
-   "id": "infanrix-ipv",
-   "name": "인판릭스IPV",
-   "desc": "DTaP와 폴리오를 함께 예방하는 4가 혼합백신입니다. 어린이 기초·추가접종에 쓰이는 혼합백신입니다. 접종 가능한 나이와 횟수는 어린이 예방접종 일정과 이전 접종 기록에 따라 확인합니다.",
+   "id": "dtap-ipv-hib",
+   "name": "DTaP-IPV/Hib 5가 혼합백신",
+   "desc": "DTaP·폴리오·b형 헤모필루스 인플루엔자(Hib)를 포함하는 5가 혼합백신입니다. 어린이 기초·추가접종에 쓰입니다. 접종 가능한 나이와 횟수는 어린이 예방접종 일정과 이전 접종 기록에 따라 확인합니다.",
    "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
   },
   {
-   "id": "pentaxim",
-   "name": "펜탁심",
-   "desc": "DTaP·폴리오·b형 헤모필루스 인플루엔자(Hib)를 포함하는 5가 혼합백신입니다. 어린이 기초·추가접종에 쓰이는 혼합백신입니다. 접종 가능한 나이와 횟수는 어린이 예방접종 일정과 이전 접종 기록에 따라 확인합니다.",
-   "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
-  },
-  {
-   "id": "infanrix-ipv-hib",
-   "name": "인판릭스IPV힙",
-   "desc": "제품명은 인판릭스아이피브이힙주입니다. DTaP·폴리오·Hib를 포함하는 5가 혼합백신입니다. 어린이 기초·추가접종에 쓰이는 혼합백신입니다. 접종 가능한 나이와 횟수는 어린이 예방접종 일정과 이전 접종 기록에 따라 확인합니다.",
-   "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
-  },
-  {
-   "id": "hexaxim",
-   "name": "헥사심",
+   "id": "hexavalent",
+   "name": "6가 혼합백신",
    "desc": "DTaP·폴리오·Hib·B형간염을 포함한 영아용 6가 혼합백신입니다. 출생 시 B형간염 접종 기록과 이후 접종 일정을 함께 확인합니다.",
    "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
   }
  ],
  "hepatitis-b": [
   {
-   "id": "euvax-b",
-   "name": "유박스비",
-   "desc": "유박스비주와 유박스비프리필드주는 B형간염을 예방하는 재조합 백신입니다. 기본 일정은 첫 접종일, 1개월 뒤, 6개월 뒤로 총 3회입니다.\n\n누가 접종 후 항체검사를 하나요?\n건강한 일반 성인은 기본접종을 마치면 보통 항체검사를 하지 않습니다. 혈액에 노출될 수 있는 의료종사자, 혈액투석 환자, 일부 면역저하자, B형간염 감염자의 성 파트너 등은 접종 후 면역 확인이 중요합니다. 의료진과 상의해 보통 마지막 접종 1~2개월 뒤 B형간염 표면항체(anti-HBs)를 정량검사합니다. 10 mIU/mL 이상이면 보호 수준에 도달한 것으로 봅니다.\n\n항체가 낮을 때는 어떻게 하나요?\n① 3회 접종을 마쳤지만 보호 항체가 확인된 적 없는 의료종사자가 10 mIU/mL 미만이면, 1회 더 맞고 1~2개월 뒤 다시 검사할 수 있습니다. 10 이상이면 여기서 끝냅니다.\n② 여전히 10 미만이면 2회를 더 맞아 총 6회를 완료하고, 마지막 접종 1~2개월 뒤 다시 검사합니다. 상황에 따라 의료진이 두 번째 3회 접종을 완료한 뒤 한 번에 검사하기도 합니다.\n③ 두 차례의 접종 과정(총 6회) 뒤에도 10 미만이면 표준 성인 일정에서는 일반적으로 7차부터 반복 접종하지 않습니다. 의료진이 표면항원(HBsAg)과 핵심항체(anti-HBc) 등을 확인해 감염 여부와 백신 무반응 여부를 판단합니다.\n\n예전에 항체가 충분했다면\n면역이 정상이고 기본접종 뒤 10 이상을 확인한 기록이 있다면, 수년 뒤 수치가 낮아져도 보통 다시 접종하지 않습니다. 혈액투석 환자나 면역저하자, B형간염 산모에게서 태어난 아기는 검사와 재접종 기준이 따로 적용됩니다.\n\n혈액 노출은 바로 진료받으세요\n바늘에 찔렸거나 다른 사람의 혈액이 눈·입·상처에 닿았다면 다음 항체검사를 기다리지 말고 즉시 의료기관에 연락하세요. 접종 이력과 노출 상황에 따라 B형간염 면역글로불린(HBIG)이 필요할 수 있습니다.\n\n질병관리청 2026년 바이러스 간염 관리지침\nhttps://www.kdca.go.kr/bbs/kdca/55/307089/download.do#page=106\nCDC 의료종사자 항체 확인 및 노출 대응\nhttps://www.cdc.gov/hepatitis-b/hcp/infection-control/",
+   "id": "recombinant",
+   "name": "B형간염 단독 백신",
+   "desc": "B형간염을 예방하는 재조합 단독 백신입니다. 바이알과 프리필드시린지 제형이 있습니다. 기본 일정은 첫 접종일, 1개월 뒤, 6개월 뒤로 총 3회입니다.\n\n누가 접종 후 항체검사를 하나요?\n건강한 일반 성인은 기본접종을 마치면 보통 항체검사를 하지 않습니다. 혈액에 노출될 수 있는 의료종사자, 혈액투석 환자, 일부 면역저하자, B형간염 감염자의 성 파트너 등은 접종 후 면역 확인이 중요합니다. 의료진과 상의해 보통 마지막 접종 1~2개월 뒤 B형간염 표면항체(anti-HBs)를 정량검사합니다. 10 mIU/mL 이상이면 보호 수준에 도달한 것으로 봅니다.\n\n항체가 낮을 때는 어떻게 하나요?\n① 3회 접종을 마쳤지만 보호 항체가 확인된 적 없는 의료종사자가 10 mIU/mL 미만이면, 1회 더 맞고 1~2개월 뒤 다시 검사할 수 있습니다. 10 이상이면 여기서 끝냅니다.\n② 여전히 10 미만이면 2회를 더 맞아 총 6회를 완료하고, 마지막 접종 1~2개월 뒤 다시 검사합니다. 상황에 따라 의료진이 두 번째 3회 접종을 완료한 뒤 한 번에 검사하기도 합니다.\n③ 두 차례의 접종 과정(총 6회) 뒤에도 10 미만이면 표준 성인 일정에서는 일반적으로 7차부터 반복 접종하지 않습니다. 의료진이 표면항원(HBsAg)과 핵심항체(anti-HBc) 등을 확인해 감염 여부와 백신 무반응 여부를 판단합니다.\n\n예전에 항체가 충분했다면\n면역이 정상이고 기본접종 뒤 10 이상을 확인한 기록이 있다면, 수년 뒤 수치가 낮아져도 보통 다시 접종하지 않습니다. 혈액투석 환자나 면역저하자, B형간염 산모에게서 태어난 아기는 검사와 재접종 기준이 따로 적용됩니다.\n\n혈액 노출은 바로 진료받으세요\n바늘에 찔렸거나 다른 사람의 혈액이 눈·입·상처에 닿았다면 다음 항체검사를 기다리지 말고 즉시 의료기관에 연락하세요. 접종 이력과 노출 상황에 따라 B형간염 면역글로불린(HBIG)이 필요할 수 있습니다.\n\n질병관리청 2026년 바이러스 간염 관리지침\nhttps://www.kdca.go.kr/bbs/kdca/55/307089/download.do#page=106\nCDC 의료종사자 항체 확인 및 노출 대응\nhttps://www.cdc.gov/hepatitis-b/hcp/infection-control/",
    "url": "https://health.kr/drug/A11A3324A0202"
   },
   {
-   "id": "hepammune",
-   "name": "헤파뮨",
-   "desc": "헤파뮨주와 헤파뮨프리필드시린지가 있습니다. B형간염 예방용 재조합 단독 백신입니다. 항원·항체 검사 결과와 접종 기록이 있으면 가져오세요.",
-   "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
-  },
-  {
-   "id": "hexaxim",
-   "name": "헥사심",
-   "desc": "헥사심프리필드시린지주는 B형간염을 포함한 영아용 6가 혼합백신입니다. 출생 시 B형간염 단독 접종 후 이 제품을 생후 2·4·6개월에 쓰는 일정이 있습니다. B형간염 감염 산모에게서 태어난 아기는 별도의 단독 백신 일정과 면역글로불린이 필요합니다.",
+   "id": "hexavalent",
+   "name": "6가 혼합백신 (영아)",
+   "desc": "B형간염을 포함한 영아용 6가 혼합백신입니다. 출생 시 B형간염 단독 접종 후 이 혼합백신을 생후 2·4·6개월에 쓰는 일정이 있습니다. B형간염 감염 산모에게서 태어난 아기는 별도의 단독 백신 일정과 면역글로불린이 필요합니다.",
    "url": "https://nip.kdca.go.kr/irhp/infm/goVcntInfo.do?menuCd=133&menuLv=1"
   }
  ],
  "hepatitis-a": [
   {
-   "id": "havrix",
-   "name": "하브릭스",
-   "desc": "불활성화 A형간염 백신입니다. 소아용과 성인용 제형이 있으며, 질병관리청 지침의 두 번째 접종 간격은 처음부터 6~12개월입니다.",
-   "url": "https://www.kdca.go.kr/bbs/kdca/55/307089/download.do#page=69"
-  },
-  {
-   "id": "vaqta",
-   "name": "박타",
-   "desc": "불활성화 A형간염 백신입니다. 소아용과 성인용 제형이 있으며, 지침의 두 번째 접종 간격은 처음부터 6~18개월입니다.",
-   "url": "https://www.kdca.go.kr/bbs/kdca/55/307089/download.do#page=69"
-  },
-  {
-   "id": "avaxim",
-   "name": "아박심",
-   "desc": "불활성화 A형간염 백신입니다. 지침에서 두 번째 접종 간격은 소아용 6~36개월, 성인용 6~12개월입니다. 접종 나이와 제형을 확인하세요.",
-   "url": "https://www.kdca.go.kr/bbs/kdca/55/307089/download.do#page=69"
-  },
-  {
-   "id": "boryung-hepa",
-   "name": "보령 A형간염 백신",
-   "desc": "불활성화 A형간염 백신입니다. 질병관리청 지침의 두 번째 접종 간격은 처음부터 6~12개월입니다. 소아용과 성인용의 허가 연령과 현재 공급 여부를 확인하세요.",
+   "id": "inactivated",
+   "name": "불활성화 A형간염 백신",
+   "desc": "불활성화 A형간염 백신입니다. 소아용과 성인용 제형이 있고, 보통 2회 접종합니다.\n\n두 번째 접종 간격\n질병관리청 지침에서 제품에 따라 첫 접종 후 6~12개월, 6~18개월, 소아용 일부는 6~36개월입니다. 처음 맞은 백신의 접종 기록을 가져오시면 간격을 확인해 드립니다. 현재 공급 여부는 접종기관에 확인하세요.",
    "url": "https://www.kdca.go.kr/bbs/kdca/55/307089/download.do#page=69"
   }
  ],
  "rsv": [
   {
-   "id": "arexvy",
-   "name": "아렉스비",
-   "desc": "아렉스비는 어떤 백신인가요?\n아렉스비는 성인에서 RSV(호흡기세포융합바이러스)가 일으키는 폐렴 등 하기도 질환을 예방하는 재조합 백신입니다. 국내 허가 대상은 60세 이상 성인과 RSV 하기도 질환 위험이 높은 18~59세 성인입니다. 팔에 근육주사로 1회 접종합니다. 이미 접종했다면 매년 반복하기 전에 접종 기록을 의료진에게 보여주세요. 영유아나 임신 중 영아 보호를 위한 예방 방법은 별도로 상담하세요.\n\nRSV는 얼마나 위험한가요?\n많은 사람은 콧물·기침 등 감기처럼 앓고 회복합니다. 하지만 어린 영아, 고령층, 만성 심장·폐질환이 있거나 면역이 약한 사람은 세기관지염이나 폐렴, 호흡곤란으로 입원할 수 있습니다. 성인에서는 천식·만성폐쇄성폐질환이나 심부전이 악화될 수 있습니다. 숨쉬기 힘들거나 입술이 파래지거나, 아기가 숨을 멈추는 증상이 보이면 즉시 응급진료를 받으세요.\n\n국내에서는 얼마나 유행하나요?\n국내에서는 주로 가을부터 겨울 사이에 늘고, 해마다 유행 시기와 크기가 달라집니다. 질병관리청이 2026년 12월 1일 발표한 병원급 223곳 표본감시에서 주간 RSV 입원 신고는 44주 92명 → 45주 106명 → 46주 170명 → 47주 214명이었습니다. 이 4주 동안 신고된 582명 중 0~6세는 506명(86.9%), 65세 이상은 46명(7.9%)이었습니다. 표본 의료기관에 신고된 입원 수치입니다.\nhttps://kdca.go.kr/bbs/kdca/42/311146/download.do\n이어 48주(11월 22~28일)에는 병원급 표본감시에서 바이러스성 급성호흡기감염증 입원 신고의 11.4%가 RSV였습니다.\nhttps://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261203163904112&q_bbsSn=1010&q_clsfNo=2\n\n접종으로 어떤 효과를 기대할 수 있나요?\n60세 이상을 대상으로 한 임상시험의 첫 유행철에 RSV 하기도 질환은 접종군 12,466명 중 7명, 위약군 12,494명 중 40명에서 발생했습니다. 연구에서 계산한 상대 예방효과는 82.6%였습니다. 18~59세 고위험군의 허가 근거는 60세 이상에서 확인된 항체 반응과의 비교입니다.\nhttps://www.ema.europa.eu/en/documents/product-information/arexvy-epar-product-information_en.pdf\n\n접종 전에 무엇을 확인하나요?\n접종 부위 통증, 피로, 근육통, 두통이 흔합니다. 이전에 백신 성분에 심한 알레르기 반응이 있었다면 접종 전에 알리세요. 미국 FDA의 65세 이상 관찰자료에서는 접종 후 42일 동안 길랭–바레 증후군이 접종 100만 건당 약 7건 더 발생한 것으로 추정됐습니다. 접종 후 새로 다리나 팔의 힘이 빠지는 증상이 빠르게 진행하면 즉시 진료받으세요.\nhttps://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/fda-requires-guillain-barre-syndrome-gbs-warning-prescribing-information-rsv-vaccines-abrysvo-and\n\n손을 자주 씻고 기침이 날 때는 옷소매로 가리세요. 호흡기 증상이 있는 동안에는 아기나 고령층과의 가까운 접촉을 줄이세요.\nhttps://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6958",
+   "id": "adult-vaccine",
+   "name": "성인용 RSV 백신",
+   "desc": "어떤 백신인가요?\n성인에서 RSV(호흡기세포융합바이러스)가 일으키는 폐렴 등 하기도 질환을 예방하는 백신입니다. 재조합 단백 백신과 mRNA 백신이 있으며, 국내 허가 대상은 제품에 따라 60세 이상 성인과 RSV 하기도 질환 위험이 높은 18~59세 성인 등입니다. 팔에 근육주사로 1회 접종합니다. 이미 접종했다면 매년 반복하기 전에 접종 기록을 의료진에게 보여주세요. 영유아나 임신 중 영아 보호를 위한 예방 방법은 별도로 상담하세요.\n\nRSV는 얼마나 위험한가요?\n많은 사람은 콧물·기침 등 감기처럼 앓고 회복합니다. 하지만 어린 영아, 고령층, 만성 심장·폐질환이 있거나 면역이 약한 사람은 세기관지염이나 폐렴, 호흡곤란으로 입원할 수 있습니다. 성인에서는 천식·만성폐쇄성폐질환이나 심부전이 악화될 수 있습니다. 숨쉬기 힘들거나 입술이 파래지거나, 아기가 숨을 멈추는 증상이 보이면 즉시 응급진료를 받으세요.\n\n국내에서는 얼마나 유행하나요?\n국내에서는 주로 가을부터 겨울 사이에 늘고, 해마다 유행 시기와 크기가 달라집니다. 질병관리청이 2026년 12월 1일 발표한 병원급 223곳 표본감시에서 주간 RSV 입원 신고는 44주 92명 → 45주 106명 → 46주 170명 → 47주 214명이었습니다. 이 4주 동안 신고된 582명 중 0~6세는 506명(86.9%), 65세 이상은 46명(7.9%)이었습니다. 표본 의료기관에 신고된 입원 수치입니다.\nhttps://kdca.go.kr/bbs/kdca/42/311146/download.do\n이어 48주(11월 22~28일)에는 병원급 표본감시에서 바이러스성 급성호흡기감염증 입원 신고의 11.4%가 RSV였습니다.\nhttps://dportal.kdca.go.kr/pot/bbs/BD_selectBbs.do?q_bbsDocNo=20261203163904112&q_bbsSn=1010&q_clsfNo=2\n\n접종으로 어떤 효과를 기대할 수 있나요?\n재조합 단백 백신의 60세 이상 대상 임상시험 첫 유행철에는 RSV 하기도 질환은 접종군 12,466명 중 7명, 위약군 12,494명 중 40명에서 발생했습니다. 연구에서 계산한 상대 예방효과는 82.6%였습니다. 18~59세 고위험군의 허가 근거는 60세 이상에서 확인된 항체 반응과의 비교입니다.\nhttps://www.ema.europa.eu/en/documents/product-information/arexvy-epar-product-information_en.pdf\n\n접종 전에 무엇을 확인하나요?\n접종 부위 통증, 피로, 근육통, 두통이 흔합니다. 이전에 백신 성분에 심한 알레르기 반응이 있었다면 접종 전에 알리세요. 미국 FDA의 65세 이상 관찰자료에서는 접종 후 42일 동안 길랭–바레 증후군이 접종 100만 건당 약 7건 더 발생한 것으로 추정됐습니다. 접종 후 새로 다리나 팔의 힘이 빠지는 증상이 빠르게 진행하면 즉시 진료받으세요.\nhttps://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/fda-requires-guillain-barre-syndrome-gbs-warning-prescribing-information-rsv-vaccines-abrysvo-and\n\n손을 자주 씻고 기침이 날 때는 옷소매로 가리세요. 호흡기 증상이 있는 동안에는 아기나 고령층과의 가까운 접촉을 줄이세요.\nhttps://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6958",
    "url": "https://www.health.kr/drug/2024122600001"
   },
   {
-   "id": "mresvia",
-   "name": "엠레스비아",
-   "desc": "성인의 RSV 하기도 질환을 예방하는 mRNA 백신입니다. 60세 이상과 RSV 하기도 질환 위험이 높은 일부 18세 이상 성인이 대상입니다. 진료 때 질환과 이전 접종력을 알리세요.",
-   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6958"
-  },
-  {
-   "id": "abrysvo",
-   "name": "아브리스보",
-   "desc": "성인용 적응증과 임신부 접종 적응증이 있습니다. 임신 28~36주에 접종하면 태반을 통해 전달된 항체가 생후 6개월까지 아기의 RSV 하기도 질환을 예방하는 데 도움이 됩니다. 투여 시점은 산부인과에서 확인하세요.",
+   "id": "maternal-vaccine",
+   "name": "임신부 접종 RSV 백신",
+   "desc": "성인용과 임신부용 적응증이 함께 있는 재조합 백신이 있습니다. 임신 28~36주에 접종하면 태반을 통해 전달된 항체가 생후 6개월까지 아기의 RSV 하기도 질환을 예방하는 데 도움이 됩니다. 투여 시점은 산부인과에서 확인하세요.",
    "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202602372"
   },
   {
-   "id": "beyfortus",
-   "name": "베이포투스",
-   "desc": "영유아용 RSV 예방항체(니르세비맙)입니다. 첫 RSV 유행기를 맞는 영아와 일부 두 번째 유행기 고위험 소아가 대상입니다. 보통 한 유행기에 한 번 투여하며 대상과 시기는 소아청소년과에서 확인하세요.",
+   "id": "nirsevimab",
+   "name": "니르세비맙 (영유아 예방항체)",
+   "desc": "영유아용 RSV 예방항체입니다. 첫 RSV 유행기를 맞는 영아와 일부 두 번째 유행기 고위험 소아가 대상입니다. 보통 한 유행기에 한 번 투여하며 대상과 시기는 소아청소년과에서 확인하세요.",
    "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6958"
   },
   {
-   "id": "enflonsia",
-   "name": "엔플론시아",
-   "desc": "영유아용 RSV 예방항체(클레스로비맙)입니다. 첫 RSV 유행기를 맞는 신생아와 영아에게 1회 투여하는 장기지속형 제품입니다. 산모의 RSV 백신 접종 여부를 알려주세요.",
+   "id": "clesrovimab",
+   "name": "클레스로비맙 (영유아 예방항체)",
+   "desc": "영유아용 RSV 예방항체입니다. 첫 RSV 유행기를 맞는 신생아와 영아에게 1회 투여하는 장기지속형 주사입니다. 산모의 RSV 백신 접종 여부를 알려주세요.",
    "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6958"
   },
   {
-   "id": "synagis",
-   "name": "시나지스",
-   "desc": "영유아용 RSV 예방항체(팔리비주맙)입니다. 일부 미숙아와 심장·폐질환이 있는 고위험 아기가 대상이며, 유행기 동안 보통 약 한 달 간격으로 반복 투여합니다. 건강보험 기준은 진료 때 확인하세요.",
+   "id": "palivizumab",
+   "name": "팔리비주맙 (영유아 예방항체)",
+   "desc": "영유아용 RSV 예방항체입니다. 일부 미숙아와 심장·폐질환이 있는 고위험 아기가 대상이며, 유행기 동안 보통 약 한 달 간격으로 반복 투여합니다. 건강보험 기준은 진료 때 확인하세요.",
    "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6958"
   }
  ],
  "varicella": [
   {
-   "id": "varicella-bary",
-   "name": "배리셀라",
-   "desc": "어린이에게 사용하는 단독 수두 생백신입니다. 국내 표준 접종 시기는 생후 12~15개월입니다. 임신 중이거나 면역이 약한 경우에는 접종 전에 반드시 확인하세요.",
-   "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
-  },
-  {
-   "id": "skyvaricella",
-   "name": "스카이바리셀라",
-   "desc": "어린이에게 사용하는 단독 수두 생백신입니다. 국내 표준 접종 시기는 생후 12~15개월입니다. 임신 중이거나 면역이 약한 경우에는 접종 전에 반드시 확인하세요. 제품 공급이나 재고는 접종기관에 확인하세요.",
-   "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
-  },
-  {
-   "id": "vari-l",
-   "name": "바리-엘",
-   "desc": "어린이에게 사용하는 단독 수두 생백신입니다. 국내 표준 접종 시기는 생후 12~15개월입니다. 임신 중이거나 면역이 약한 경우에는 접종 전에 반드시 확인하세요.",
+   "id": "live",
+   "name": "수두 생백신",
+   "desc": "어린이에게 사용하는 단독 수두 생백신입니다. 국내 표준 접종 시기는 생후 12~15개월입니다. 임신 중이거나 면역이 약한 경우에는 접종 전에 반드시 확인하세요. 국가예방접종 지침에 여러 제품이 안내되어 있으며, 공급 상황은 접종기관에 확인하세요.",
    "url": "https://kdca.go.kr/bbs/kdca/55/310053/download.do#page=101"
   }
  ]
 };
 const productRoutes = new Map();
+// Old product-name routes kept working after switching to ingredient names.
+const legacyRoutes = {"vaccination-shingles-shingrix":"vaccination-shingles-recombinant","vaccination-shingles-skyzoster":"vaccination-shingles-live","vaccination-shingles-zostavax":"vaccination-shingles-live","vaccination-pneumococcal-prevenar13":"vaccination-pneumococcal-pcv13","vaccination-pneumococcal-vaxneuvance":"vaccination-pneumococcal-pcv15","vaccination-pneumococcal-prevenar20":"vaccination-pneumococcal-pcv20","vaccination-pneumococcal-capvaxive":"vaccination-pneumococcal-pcv21","vaccination-pneumococcal-pneumovax23":"vaccination-pneumococcal-ppsv23","vaccination-tetanus-adacel":"vaccination-tetanus-tdap","vaccination-tetanus-boostrix":"vaccination-tetanus-tdap","vaccination-tetanus-dt-booster":"vaccination-tetanus-td","vaccination-tetanus-gc-td":"vaccination-tetanus-td","vaccination-tetanus-boryung-dtap":"vaccination-tetanus-dtap","vaccination-tetanus-tetraxim":"vaccination-tetanus-dtap-ipv","vaccination-tetanus-infanrix-ipv":"vaccination-tetanus-dtap-ipv","vaccination-tetanus-pentaxim":"vaccination-tetanus-dtap-ipv-hib","vaccination-tetanus-infanrix-ipv-hib":"vaccination-tetanus-dtap-ipv-hib","vaccination-tetanus-hexaxim":"vaccination-tetanus-hexavalent","vaccination-hepatitis-b-euvax-b":"vaccination-hepatitis-b-recombinant","vaccination-hepatitis-b-hepammune":"vaccination-hepatitis-b-recombinant","vaccination-hepatitis-b-hexaxim":"vaccination-hepatitis-b-hexavalent","vaccination-hepatitis-a-havrix":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-vaqta":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-avaxim":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-boryung-hepa":"vaccination-hepatitis-a-inactivated","vaccination-rsv-arexvy":"vaccination-rsv-adult-vaccine","vaccination-rsv-mresvia":"vaccination-rsv-adult-vaccine","vaccination-rsv-abrysvo":"vaccination-rsv-maternal-vaccine","vaccination-rsv-beyfortus":"vaccination-rsv-nirsevimab","vaccination-rsv-enflonsia":"vaccination-rsv-clesrovimab","vaccination-rsv-synagis":"vaccination-rsv-palivizumab","vaccination-varicella-varicella-bary":"vaccination-varicella-live","vaccination-varicella-skyvaricella":"vaccination-varicella-live","vaccination-varicella-vari-l":"vaccination-varicella-live","diabetes-medicine-metformin-dia-bex":"diabetes-medicine-metformin-metformin","diabetes-medicine-metformin-dia-bex-xr":"diabetes-medicine-metformin-metformin","diabetes-medicine-metformin-glupa":"diabetes-medicine-metformin-metformin","diabetes-medicine-dpp4-januvia":"diabetes-medicine-dpp4-sitagliptin","diabetes-medicine-dpp4-trajenta":"diabetes-medicine-dpp4-linagliptin","diabetes-medicine-dpp4-zemiglo":"diabetes-medicine-dpp4-gemigliptin","diabetes-medicine-dpp4-tenelia":"diabetes-medicine-dpp4-teneligliptin","diabetes-medicine-dpp4-suganon":"diabetes-medicine-dpp4-evogliptin","diabetes-medicine-sglt2-jardiance":"diabetes-medicine-sglt2-empagliflozin","diabetes-medicine-sglt2-forsuga":"diabetes-medicine-sglt2-dapagliflozin","diabetes-medicine-sglt2-enblo":"diabetes-medicine-sglt2-enavogliflozin","diabetes-medicine-glp1-ozempic":"diabetes-medicine-glp1-semaglutide","diabetes-medicine-glp1-trulicity":"diabetes-medicine-glp1-dulaglutide","diabetes-medicine-gip-glp1-mounjaro":"diabetes-medicine-gip-glp1-tirzepatide","diabetes-medicine-sulfonylurea-amaryl":"diabetes-medicine-sulfonylurea-glimepiride","diabetes-medicine-sulfonylurea-glimel":"diabetes-medicine-sulfonylurea-glimepiride","diabetes-medicine-sulfonylurea-diamicron-mr":"diabetes-medicine-sulfonylurea-gliclazide","diabetes-medicine-tzd-actos":"diabetes-medicine-tzd-pioglitazone","diabetes-medicine-agi-basen":"diabetes-medicine-agi-voglibose","diabetes-medicine-insulin-lantus":"diabetes-medicine-insulin-insulin-glargine","diabetes-medicine-insulin-toujeo":"diabetes-medicine-insulin-insulin-glargine","diabetes-medicine-insulin-tresiba":"diabetes-medicine-insulin-insulin-degludec","diabetes-medicine-insulin-humalog":"diabetes-medicine-insulin-insulin-lispro","diabetes-medicine-insulin-apidra":"diabetes-medicine-insulin-insulin-glulisine","diabetes-medicine-combinations-trajenta-duo":"diabetes-medicine-combinations-linagliptin-metformin","diabetes-medicine-combinations-jardiance-duo":"diabetes-medicine-combinations-empagliflozin-metformin","diabetes-medicine-combinations-enblomet":"diabetes-medicine-combinations-enavogliflozin-metformin","diabetes-medicine-combinations-zemidapa":"diabetes-medicine-combinations-gemigliptin-dapagliflozin","dyslipidemia-medicine-statin-lipitor":"dyslipidemia-medicine-statin-atorvastatin","dyslipidemia-medicine-statin-crestor":"dyslipidemia-medicine-statin-rosuvastatin","dyslipidemia-medicine-statin-livaro":"dyslipidemia-medicine-statin-pitavastatin","dyslipidemia-medicine-ezetimibe-ezetrol":"dyslipidemia-medicine-ezetimibe-ezetimibe","dyslipidemia-medicine-combo-rosuzet":"dyslipidemia-medicine-combo-rosuvastatin-ezetimibe","dyslipidemia-medicine-combo-pevarozet":"dyslipidemia-medicine-combo-pitavastatin-ezetimibe","dyslipidemia-medicine-pcsk9-repatha":"dyslipidemia-medicine-pcsk9-evolocumab","dyslipidemia-medicine-pcsk9-praluent":"dyslipidemia-medicine-pcsk9-alirocumab","dyslipidemia-medicine-sirna-leqvio":"dyslipidemia-medicine-sirna-inclisiran","dyslipidemia-medicine-fibrate-lipidil":"dyslipidemia-medicine-fibrate-fenofibrate","dyslipidemia-medicine-omega3-omacor":"dyslipidemia-medicine-omega3-omega3-ethyl-esters","injection-wegovy":"injection-semaglutide","injection-mounjaro":"injection-tirzepatide","injection-saxenda":"injection-liraglutide","injection-epe":"injection-efpeglenatide"};
 const medicineMenus = new Map();
 const productMenus = new Map();
 
@@ -1634,276 +1651,224 @@ const diabetesMedicines = [
  {
   "id": "metformin",
   "name": "메트포민",
-  "desc": "대표 성분명과 국내 상품명\n메트포르민 → 다이아벡스정·다이아벡스엑스알서방정, 글루파정\n\n간에서 만들어지는 포도당을 줄이고 몸이 인슐린을 잘 쓰도록 돕습니다. 단독으로 쓸 때 저혈당이 드뭅니다.\n\n처음에는 설사나 속 불편함이 생길 수 있습니다. 콩팥 기능이 나쁘거나 조영제를 쓰는 검사가 예정돼 있으면 의료진에게 알리세요.",
+  "desc": "대표 성분명\n메트포르민\n\n간에서 만들어지는 포도당을 줄이고 몸이 인슐린을 잘 쓰도록 돕습니다. 단독으로 쓸 때 저혈당이 드뭅니다.\n\n처음에는 설사나 속 불편함이 생길 수 있습니다. 콩팥 기능이 나쁘거나 조영제를 쓰는 검사가 예정돼 있으면 의료진에게 알리세요.",
   "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=52",
   "medicines": [
    {
-    "id": "dia-bex",
-    "name": "다이아벡스정",
-    "ingredient": "메트포르민",
-    "desc": "성분명과 계열\n메트포르민 · 메트포민\n\n일반정\n\n간에서 만들어지는 포도당을 줄이고 몸이 인슐린을 잘 쓰도록 돕습니다. 단독으로 쓸 때 저혈당이 드뭅니다.\n\n처음에는 설사나 속 불편함이 생길 수 있습니다. 콩팥 기능이 나쁘거나 조영제를 쓰는 검사가 예정돼 있으면 의료진에게 알리세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%8B%A4%EC%9D%B4%EC%95%84%EB%B2%A1%EC%8A%A4%EC%A0%95&searchYn=true"
-   },
-   {
-    "id": "dia-bex-xr",
-    "name": "다이아벡스엑스알서방정",
-    "ingredient": "메트포르민",
-    "desc": "성분명과 계열\n메트포르민 · 메트포민\n\n서방정은 약이 천천히 나오도록 만든 제형입니다. 복용법을 약 봉투에서 확인하세요.\n\n간에서 만들어지는 포도당을 줄이고 몸이 인슐린을 잘 쓰도록 돕습니다. 단독으로 쓸 때 저혈당이 드뭅니다.\n\n처음에는 설사나 속 불편함이 생길 수 있습니다. 콩팥 기능이 나쁘거나 조영제를 쓰는 검사가 예정돼 있으면 의료진에게 알리세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%8B%A4%EC%9D%B4%EC%95%84%EB%B2%A1%EC%8A%A4%EC%97%91%EC%8A%A4%EC%95%8C%EC%84%9C%EB%B0%A9%EC%A0%95&searchYn=true"
-   },
-   {
-    "id": "glupa",
-    "name": "글루파정",
-    "ingredient": "메트포르민",
-    "desc": "성분명과 계열\n메트포르민 · 메트포민\n\n일반정\n\n간에서 만들어지는 포도당을 줄이고 몸이 인슐린을 잘 쓰도록 돕습니다. 단독으로 쓸 때 저혈당이 드뭅니다.\n\n처음에는 설사나 속 불편함이 생길 수 있습니다. 콩팥 기능이 나쁘거나 조영제를 쓰는 검사가 예정돼 있으면 의료진에게 알리세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EA%B8%80%EB%A3%A8%ED%8C%8C%EC%A0%95&searchYn=true"
+    "id": "metformin",
+    "name": "메트포르민",
+    "desc": "성분명과 계열\n메트포르민 · 메트포민\n\n일반정과 서방정(약이 천천히 나오도록 만든 제형)이 있습니다. 서방정은 쪼개거나 씹지 말고 약 봉투의 복용법을 따르세요.\n\n간에서 만들어지는 포도당을 줄이고 몸이 인슐린을 잘 쓰도록 돕습니다. 단독으로 쓸 때 저혈당이 드뭅니다.\n\n처음에는 설사나 속 불편함이 생길 수 있습니다. 콩팥 기능이 나쁘거나 조영제를 쓰는 검사가 예정돼 있으면 의료진에게 알리세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=52"
    }
   ]
  },
  {
   "id": "dpp4",
   "name": "DPP-4 억제제",
-  "desc": "대표 성분명과 국내 상품명\n시타글립틴 → 자누비아\n리나글립틴 → 트라젠타\n제미글립틴 → 제미글로\n테네리글립틴 → 테넬리아\n에보글립틴 → 슈가논\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.",
+  "desc": "대표 성분명\n시타글립틴\n리나글립틴\n제미글립틴\n테네리글립틴\n에보글립틴\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.",
   "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=52",
   "medicines": [
    {
-    "id": "januvia",
-    "name": "자누비아",
-    "ingredient": "시타글립틴",
-    "desc": "성분명과 계열\n시타글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%9E%90%EB%88%84%EB%B9%84%EC%95%84&searchYn=true"
+    "id": "sitagliptin",
+    "name": "시타글립틴",
+    "desc": "성분명과 계열\n시타글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=52"
    },
    {
-    "id": "trajenta",
-    "name": "트라젠타",
-    "ingredient": "리나글립틴",
-    "desc": "성분명과 계열\n리나글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%8A%B8%EB%9D%BC%EC%A0%A0%ED%83%80&searchYn=true"
+    "id": "linagliptin",
+    "name": "리나글립틴",
+    "desc": "성분명과 계열\n리나글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=52"
    },
    {
-    "id": "zemiglo",
-    "name": "제미글로",
-    "ingredient": "제미글립틴",
-    "desc": "성분명과 계열\n제미글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%A0%9C%EB%AF%B8%EA%B8%80%EB%A1%9C&searchYn=true"
+    "id": "gemigliptin",
+    "name": "제미글립틴",
+    "desc": "성분명과 계열\n제미글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=52"
    },
    {
-    "id": "tenelia",
-    "name": "테넬리아",
-    "ingredient": "테네리글립틴",
-    "desc": "성분명과 계열\n테네리글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%85%8C%EB%84%AC%EB%A6%AC%EC%95%84&searchYn=true"
+    "id": "teneligliptin",
+    "name": "테네리글립틴",
+    "desc": "성분명과 계열\n테네리글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=52"
    },
    {
-    "id": "suganon",
-    "name": "슈가논",
-    "ingredient": "에보글립틴",
-    "desc": "성분명과 계열\n에보글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%8A%88%EA%B0%80%EB%85%BC&searchYn=true"
+    "id": "evogliptin",
+    "name": "에보글립틴",
+    "desc": "성분명과 계열\n에보글립틴 · DPP-4 억제제\n\n혈당이 올라갈 때 인슐린 분비를 돕는 먹는 약입니다. 단독으로 사용하면 저혈당이 드뭅니다. 일부 성분은 콩팥 기능에 따라 용량을 조절합니다.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=52"
    }
   ]
  },
  {
   "id": "sglt2",
   "name": "SGLT2 억제제",
-  "desc": "대표 성분명과 국내 상품명\n엠파글리플로진 → 자디앙\n다파글리플로진 → 포슈가\n이나보글리플로진 → 엔블로\n포시가는 다파글리플로진의 과거 국내 상품명이며, 국내 품목이 취하되었습니다.\n\n소변으로 당이 더 많이 빠져나가게 합니다. 일부 제품은 환자 상태에 따라 심부전이나 만성콩팥병 치료에도 씁니다.\n\n생식기 가려움이나 탈수에 주의하세요. 수술·금식이 예정돼 있거나 아파서 먹지 못하면 중단과 재개 시점을 의료진에게 확인하세요. 복통·구토와 함께 숨이 깊고 빨라지면 혈당이 아주 높지 않아도 응급 진료를 받으세요.\n\nhttps://nedrug.mfds.go.kr/searchDrug?itemName=포시가정&searchYn=true\nhttps://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202004450",
+  "desc": "대표 성분명\n엠파글리플로진\n다파글리플로진\n이나보글리플로진\n\n소변으로 당이 더 많이 빠져나가게 합니다. 일부 제품은 환자 상태에 따라 심부전이나 만성콩팥병 치료에도 씁니다.\n\n생식기 가려움이나 탈수에 주의하세요. 수술·금식이 예정돼 있거나 아파서 먹지 못하면 중단과 재개 시점을 의료진에게 확인하세요. 복통·구토와 함께 숨이 깊고 빨라지면 혈당이 아주 높지 않아도 응급 진료를 받으세요.",
   "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53",
   "medicines": [
    {
-    "id": "jardiance",
-    "name": "자디앙",
-    "ingredient": "엠파글리플로진",
-    "desc": "성분명과 계열\n엠파글리플로진 · SGLT2 억제제\n\n소변으로 당이 더 많이 빠져나가게 합니다. 일부 제품은 환자 상태에 따라 심부전이나 만성콩팥병 치료에도 씁니다.\n\n생식기 가려움이나 탈수에 주의하세요. 수술·금식이 예정돼 있거나 아파서 먹지 못하면 중단과 재개 시점을 의료진에게 확인하세요. 복통·구토와 함께 숨이 깊고 빨라지면 혈당이 아주 높지 않아도 응급 진료를 받으세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%9E%90%EB%94%94%EC%95%99&searchYn=true"
+    "id": "empagliflozin",
+    "name": "엠파글리플로진",
+    "desc": "성분명과 계열\n엠파글리플로진 · SGLT2 억제제\n\n소변으로 당이 더 많이 빠져나가게 합니다. 일부 제품은 환자 상태에 따라 심부전이나 만성콩팥병 치료에도 씁니다.\n\n생식기 가려움이나 탈수에 주의하세요. 수술·금식이 예정돼 있거나 아파서 먹지 못하면 중단과 재개 시점을 의료진에게 확인하세요. 복통·구토와 함께 숨이 깊고 빨라지면 혈당이 아주 높지 않아도 응급 진료를 받으세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53"
    },
    {
-    "id": "forsuga",
-    "name": "포슈가",
-    "ingredient": "다파글리플로진",
-    "desc": "성분명과 계열\n다파글리플로진 · SGLT2 억제제\n\n소변으로 당이 더 많이 빠져나가게 합니다. 일부 제품은 환자 상태에 따라 심부전이나 만성콩팥병 치료에도 씁니다.\n\n생식기 가려움이나 탈수에 주의하세요. 수술·금식이 예정돼 있거나 아파서 먹지 못하면 중단과 재개 시점을 의료진에게 확인하세요. 복통·구토와 함께 숨이 깊고 빨라지면 혈당이 아주 높지 않아도 응급 진료를 받으세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%8F%AC%EC%8A%88%EA%B0%80&searchYn=true"
+    "id": "dapagliflozin",
+    "name": "다파글리플로진",
+    "desc": "성분명과 계열\n다파글리플로진 · SGLT2 억제제\n\n소변으로 당이 더 많이 빠져나가게 합니다. 일부 제품은 환자 상태에 따라 심부전이나 만성콩팥병 치료에도 씁니다.\n\n생식기 가려움이나 탈수에 주의하세요. 수술·금식이 예정돼 있거나 아파서 먹지 못하면 중단과 재개 시점을 의료진에게 확인하세요. 복통·구토와 함께 숨이 깊고 빨라지면 혈당이 아주 높지 않아도 응급 진료를 받으세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53"
    },
    {
-    "id": "enblo",
-    "name": "엔블로",
-    "ingredient": "이나보글리플로진",
-    "desc": "성분명과 계열\n이나보글리플로진 · SGLT2 억제제\n\n소변으로 당이 더 많이 빠져나가게 합니다. 일부 제품은 환자 상태에 따라 심부전이나 만성콩팥병 치료에도 씁니다.\n\n생식기 가려움이나 탈수에 주의하세요. 수술·금식이 예정돼 있거나 아파서 먹지 못하면 중단과 재개 시점을 의료진에게 확인하세요. 복통·구토와 함께 숨이 깊고 빨라지면 혈당이 아주 높지 않아도 응급 진료를 받으세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%97%94%EB%B8%94%EB%A1%9C&searchYn=true"
+    "id": "enavogliflozin",
+    "name": "이나보글리플로진",
+    "desc": "성분명과 계열\n이나보글리플로진 · SGLT2 억제제\n\n소변으로 당이 더 많이 빠져나가게 합니다. 일부 제품은 환자 상태에 따라 심부전이나 만성콩팥병 치료에도 씁니다.\n\n생식기 가려움이나 탈수에 주의하세요. 수술·금식이 예정돼 있거나 아파서 먹지 못하면 중단과 재개 시점을 의료진에게 확인하세요. 복통·구토와 함께 숨이 깊고 빨라지면 혈당이 아주 높지 않아도 응급 진료를 받으세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53"
    }
   ]
  },
  {
   "id": "glp1",
   "name": "GLP-1 수용체 작용제",
-  "desc": "대표 성분명과 국내 상품명\n세마글루티드 → 오젬픽프리필드펜(주사)\n둘라글루타이드 → 트루리시티 일회용 펜(주사)\n\n혈당이 높을 때 인슐린 분비를 돕고 포만감에도 영향을 줍니다. 같은 성분이라도 체중 관리용과 당뇨병용 제품은 허가와 사용법을 확인해야 합니다.\n\n메스꺼움이 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 수술이나 수면내시경 전에는 사용 사실을 알리세요.\n\nhttps://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202201737",
+  "desc": "대표 성분명\n세마글루티드\n둘라글루타이드\n\n혈당이 높을 때 인슐린 분비를 돕고 포만감에도 영향을 줍니다. 같은 성분이라도 체중 관리용과 당뇨병용 제품은 허가와 사용법을 확인해야 합니다.\n\n메스꺼움이 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 수술이나 수면내시경 전에는 사용 사실을 알리세요.",
   "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=56",
   "medicines": [
    {
-    "id": "ozempic",
-    "name": "오젬픽",
-    "ingredient": "세마글루티드",
-    "desc": "성분명과 계열\n세마글루티드 · GLP-1 수용체 작용제\n\n당뇨병 치료에 쓰는 프리필드펜 주사입니다.\n\n혈당이 높을 때 인슐린 분비를 돕고 포만감에도 영향을 줍니다. 같은 성분이라도 체중 관리용과 당뇨병용 제품은 허가와 사용법을 확인해야 합니다.\n\n메스꺼움이 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 수술이나 수면내시경 전에는 사용 사실을 알리세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%98%A4%EC%A0%AC%ED%94%BD&searchYn=true"
+    "id": "semaglutide",
+    "name": "세마글루티드",
+    "desc": "성분명과 계열\n세마글루티드 · GLP-1 수용체 작용제\n\n당뇨병 치료용 주 1회 펜 주사입니다. 같은 성분의 체중 관리용 제품과 허가·용량이 다르니 중복해서 쓰지 마세요.\n\n혈당이 높을 때 인슐린 분비를 돕고 포만감에도 영향을 줍니다. 같은 성분이라도 체중 관리용과 당뇨병용 제품은 허가와 사용법을 확인해야 합니다.\n\n메스꺼움이 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 수술이나 수면내시경 전에는 사용 사실을 알리세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=56"
    },
    {
-    "id": "trulicity",
-    "name": "트루리시티",
-    "ingredient": "둘라글루타이드",
-    "desc": "성분명과 계열\n둘라글루타이드 · GLP-1 수용체 작용제\n\n일회용 펜 주사입니다.\n\n혈당이 높을 때 인슐린 분비를 돕고 포만감에도 영향을 줍니다. 같은 성분이라도 체중 관리용과 당뇨병용 제품은 허가와 사용법을 확인해야 합니다.\n\n메스꺼움이 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 수술이나 수면내시경 전에는 사용 사실을 알리세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%8A%B8%EB%A3%A8%EB%A6%AC%EC%8B%9C%ED%8B%B0&searchYn=true"
+    "id": "dulaglutide",
+    "name": "둘라글루타이드",
+    "desc": "성분명과 계열\n둘라글루타이드 · GLP-1 수용체 작용제\n\n주 1회 일회용 펜 주사입니다.\n\n혈당이 높을 때 인슐린 분비를 돕고 포만감에도 영향을 줍니다. 같은 성분이라도 체중 관리용과 당뇨병용 제품은 허가와 사용법을 확인해야 합니다.\n\n메스꺼움이 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 수술이나 수면내시경 전에는 사용 사실을 알리세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=56"
    }
   ]
  },
  {
   "id": "gip-glp1",
   "name": "GIP·GLP-1 이중 작용제",
-  "desc": "대표 성분명과 국내 상품명\n터제파타이드 → 마운자로(프리필드펜주, 퀵펜주, 바이알주)\n\n두 종류의 수용체에 작용해 혈당 조절을 돕는 주사입니다. 주사 기구와 사용법은 제형에 따라 다릅니다.\n\n메스꺼움이나 구토가 생길 수 있습니다. 인슐린 등 다른 혈당약을 함께 사용 중이면 알리세요. 다른 GLP-1 계열 약을 임의로 함께 쓰지 마세요.",
+  "desc": "대표 성분명\n터제파타이드\n\n두 종류의 수용체에 작용해 혈당 조절을 돕는 주사입니다. 주사 기구와 사용법은 제형에 따라 다릅니다.\n\n메스꺼움이나 구토가 생길 수 있습니다. 인슐린 등 다른 혈당약을 함께 사용 중이면 알리세요. 다른 GLP-1 계열 약을 임의로 함께 쓰지 마세요.",
   "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202301984",
   "medicines": [
    {
-    "id": "mounjaro",
-    "name": "마운자로",
-    "ingredient": "터제파타이드",
-    "desc": "성분명과 계열\n터제파타이드 · GIP·GLP-1 이중 작용제\n\n프리필드펜주·퀵펜주·바이알주가 있으며, 받은 제형의 설명서를 확인하세요.\n\n두 종류의 수용체에 작용해 혈당 조절을 돕는 주사입니다. 주사 기구와 사용법은 제형에 따라 다릅니다.\n\n메스꺼움이나 구토가 생길 수 있습니다. 인슐린 등 다른 혈당약을 함께 사용 중이면 알리세요. 다른 GLP-1 계열 약을 임의로 함께 쓰지 마세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A7%88%EC%9A%B4%EC%9E%90%EB%A1%9C&searchYn=true"
+    "id": "tirzepatide",
+    "name": "터제파타이드",
+    "desc": "성분명과 계열\n터제파타이드 · GIP·GLP-1 이중 작용제\n\n펜과 바이알 등 여러 제형이 있으며, 받은 제형의 설명서를 확인하세요.\n\n두 종류의 수용체에 작용해 혈당 조절을 돕는 주사입니다. 주사 기구와 사용법은 제형에 따라 다릅니다.\n\n메스꺼움이나 구토가 생길 수 있습니다. 인슐린 등 다른 혈당약을 함께 사용 중이면 알리세요. 다른 GLP-1 계열 약을 임의로 함께 쓰지 마세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202301984"
    }
   ]
  },
  {
   "id": "sulfonylurea",
   "name": "설포닐우레아",
-  "desc": "대표 성분명과 국내 상품명\n글리메피리드 → 아마릴, 글리멜\n글리클라지드 → 디아미크롱 서방정\n\n췌장에서 인슐린 분비를 늘립니다. 식사를 거르면 저혈당이 생길 수 있으니 처방과 함께 안내받은 식사·복용 시간을 지키고, 저혈당 대처법을 익혀 두세요.",
+  "desc": "대표 성분명\n글리메피리드\n글리클라지드\n\n췌장에서 인슐린 분비를 늘립니다. 식사를 거르면 저혈당이 생길 수 있으니 처방과 함께 안내받은 식사·복용 시간을 지키고, 저혈당 대처법을 익혀 두세요.",
   "url": "https://diabetes.or.kr/bbs/?code=news&mode=view&number=2094&page=1",
   "medicines": [
    {
-    "id": "amaryl",
-    "name": "아마릴",
-    "ingredient": "글리메피리드",
-    "desc": "성분명과 계열\n글리메피리드 · 설포닐우레아\n\n췌장에서 인슐린 분비를 늘립니다. 식사를 거르면 저혈당이 생길 수 있으니 처방과 함께 안내받은 식사·복용 시간을 지키고, 저혈당 대처법을 익혀 두세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%95%84%EB%A7%88%EB%A6%B4&searchYn=true"
+    "id": "glimepiride",
+    "name": "글리메피리드",
+    "desc": "성분명과 계열\n글리메피리드 · 설포닐우레아\n\n췌장에서 인슐린 분비를 늘립니다. 식사를 거르면 저혈당이 생길 수 있으니 처방과 함께 안내받은 식사·복용 시간을 지키고, 저혈당 대처법을 익혀 두세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/?code=news&mode=view&number=2094&page=1"
    },
    {
-    "id": "glimel",
-    "name": "글리멜",
-    "ingredient": "글리메피리드",
-    "desc": "성분명과 계열\n글리메피리드 · 설포닐우레아\n\n췌장에서 인슐린 분비를 늘립니다. 식사를 거르면 저혈당이 생길 수 있으니 처방과 함께 안내받은 식사·복용 시간을 지키고, 저혈당 대처법을 익혀 두세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EA%B8%80%EB%A6%AC%EB%A9%9C&searchYn=true"
-   },
-   {
-    "id": "diamicron-mr",
-    "name": "디아미크롬 서방정",
-    "ingredient": "글리클라지드",
-    "desc": "성분명과 계열\n글리클라지드 · 설포닐우레아\n\n췌장에서 인슐린 분비를 늘립니다. 식사를 거르면 저혈당이 생길 수 있으니 처방과 함께 안내받은 식사·복용 시간을 지키고, 저혈당 대처법을 익혀 두세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%94%94%EC%95%84%EB%AF%B8%ED%81%AC%EB%A1%AC&searchYn=true"
+    "id": "gliclazide",
+    "name": "글리클라지드",
+    "desc": "성분명과 계열\n글리클라지드 · 설포닐우레아\n\n췌장에서 인슐린 분비를 늘립니다. 식사를 거르면 저혈당이 생길 수 있으니 처방과 함께 안내받은 식사·복용 시간을 지키고, 저혈당 대처법을 익혀 두세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/?code=news&mode=view&number=2094&page=1"
    }
   ]
  },
  {
   "id": "tzd",
   "name": "티아졸리딘디온",
-  "desc": "대표 성분명과 국내 상품명\n피오글리타존 → 액토스\n\n몸이 인슐린을 더 잘 쓰도록 돕습니다. 체중이 늘거나 발목이 부을 수 있습니다. 심부전 병력을 미리 알리고, 붓거나 숨이 차면 의료진에게 연락하세요.",
+  "desc": "대표 성분명\n피오글리타존\n\n몸이 인슐린을 더 잘 쓰도록 돕습니다. 체중이 늘거나 발목이 부을 수 있습니다. 심부전 병력을 미리 알리고, 붓거나 숨이 차면 의료진에게 연락하세요.",
   "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53",
   "medicines": [
    {
-    "id": "actos",
-    "name": "액토스",
-    "ingredient": "피오글리타존",
-    "desc": "성분명과 계열\n피오글리타존 · 티아졸리딘디온\n\n몸이 인슐린을 더 잘 쓰도록 돕습니다. 체중이 늘거나 발목이 부을 수 있습니다. 심부전 병력을 미리 알리고, 붓거나 숨이 차면 의료진에게 연락하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%95%A1%ED%86%A0%EC%8A%A4&searchYn=true"
+    "id": "pioglitazone",
+    "name": "피오글리타존",
+    "desc": "성분명과 계열\n피오글리타존 · 티아졸리딘디온\n\n몸이 인슐린을 더 잘 쓰도록 돕습니다. 체중이 늘거나 발목이 부을 수 있습니다. 심부전 병력을 미리 알리고, 붓거나 숨이 차면 의료진에게 연락하세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53"
    }
   ]
  },
  {
   "id": "agi",
   "name": "알파글루코시다제 억제제",
-  "desc": "대표 성분명과 국내 상품명\n보글리보스 → 베이슨\n\n탄수화물이 분해되는 속도를 늦춰 식후 혈당이 급히 오르는 것을 줄입니다. 가스나 복부 불편감이 생길 수 있습니다. 인슐린이나 다른 약을 함께 써 저혈당이 생겼을 때는 포도당으로 대처하는 방법을 의료진에게 확인하세요.",
+  "desc": "대표 성분명\n보글리보스\n\n탄수화물이 분해되는 속도를 늦춰 식후 혈당이 급히 오르는 것을 줄입니다. 가스나 복부 불편감이 생길 수 있습니다. 인슐린이나 다른 약을 함께 써 저혈당이 생겼을 때는 포도당으로 대처하는 방법을 의료진에게 확인하세요.",
   "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53",
   "medicines": [
    {
-    "id": "basen",
-    "name": "베이슨",
-    "ingredient": "보글리보스",
-    "desc": "성분명과 계열\n보글리보스 · 알파글루코시다제 억제제\n\n탄수화물이 분해되는 속도를 늦춰 식후 혈당이 급히 오르는 것을 줄입니다. 가스나 복부 불편감이 생길 수 있습니다. 인슐린이나 다른 약을 함께 써 저혈당이 생겼을 때는 포도당으로 대처하는 방법을 의료진에게 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%B2%A0%EC%9D%B4%EC%8A%A8&searchYn=true"
+    "id": "voglibose",
+    "name": "보글리보스",
+    "desc": "성분명과 계열\n보글리보스 · 알파글루코시다제 억제제\n\n탄수화물이 분해되는 속도를 늦춰 식후 혈당이 급히 오르는 것을 줄입니다. 가스나 복부 불편감이 생길 수 있습니다. 인슐린이나 다른 약을 함께 써 저혈당이 생겼을 때는 포도당으로 대처하는 방법을 의료진에게 확인하세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=53"
    }
   ]
  },
  {
   "id": "insulin",
   "name": "인슐린",
-  "desc": "대표 성분명과 국내 상품명\n기저 인슐린 글라진 → 란투스, 투제오\n기저 인슐린 데글루덱 → 트레시바\n식사 인슐린 리스프로 → 휴마로그\n식사 인슐린 글루리신 → 애피드라\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.",
+  "desc": "대표 성분명\n인슐린 글라진\n인슐린 데글루덱\n인슐린 리스프로\n인슐린 글루리신\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.",
   "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=58",
   "medicines": [
    {
-    "id": "lantus",
-    "name": "란투스",
-    "ingredient": "인슐린 글라진",
-    "desc": "성분명과 계열\n인슐린 글라진 · 인슐린\n\n기저 인슐린입니다.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%9E%80%ED%88%AC%EC%8A%A4&searchYn=true"
+    "id": "insulin-glargine",
+    "name": "인슐린 글라진",
+    "desc": "성분명과 계열\n인슐린 글라진 · 인슐린\n\n기저 인슐린입니다. 같은 성분이라도 농도가 다른 제품이 있으므로 임의로 바꾸지 마세요.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=58"
    },
    {
-    "id": "toujeo",
-    "name": "투제오",
-    "ingredient": "인슐린 글라진",
-    "desc": "성분명과 계열\n인슐린 글라진 · 인슐린\n\n기저 인슐린입니다. 란투스와 성분은 같지만 농도가 다르므로 임의로 바꾸지 마세요.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%88%AC%EC%A0%9C%EC%98%A4&searchYn=true"
+    "id": "insulin-degludec",
+    "name": "인슐린 데글루덱",
+    "desc": "성분명과 계열\n인슐린 데글루덱 · 인슐린\n\n기저 인슐린입니다.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=58"
    },
    {
-    "id": "tresiba",
-    "name": "트레시바",
-    "ingredient": "인슐린 데글루덱",
-    "desc": "성분명과 계열\n인슐린 데글루덱 · 인슐린\n\n기저 인슐린입니다.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%8A%B8%EB%A0%88%EC%8B%9C%EB%B0%94&searchYn=true"
+    "id": "insulin-lispro",
+    "name": "인슐린 리스프로",
+    "desc": "성분명과 계열\n인슐린 리스프로 · 인슐린\n\n식사 혈당을 조절하는 인슐린입니다. 펜에 적힌 제품명과 농도를 확인하세요.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=58"
    },
    {
-    "id": "humalog",
-    "name": "휴마로그",
-    "ingredient": "인슐린 리스프로",
-    "desc": "성분명과 계열\n인슐린 리스프로 · 인슐린\n\n식사 혈당을 조절하는 인슐린입니다. 펜에 적힌 정확한 제품명과 농도를 확인하세요.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%9C%B4%EB%A7%88%EB%A1%9C%EA%B7%B8&searchYn=true"
-   },
-   {
-    "id": "apidra",
-    "name": "애피드라",
-    "ingredient": "인슐린 글루리신",
-    "desc": "성분명과 계열\n인슐린 글루리신 · 인슐린\n\n식사 혈당을 조절하는 인슐린입니다.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%95%A0%ED%94%BC%EB%93%9C%EB%9D%BC&searchYn=true"
+    "id": "insulin-glulisine",
+    "name": "인슐린 글루리신",
+    "desc": "성분명과 계열\n인슐린 글루리신 · 인슐린\n\n식사 혈당을 조절하는 인슐린입니다.\n\n같은 성분이라도 농도, 주사기, 투여 방식이 다를 수 있습니다. 처방받은 펜과 시간을 확인하고 제품이나 용량을 임의로 바꾸지 마세요. 저혈당 대처법을 가족과 함께 알아두세요. 1형 당뇨병 환자가 아프거나 식사를 못 할 때는 인슐린을 임의로 중단하지 말고 의료진에게 연락하세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=58"
    }
   ]
  },
  {
   "id": "combinations",
   "name": "복합제",
-  "desc": "대표 성분명과 국내 상품명\n리나글립틴 + 메트포르민 → 트라젠타듀오\n엠파글리플로진 + 메트포르민 → 자디앙듀오\n이나보글리플로진 + 메트포르민 → 엔블로멧 서방정\n제미글립틴 + 다파글리플로진 → 제미다파\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.",
+  "desc": "대표 성분명\n리나글립틴 + 메트포르민\n엠파글리플로진 + 메트포르민\n이나보글리플로진 + 메트포르민\n제미글립틴 + 다파글리플로진\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.",
   "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=55",
   "medicines": [
    {
-    "id": "trajenta-duo",
-    "name": "트라젠타듀오",
-    "ingredient": "리나글립틴 + 메트포르민",
-    "desc": "성분명과 계열\n리나글립틴 + 메트포르민 · 복합제\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%8A%B8%EB%9D%BC%EC%A0%A0%ED%83%80%EB%93%80%EC%98%A4&searchYn=true"
+    "id": "linagliptin-metformin",
+    "name": "리나글립틴 + 메트포르민",
+    "desc": "성분명과 계열\n리나글립틴 + 메트포르민 · 복합제\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=55"
    },
    {
-    "id": "jardiance-duo",
-    "name": "자디앙듀오",
-    "ingredient": "엠파글리플로진 + 메트포르민",
-    "desc": "성분명과 계열\n엠파글리플로진 + 메트포르민 · 복합제\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%9E%90%EB%94%94%EC%95%99%EB%93%80%EC%98%A4&searchYn=true"
+    "id": "empagliflozin-metformin",
+    "name": "엠파글리플로진 + 메트포르민",
+    "desc": "성분명과 계열\n엠파글리플로진 + 메트포르민 · 복합제\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=55"
    },
    {
-    "id": "enblomet",
-    "name": "엔블로멧 서방정",
-    "ingredient": "이나보글리플로진 + 메트포르민",
-    "desc": "성분명과 계열\n이나보글리플로진 + 메트포르민 · 복합제\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%97%94%EB%B8%94%EB%A1%9C%EB%A9%A7&searchYn=true"
+    "id": "enavogliflozin-metformin",
+    "name": "이나보글리플로진 + 메트포르민",
+    "desc": "성분명과 계열\n이나보글리플로진 + 메트포르민 · 복합제\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=55"
    },
    {
-    "id": "zemidapa",
-    "name": "제미다파",
-    "ingredient": "제미글립틴 + 다파글리플로진",
-    "desc": "성분명과 계열\n제미글립틴 + 다파글리플로진 · 복합제\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%A0%9C%EB%AF%B8%EB%8B%A4%ED%8C%8C&searchYn=true"
+    "id": "gemigliptin-dapagliflozin",
+    "name": "제미글립틴 + 다파글리플로진",
+    "desc": "성분명과 계열\n제미글립틴 + 다파글리플로진 · 복합제\n\n한 제품에 두 성분이 들어 있습니다. 이름이 비슷한 단일제나 다른 약을 함께 먹을 때는 성분이 겹치는지 처방전이나 약 봉투를 가지고 약국에서 확인하세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://diabetes.or.kr/bbs/download.php?code=guide&number=1529#page=55"
    }
   ]
  }
@@ -1911,26 +1876,26 @@ const diabetesMedicines = [
 const productGuides = Object.entries(vaccineProducts).map(([key, items]) => ['vaccination-' + key, items]);
 const weightInjections = [
  {
-  "id": "wegovy",
-  "name": "위고비",
+  "id": "semaglutide",
+  "name": "세마글루티드",
   "desc": "성분과 투여 간격\n세마글루티드 · GLP-1 수용체에 작용해 식욕을 줄이고 포만감을 높이는 주 1회 피하주사입니다.\n\n누가 사용할 수 있나요?\n성인 체중 관리 허가 기준은 처음 BMI가 30 이상이거나, 27 이상 30 미만이면서 체중 관련 질환이 있는 경우입니다. 12세 이상 청소년은 성장곡선에 따른 비만 기준과 체중 60 kg 초과 등 별도 허가 조건을 확인합니다.\n\n어떤 효과가 확인됐나요?\n당뇨병이 없는 성인이 식사·활동 관리를 병행한 68주 STEP 1 시험에서 평균 체중 감소는 세마글루티드 2.4 mg군 14.9%, 위약군 2.4%였습니다. 이 수치는 연구 참가자의 평균입니다. 개인마다 효과가 다르고, 서로 다른 연구의 수치만으로 제품을 직접 비교하기는 어렵습니다.\nhttps://pubmed.ncbi.nlm.nih.gov/33567185/\n\n사용할 때 확인할 점\n낮은 용량으로 시작해 의료진이 단계적으로 조절합니다. 당뇨병성 망막병증이 있거나 인슐린 등 저혈당을 일으킬 수 있는 약을 쓰면 미리 알리세요. 임신 계획이 있다면 미리 상의하세요. 허가사항은 계획 임신 최소 2개월 전 중단을 안내합니다.\n\n흔한 불편과 바로 진료가 필요한 증상\n메스꺼움, 구토, 설사, 변비가 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 임신 중이거나 임신을 계획 중인 경우, 췌장염·담낭질환 병력이나 본인·가족의 갑상선 수질암 병력이 있는 경우는 처방 전에 알리세요. 수술이나 수면내시경 전에는 주사 제품명과 마지막 투여일을 시술팀에 알려주세요.",
   "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202301384"
  },
  {
-  "id": "mounjaro",
-  "name": "마운자로",
+  "id": "tirzepatide",
+  "name": "터제파타이드",
   "desc": "성분과 투여 간격\n터제파타이드 · GIP와 GLP-1 두 수용체에 작용하는 주 1회 피하주사입니다. 프리필드펜, 퀵펜, 바이알 등 제형에 따라 준비와 사용법이 달라서 받은 제품으로 사용 교육을 받으세요.\n\n누가 사용할 수 있나요?\n성인 체중 관리 허가 기준은 처음 BMI가 30 이상이거나, 27 이상 30 미만이면서 체중 관련 질환이 있는 경우입니다. 당뇨병 치료를 위해 이미 사용 중이라면 체중 관리 목적으로 중복해서 맞지 마세요.\n\n어떤 효과가 확인됐나요?\n당뇨병이 없는 성인을 대상으로 한 72주 SURMOUNT-1 시험에서 평균 체중 감소는 터제파타이드 5·10·15 mg군에서 각각 15.0%, 19.5%, 20.9%, 위약군에서 3.1%였습니다. 이 수치는 연구 참가자의 평균입니다. 개인마다 효과가 다르고, 서로 다른 연구의 수치만으로 제품을 직접 비교하기는 어렵습니다.\nhttps://pubmed.ncbi.nlm.nih.gov/35658024/\n\n사용할 때 확인할 점\n낮은 용량에서 시작하며 증량 시점과 유지 용량은 의료진이 정합니다. 인슐린 또는 설포닐우레아를 함께 쓰면 저혈당 위험이 높아질 수 있습니다. 먹는 피임약을 사용 중이라면 시작이나 증량 전에 피임 방법을 상담하세요.\n\n흔한 불편과 바로 진료가 필요한 증상\n메스꺼움, 구토, 설사, 변비가 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 임신 중이거나 임신을 계획 중인 경우, 췌장염·담낭질환 병력이나 본인·가족의 갑상선 수질암 병력이 있는 경우는 처방 전에 알리세요. 수술이나 수면내시경 전에는 주사 제품명과 마지막 투여일을 시술팀에 알려주세요.",
   "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202301984"
  },
  {
-  "id": "saxenda",
-  "name": "삭센다",
+  "id": "liraglutide",
+  "name": "리라글루티드",
   "desc": "성분과 투여 간격\n리라글루티드 · GLP-1 수용체에 작용하는 하루 1회 피하주사입니다. 낮은 용량에서 시작하고 몸이 적응할 수 있도록 의료진 안내에 따라 단계적으로 올립니다.\n\n누가 사용할 수 있나요?\n성인 체중 관리 허가 기준은 처음 BMI가 30 이상이거나, 27 이상 30 미만이면서 체중 관련 질환이 있는 경우입니다. 12세 이상 청소년은 성장곡선에 따른 비만 기준과 체중 60 kg 초과 등 별도 허가 조건을 확인합니다.\n\n어떤 효과가 확인됐나요?\n제2형 당뇨병이 없는 성인이 식사·활동 관리를 병행한 56주 SCALE 시험에서 평균 체중 감소는 리라글루티드 3 mg군 8.4 kg, 위약군 2.8 kg이었습니다. 이 수치는 연구 참가자의 평균입니다. 개인마다 효과가 다르고, 서로 다른 연구의 수치만으로 제품을 직접 비교하기는 어렵습니다.\nhttps://pubmed.ncbi.nlm.nih.gov/26132939/\n\n사용할 때 확인할 점\n매일 쓰는 펜이므로 주 1회 제제와 일정을 혼동하지 마세요. 며칠간 주사를 쉬었다면 재개 용량을 처방한 곳에 확인하세요. 식약처에 2026년 9월 30일 공급중단이 보고됐습니다. 처방이나 조제 가능 여부와 치료 계획을 의료기관에 확인하세요.\nhttps://nedrug.mfds.go.kr/pbp/CCBAF10/getList?commandNo=PPCAB10\n\n흔한 불편과 바로 진료가 필요한 증상\n메스꺼움, 구토, 설사, 변비가 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 임신 중이거나 임신을 계획 중인 경우, 췌장염·담낭질환 병력이나 본인·가족의 갑상선 수질암 병력이 있는 경우는 처방 전에 알리세요. 수술이나 수면내시경 전에는 주사 제품명과 마지막 투여일을 시술팀에 알려주세요.",
   "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=201705815"
  },
  {
-  "id": "epe",
-  "name": "에페오토인젝터",
+  "id": "efpeglenatide",
+  "name": "에페글레나타이드",
   "desc": "성분과 투여 간격\n에페글레나타이드 · GLP-1 수용체에 작용하는 주 1회 피하주사입니다. 주사침이 장착된 일회용 자동주사기로, 처방받은 함량의 제품을 한 번 사용합니다.\n\n누가 사용할 수 있나요?\n국내 허가는 당뇨병을 동반하지 않은 성인을 대상으로 합니다. 처음 BMI가 30 이상이거나, 27 이상 30 미만이면서 고혈압, 이상지질혈증, 수면무호흡 또는 심혈관질환 등 체중 관련 질환이 있는 경우입니다.\n\n어떤 효과가 확인됐나요?\n당뇨병이 없는 한국 성인 448명을 배정한 국내 3상 시험에서 40주 뒤 평균 체중 감소는 투여군 9.02%, 위약군 0.89%였습니다. 이 수치는 연구 참가자의 평균입니다. 개인마다 효과가 다르고, 서로 다른 연구의 수치만으로 제품을 직접 비교하기는 어렵습니다.\n\n사용할 때 확인할 점\n치료 반응과 소화기 증상을 살피며 의료진이 용량을 조절합니다. 먹는 피임약을 사용 중이라면 치료를 시작하기 전에 다른 효과적인 피임 방법을 상담하세요. 실제 공급과 조제 가능 여부는 의료기관에 확인하세요.\n\n흔한 불편과 바로 진료가 필요한 증상\n메스꺼움, 구토, 설사, 변비가 생길 수 있습니다. 심한 복통이 계속되거나 구토로 물을 마시기 어렵다면 바로 진료받으세요. 임신 중이거나 임신을 계획 중인 경우, 췌장염·담낭질환 병력이나 본인·가족의 갑상선 수질암 병력이 있는 경우는 처방 전에 알리세요. 수술이나 수면내시경 전에는 주사 제품명과 마지막 투여일을 시술팀에 알려주세요.",
   "url": "https://nedrug.mfds.go.kr/pbp/CCBBB01/getItemDetailCache?cacheSeq=202603059"
  }
@@ -1943,25 +1908,22 @@ const lipidMedicines = [
   "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
   "medicines": [
    {
-    "id": "lipitor",
-    "name": "리피토",
-    "ingredient": "아토르바스타틴",
-    "desc": "성분명\n아토르바스타틴\n\nLDL 콜레스테롤을 낮추는 대표 먹는 약입니다. 심근경색·뇌경색 예방을 위해 사용하며, 약과 용량은 환자의 위험과 LDL 목표에 맞춰 정합니다. 새 근육통이나 근력 저하가 생기면 처방한 곳에 알려주세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A6%AC%ED%94%BC%ED%86%A0&searchYn=true"
+    "id": "atorvastatin",
+    "name": "아토르바스타틴",
+    "desc": "성분명\n아토르바스타틴\n\nLDL 콜레스테롤을 낮추는 대표 먹는 약입니다. 심근경색·뇌경색 예방을 위해 사용하며, 약과 용량은 환자의 위험과 LDL 목표에 맞춰 정합니다. 새 근육통이나 근력 저하가 생기면 처방한 곳에 알려주세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view"
    },
    {
-    "id": "crestor",
-    "name": "크레스토",
-    "ingredient": "로수바스타틴",
-    "desc": "성분명\n로수바스타틴\n\nLDL 콜레스테롤을 낮추는 대표 먹는 약입니다. 심근경색·뇌경색 예방을 위해 사용하며, 약과 용량은 환자의 위험과 LDL 목표에 맞춰 정합니다. 새 근육통이나 근력 저하가 생기면 처방한 곳에 알려주세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%81%AC%EB%A0%88%EC%8A%A4%ED%86%A0&searchYn=true"
+    "id": "rosuvastatin",
+    "name": "로수바스타틴",
+    "desc": "성분명\n로수바스타틴\n\nLDL 콜레스테롤을 낮추는 대표 먹는 약입니다. 심근경색·뇌경색 예방을 위해 사용하며, 약과 용량은 환자의 위험과 LDL 목표에 맞춰 정합니다. 새 근육통이나 근력 저하가 생기면 처방한 곳에 알려주세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view"
    },
    {
-    "id": "livaro",
-    "name": "리바로",
-    "ingredient": "피타바스타틴",
-    "desc": "성분명\n피타바스타틴\n\nLDL 콜레스테롤을 낮추는 대표 먹는 약입니다. 심근경색·뇌경색 예방을 위해 사용하며, 약과 용량은 환자의 위험과 LDL 목표에 맞춰 정합니다. 새 근육통이나 근력 저하가 생기면 처방한 곳에 알려주세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A6%AC%EB%B0%94%EB%A1%9C&searchYn=true"
+    "id": "pitavastatin",
+    "name": "피타바스타틴",
+    "desc": "성분명\n피타바스타틴\n\nLDL 콜레스테롤을 낮추는 대표 먹는 약입니다. 심근경색·뇌경색 예방을 위해 사용하며, 약과 용량은 환자의 위험과 LDL 목표에 맞춰 정합니다. 새 근육통이나 근력 저하가 생기면 처방한 곳에 알려주세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view"
    }
   ]
  },
@@ -1972,11 +1934,10 @@ const lipidMedicines = [
   "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
   "medicines": [
    {
-    "id": "ezetrol",
-    "name": "이지트롤",
-    "ingredient": "에제티미브",
-    "desc": "성분명\n에제티미브\n\n장에서 콜레스테롤이 흡수되는 양을 줄이는 먹는 약입니다. LDL이 목표에 도달하지 않았을 때 스타틴에 더하거나, 상황에 따라 단독으로 사용할 수 있습니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%9D%B4%EC%A7%80%ED%8A%B8%EB%A1%A4&searchYn=true"
+    "id": "ezetimibe",
+    "name": "에제티미브",
+    "desc": "성분명\n에제티미브\n\n장에서 콜레스테롤이 흡수되는 양을 줄이는 먹는 약입니다. LDL이 목표에 도달하지 않았을 때 스타틴에 더하거나, 상황에 따라 단독으로 사용할 수 있습니다.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view"
    }
   ]
  },
@@ -1987,18 +1948,16 @@ const lipidMedicines = [
   "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
   "medicines": [
    {
-    "id": "rosuzet",
-    "name": "로수젯",
-    "ingredient": "로수바스타틴 + 에제티미브",
-    "desc": "성분명\n로수바스타틴 + 에제티미브\n\nLDL을 낮추는 두 성분을 한 알에 담은 약입니다. 따로 복용하던 스타틴이나 에제티미브와 겹치지 않는지 처방전이나 약 봉투를 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A1%9C%EC%88%98%EC%A0%AF&searchYn=true"
+    "id": "rosuvastatin-ezetimibe",
+    "name": "로수바스타틴 + 에제티미브",
+    "desc": "성분명\n로수바스타틴 + 에제티미브\n\nLDL을 낮추는 두 성분을 한 알에 담은 약입니다. 따로 복용하던 스타틴이나 에제티미브와 겹치지 않는지 처방전이나 약 봉투를 확인하세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view"
    },
    {
-    "id": "pevarozet",
-    "name": "페바로젯",
-    "ingredient": "피타바스타틴 + 에제티미브",
-    "desc": "성분명\n피타바스타틴 + 에제티미브\n\nLDL을 낮추는 두 성분을 한 알에 담은 약입니다. 따로 복용하던 스타틴이나 에제티미브와 겹치지 않는지 처방전이나 약 봉투를 확인하세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%8E%98%EB%B0%94%EB%A1%9C%EC%A0%AF&searchYn=true"
+    "id": "pitavastatin-ezetimibe",
+    "name": "피타바스타틴 + 에제티미브",
+    "desc": "성분명\n피타바스타틴 + 에제티미브\n\nLDL을 낮추는 두 성분을 한 알에 담은 약입니다. 따로 복용하던 스타틴이나 에제티미브와 겹치지 않는지 처방전이나 약 봉투를 확인하세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view"
    }
   ]
  },
@@ -2009,18 +1968,16 @@ const lipidMedicines = [
   "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
   "medicines": [
    {
-    "id": "repatha",
-    "name": "레파타",
-    "ingredient": "에볼로쿠맙",
-    "desc": "성분명\n에볼로쿠맙\n\n혈액 속 LDL을 제거하는 데 관여하는 수용체를 보호해 LDL을 낮추는 주사제입니다. 가족성 고콜레스테롤혈증 등 적응증이 맞는 경우에 사용합니다. 주사 간격은 제품과 처방에 따라 다릅니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A0%88%ED%8C%8C%ED%83%80&searchYn=true"
+    "id": "evolocumab",
+    "name": "에볼로쿠맙",
+    "desc": "성분명\n에볼로쿠맙\n\n혈액 속 LDL을 제거하는 데 관여하는 수용체를 보호해 LDL을 낮추는 주사제입니다. 가족성 고콜레스테롤혈증 등 적응증이 맞는 경우에 사용합니다. 주사 간격은 제품과 처방에 따라 다릅니다.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view"
    },
    {
-    "id": "praluent",
-    "name": "프랄런트",
-    "ingredient": "알리로쿠맙",
-    "desc": "성분명\n알리로쿠맙\n\n혈액 속 LDL을 제거하는 데 관여하는 수용체를 보호해 LDL을 낮추는 주사제입니다. 가족성 고콜레스테롤혈증 등 적응증이 맞는 경우에 사용합니다. 주사 간격은 제품과 처방에 따라 다릅니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%ED%94%84%EB%9E%84%EB%9F%B0%ED%8A%B8&searchYn=true"
+    "id": "alirocumab",
+    "name": "알리로쿠맙",
+    "desc": "성분명\n알리로쿠맙\n\n혈액 속 LDL을 제거하는 데 관여하는 수용체를 보호해 LDL을 낮추는 주사제입니다. 가족성 고콜레스테롤혈증 등 적응증이 맞는 경우에 사용합니다. 주사 간격은 제품과 처방에 따라 다릅니다.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view"
    }
   ]
  },
@@ -2031,11 +1988,10 @@ const lipidMedicines = [
   "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
   "medicines": [
    {
-    "id": "leqvio",
-    "name": "렉비오",
-    "ingredient": "인클리시란",
-    "desc": "성분명\n인클리시란\n\n간에서 PCSK9 단백질이 만들어지는 양을 줄여 LDL을 낮추는 주사입니다. 의료진이 정한 주사 일정을 확인하세요. 주사 부위에 통증이나 발적이 생길 수 있습니다.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A0%89%EB%B9%84%EC%98%A4&searchYn=true"
+    "id": "inclisiran",
+    "name": "인클리시란",
+    "desc": "성분명\n인클리시란\n\n간에서 PCSK9 단백질이 만들어지는 양을 줄여 LDL을 낮추는 주사입니다. 의료진이 정한 주사 일정을 확인하세요. 주사 부위에 통증이나 발적이 생길 수 있습니다.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view"
    }
   ]
  },
@@ -2046,11 +2002,10 @@ const lipidMedicines = [
   "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
   "medicines": [
    {
-    "id": "lipidil",
-    "name": "리피딜슈프라",
-    "ingredient": "페노피브레이트",
-    "desc": "성분명\n페노피브레이트\n\n주로 중성지방을 낮추는 먹는 약입니다. 콩팥 기능과 함께 복용하는 약에 따라 사용이 달라집니다. 스타틴을 쓰고 있다면 처방 전에 알리세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EB%A6%AC%ED%94%BC%EB%94%9C%EC%8A%88%ED%94%84%EB%9D%BC&searchYn=true"
+    "id": "fenofibrate",
+    "name": "페노피브레이트",
+    "desc": "성분명\n페노피브레이트\n\n주로 중성지방을 낮추는 먹는 약입니다. 콩팥 기능과 함께 복용하는 약에 따라 사용이 달라집니다. 스타틴을 쓰고 있다면 처방 전에 알리세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view"
    }
   ]
  },
@@ -2061,11 +2016,10 @@ const lipidMedicines = [
   "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view",
   "medicines": [
    {
-    "id": "omacor",
-    "name": "오마코",
-    "ingredient": "오메가-3-산에틸에스테르90",
-    "desc": "성분명\n오메가-3-산에틸에스테르90\n\n높은 중성지방을 낮추기 위해 쓰는 전문의약품입니다. 복용 중인 건강기능식품과 항응고제·항혈소판제는 의료진에게 알려주세요.\n\n제품의 함량과 용법은 처방전과 약 봉투에서 확인하세요.",
-    "url": "https://nedrug.mfds.go.kr/searchDrug?itemName=%EC%98%A4%EB%A7%88%EC%BD%94&searchYn=true"
+    "id": "omega3-ethyl-esters",
+    "name": "오메가-3-산에틸에스테르90",
+    "desc": "성분명\n오메가-3-산에틸에스테르90\n\n높은 중성지방을 낮추기 위해 쓰는 전문의약품입니다. 복용 중인 건강기능식품과 항응고제·항혈소판제는 의료진에게 알려주세요.\n\n처방받은 약의 제품명과 함량, 용법은 처방전과 약 봉투에서 확인하세요.",
+    "url": "https://www.lipid.or.kr/reference/guideline.php?boardid=guideline&idx=1456&mode=view"
    }
   ]
  }
@@ -2084,7 +2038,7 @@ const gastroscopyGuides = [
  {
   "id": "preparation",
   "name": "검사 전 준비사항",
-  "desc": "예약할 때\n검사 시간, 음식 금식 시작 시간, 물을 마실 수 있는 마지막 시간, 복용약 안내를 확인하세요. 검사 기관이 정한 시간부터 음식과 음료를 피하세요. 금식을 지키지 못했다면 방문 전에 검사실에 연락하세요.\n\n미리 알려야 할 내용\n• 아스피린·클로피도그렐 같은 항혈소판제, 와파린 등 항응고제, 당뇨약·인슐린, 위고비·마운자로 등 주사제를 쓰는 경우 약 이름과 마지막 복용·투여일을 알려주세요.\n• 약은 스스로 끊거나 용량을 바꾸지 마세요. 검사 기관과 처방 의료진에게 당일 복용 여부를 확인하세요.\n• 약 알레르기, 이전 진정제 이상반응, 수면무호흡, 심장·폐질환, 흔들리는 치아나 틀니가 있다면 알려주세요.\n\n수면 위내시경이라면\n보호자 동행과 귀가 방법을 미리 정하세요. 검사 후 24시간 동안 운전이나 기계 조작을 피하세요.",
+  "desc": "예약할 때\n검사 시간, 음식 금식 시작 시간, 물을 마실 수 있는 마지막 시간, 복용약 안내를 확인하세요. 검사 기관이 정한 시간부터 음식과 음료를 피하세요. 금식을 지키지 못했다면 방문 전에 검사실에 연락하세요.\n\n미리 알려야 할 내용\n• 아스피린·클로피도그렐 같은 항혈소판제, 와파린 등 항응고제, 당뇨약·인슐린, 세마글루티드·터제파타이드 같은 GLP-1 계열 주사제를 쓰는 경우 약 이름과 마지막 복용·투여일을 알려주세요.\n• 약은 스스로 끊거나 용량을 바꾸지 마세요. 검사 기관과 처방 의료진에게 당일 복용 여부를 확인하세요.\n• 약 알레르기, 이전 진정제 이상반응, 수면무호흡, 심장·폐질환, 흔들리는 치아나 틀니가 있다면 알려주세요.\n\n수면 위내시경이라면\n보호자 동행과 귀가 방법을 미리 정하세요. 검사 후 24시간 동안 운전이나 기계 조작을 피하세요.",
   "url": "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5258"
  },
  {
@@ -2203,7 +2157,7 @@ const drugSummaries = {
    "메스꺼움, 구토, 설사 또는 변비가 생길 수 있습니다."
   ],
   "gip-glp1": [
-   "마운자로는 제2형 당뇨병 혈당 조절 및 허가 조건을 충족하는 성인 체중 관리에 사용합니다.",
+   "터제파타이드는 제2형 당뇨병 혈당 조절 및 허가 조건을 충족하는 성인 체중 관리에 사용합니다.",
    "당뇨병 치료 목적의 급여 등재 여부와 개별 인정기준을 처방 전에 확인하세요. 체중 관리 비용과는 별도로 판단합니다.",
    "메스꺼움, 구토, 설사, 변비가 생길 수 있습니다. 인슐린이나 설포닐우레아를 함께 쓰면 저혈당 위험이 높아질 수 있습니다."
   ],
@@ -2303,22 +2257,22 @@ const drugSummaries = {
   ]
  },
  "injection": {
-  "wegovy": [
+  "semaglutide": [
    "성인과 별도 조건을 충족하는 청소년의 체중 관리에 사용합니다.",
    "비만 치료 목적으로 처방하는 비용은 일반적으로 건강보험이 적용되지 않습니다. 다른 허가 적응증으로 쓰는 경우 해당 품목과 적응증의 기준을 따로 확인합니다.",
    "메스꺼움, 설사, 변비, 구토가 대표적입니다. 심한 복통이 계속되면 진료받으세요."
   ],
-  "mounjaro": [
+  "tirzepatide": [
    "성인의 체중 관리와 제2형 당뇨병의 혈당 조절에 각각 허가 조건이 있습니다.",
    "비만 치료 목적으로 처방하는 비용은 일반적으로 건강보험이 적용되지 않습니다. 다른 허가 적응증으로 쓰는 경우 해당 품목과 적응증의 기준을 따로 확인합니다.",
    "메스꺼움, 설사, 변비, 구토가 대표적입니다. 심한 복통이 계속되면 진료받으세요."
   ],
-  "saxenda": [
+  "liraglutide": [
    "성인과 별도 조건을 충족하는 청소년의 체중 관리에 사용합니다.",
    "비만 치료 목적으로 처방하는 비용은 일반적으로 건강보험이 적용되지 않습니다. 다른 허가 적응증으로 쓰는 경우 해당 품목과 적응증의 기준을 따로 확인합니다.",
    "메스꺼움, 설사, 변비, 구토가 대표적입니다. 심한 복통이 계속되면 진료받으세요."
   ],
-  "epe": [
+  "efpeglenatide": [
    "당뇨병이 없는 성인 중 허가된 BMI 및 동반질환 기준을 충족할 때 체중 관리에 사용합니다.",
    "비만 치료 목적으로 처방하는 비용은 일반적으로 건강보험이 적용되지 않습니다. 다른 허가 적응증으로 쓰는 경우 해당 품목과 적응증의 기준을 따로 확인합니다.",
    "메스꺼움, 설사, 변비, 구토가 대표적입니다. 심한 복통이 계속되면 진료받으세요."
@@ -2326,46 +2280,46 @@ const drugSummaries = {
  }
 };
 const drugSummaryOverrides = {
- "jardiance": [
+ "empagliflozin": [
   "제2형 당뇨병의 혈당 조절 외에도 성인 만성 심부전·만성콩팥병 등 품목 허가 조건에 따라 사용합니다."
  ],
- "forsuga": [
+ "dapagliflozin": [
   "제2형 당뇨병의 혈당 조절과 성인 만성 심부전·만성콩팥병 등에 품목 허가 조건에 따라 사용합니다."
  ],
- "enblo": [
+ "enavogliflozin": [
   "제2형 당뇨병의 혈당 조절에 사용합니다.",
   "제2형 당뇨병에서 기존 치료와 혈당 조절 상태, 허용되는 병용 조합을 당뇨병용제 일반원칙에 따라 확인합니다."
  ],
- "ozempic": [
+ "semaglutide": [
   "제2형 당뇨병의 혈당 조절에 사용하는 세마글루티드 주사입니다.",
-  "오젬픽 개별 급여기준에 따라 이전 치료, 혈당 조절 상태, 병용요법 조건을 확인합니다."
+  "세마글루티드(당뇨병용) 개별 급여기준에 따라 이전 치료, 혈당 조절 상태, 병용요법 조건을 확인합니다."
  ],
- "trulicity": [
+ "dulaglutide": [
   "제2형 당뇨병 혈당 조절에 사용하는 둘라글루타이드 주사입니다.",
-  "트루리시티의 치료 이력과 병용요법 조건을 확인합니다."
+  "둘라글루타이드의 치료 이력과 병용요법 조건을 확인합니다."
  ],
- "repatha": [
+ "evolocumab": [
   "원발성 고콜레스테롤혈증과 혼합형 이상지질혈증, 동형접합 가족성 고콜레스테롤혈증 등에 사용합니다. 확립된 죽상경화성 심혈관질환에서는 심혈관 사건 위험 감소 적응증도 있습니다."
  ],
- "praluent": [
+ "alirocumab": [
   "성인의 원발성 고콜레스테롤혈증, 혼합형 이상지질혈증 및 허가된 심혈관 위험 감소 적응증에 사용합니다."
  ],
- "trajenta-duo": [
+ "linagliptin-metformin": [
   null,
   null,
   "메트포르민으로 인한 설사, 메스꺼움, 복부 불편이 생길 수 있습니다."
  ],
- "jardiance-duo": [
+ "empagliflozin-metformin": [
   null,
   null,
   "위장 불편, 생식기 곰팡이 감염, 소변 증가나 탈수가 생길 수 있습니다."
  ],
- "enblomet": [
+ "enavogliflozin-metformin": [
   null,
   null,
   "위장 불편, 생식기 곰팡이 감염, 소변 증가나 탈수가 생길 수 있습니다."
  ],
- "zemidapa": [
+ "gemigliptin-dapagliflozin": [
   null,
   null,
   "생식기 곰팡이 감염, 소변 증가나 탈수가 생길 수 있습니다."
@@ -2396,17 +2350,17 @@ function drugSummary(topic, family, medicine) {
  details.className = 'medicine-summary';
  details.append(element('h4', '허가사항·급여기준·대표 부작용'));
  const records = element('dl');
- const productInfo = medicine ? drugSummaryOverrides[medicine.id] : undefined;
+ const productInfo = medicine && topic !== 'injection' ? drugSummaryOverrides[medicine.id] : undefined;
  for (const [index, label] of ['허가사항', '급여기준', '대표 부작용'].entries()) {
   records.append(element('dt', label), element('dd', productInfo?.[index] ?? common[index]));
  }
  details.append(records);
  const productCoverage = {
-  repatha: ['심평원 · 레파타 개별 급여기준', 'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20240301&mtgMtrRegSno=0004&sno=1'],
-  praluent: ['심평원 · 프랄런트 개별 급여기준', 'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20240301&mtgMtrRegSno=0003&sno=1'],
-  ozempic: ['대한당뇨병학회 · 오젬픽 급여기준 질의응답', 'https://diabetes.or.kr/bbs/download.php?code=insurance&number=3100']
+  evolocumab: ['심평원 · 에볼로쿠맙 개별 급여기준', 'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20240301&mtgMtrRegSno=0004&sno=1'],
+  alirocumab: ['심평원 · 알리로쿠맙 개별 급여기준', 'https://www.hira.or.kr/rc/insu/insuadtcrtr/InsuAdtCrtrPopup.do?mtgHmeDd=20240301&mtgMtrRegSno=0003&sno=1'],
+  semaglutide: ['대한당뇨병학회 · 세마글루티드(당뇨병용) 급여기준 질의응답', 'https://diabetes.or.kr/bbs/download.php?code=insurance&number=3100']
  };
- const [referenceTitle, referenceUrl] = productCoverage[medicine?.id] ?? drugCoverageLinks[topic];
+ const [referenceTitle, referenceUrl] = (topic !== 'injection' && productCoverage[medicine?.id]) || drugCoverageLinks[topic];
  const reference = element('p');
  reference.append(link(referenceUrl, referenceTitle));
  if (medicine?.url) reference.append(' · ', link(medicine.url, '식약처 품목 허가정보'));
@@ -2429,7 +2383,7 @@ for (const [topic, products] of productGuides) {
  menu.hidden = true;
  const overviewLabel = (isGastroscopy || isColonoscopy) ? '검사 후 주의사항' : isLipidResult ? '한눈에 보기' : topic.startsWith('vaccination-') ? '접종 안내' : '약물 안내';
  const overviewLink = element('a', overviewLabel);
- overviewLink.href = '/#' + topic;
+ overviewLink.href = '/' + topic;
  menu.append(overviewLink);
  productMenus.set(topic, { menu, overviewLink });
  overview.before(menu);
@@ -2437,7 +2391,7 @@ for (const [topic, products] of productGuides) {
  for (const product of products) {
   const route = topic + '-' + product.id;
   const itemLink = element('a', product.name);
-  itemLink.href = '/#' + route;
+  itemLink.href = '/' + route;
   if (isGastroscopy && product.id === 'preparation') menu.prepend(itemLink);
   else menu.append(itemLink);
   const guide = article({ title: product.title ?? product.name, content: product.desc, url: product.url });
@@ -2445,7 +2399,7 @@ for (const [topic, products] of productGuides) {
    const illustrations = document.getElementById('helicobacter-illustrations');
    guide.querySelector('.content').prepend(illustrations.content.cloneNode(true));
   }
-  if (topic === 'vaccination-pneumococcal' && ['prevenar20', 'capvaxive'].includes(product.id)) {
+  if (topic === 'vaccination-pneumococcal' && ['pcv20', 'pcv21'].includes(product.id)) {
    const comparison = document.getElementById('pneumococcal-comparison');
    guide.querySelector('.content').append(comparison.content.cloneNode(true));
   }
@@ -2473,14 +2427,14 @@ for (const [topic, products] of productGuides) {
    medicineMenu.setAttribute('aria-label', product.name + (product.subguides ? ' 하위 메뉴' : ' 약물명'));
    medicineMenu.hidden = true;
    const classLink = element('a', product.subguides ? '위암 안내' : '계열 안내');
-   classLink.href = '/#' + route;
+   classLink.href = '/' + route;
    medicineMenu.append(classLink);
    medicineMenus.set(route, { menu: medicineMenu, classLink });
    guide.before(medicineMenu);
    for (const medicine of subguides) {
     const medicineRoute = route + '-' + medicine.id;
     const medicineLink = element('a', medicine.ingredient ? medicine.name + ' · ' + medicine.ingredient : medicine.name);
-    medicineLink.href = '/#' + medicineRoute;
+    medicineLink.href = '/' + medicineRoute;
     medicineMenu.append(medicineLink);
     const medicineGuide = article({ title: medicine.name, content: medicine.desc ?? '', url: medicine.url });
     if (product.subguides) {
@@ -2498,13 +2452,16 @@ for (const [topic, products] of productGuides) {
 }
 
 function showSection() {
- const requestedHash = location.hash.slice(1);
- const hash = requestedHash === 'colonoscopy' ? 'endoscopy-colonoscopy' : requestedHash;
+ const requestedHash = routeFromLocation();
+ const hash = requestedHash;
  const product = research ? undefined : productRoutes.get(hash);
  const topic = product?.topic ?? hash;
  const selected = research ? 'research' : topics.get(topic) ?? (sections.has(topic) ? topic : 'diet');
  const home = !research && !requestedHash;
  document.body.classList.toggle('is-library-home', home);
+ const searchBox = document.getElementById('site-search');
+ if (home) document.querySelector('.hero .shell').append(searchBox);
+ else document.querySelector('.site-header .tabs').before(searchBox);
  readingPanels.hidden = home;
  homeTopics.hidden = !home;
  heroKicker.hidden = !home;
@@ -2512,7 +2469,10 @@ function showSection() {
   const sectionTitle = document.getElementById(sections.get(selected).getAttribute('aria-labelledby')).textContent;
   pageHeading.textContent = home ? homeHeading : sectionTitle;
   pageIntro.textContent = home ? homeIntro : '';
-  document.title = home ? homeTitle : sectionTitle + ' | 백세 교육서재';
+  const routeLabel = product ? product.itemLink.textContent : topics.has(hash) ? topicLinks.find(link => link.dataset.topic === hash)?.textContent.trim() : '';
+  document.title = home ? homeTitle : (routeLabel ? routeLabel + ' · ' : '') + sectionTitle + ' | 백세 교육서재';
+  const canonical = document.querySelector('link[rel="canonical"]');
+  if (canonical) canonical.href = location.origin + (home ? '/' : '/' + hash);
  }
  const selectedTopic = !research && topics.has(topic) ? topic : topicLinks.find(link => link.dataset.topicGroup === selected)?.dataset.topic;
  for (const [key, { menu, overviewLink }] of productMenus) {
@@ -2560,6 +2520,10 @@ function showSection() {
  if (showDiet) dietTab.setAttribute('aria-current', 'location');
  else dietTab.removeAttribute('aria-current');
 
+ for (const nav of document.querySelectorAll('.condition-nav:not([hidden])')) {
+  const current = nav.querySelector('[aria-current]');
+  if (current && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = current.offsetLeft - nav.offsetLeft - 16;
+ }
  const activeTab = primaryLinks.find(link => link.hasAttribute('aria-current'));
  if (activeTab) {
   const nav = activeTab.parentElement;
@@ -2576,10 +2540,27 @@ if (research) {
  document.getElementById('intro').textContent = '연구의 주요 결과와 한계를 확인할 수 있습니다.';
  document.getElementById('research-link').setAttribute('aria-current', 'page');
 }
-window.addEventListener('hashchange', () => {
+function navigate() {
  showSection();
  window.scrollTo(0, 0);
  pageHeading.focus({ preventScroll: true });
+}
+if (!research && location.hash && isKnownRoute(routeFromLocation())) history.replaceState(null, '', '/' + routeFromLocation());
+document.addEventListener('click', event => {
+ if (research || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+ const anchor = event.target.closest('a[href]');
+ if (!anchor || anchor.target || anchor.origin !== location.origin) return;
+ const route = anchor.pathname.slice(1);
+ if (anchor.pathname !== '/' && !isKnownRoute(route)) return;
+ event.preventDefault();
+ if (anchor.pathname !== location.pathname || location.hash) history.pushState(null, '', anchor.pathname);
+ navigate();
+});
+window.addEventListener('popstate', navigate);
+window.addEventListener('hashchange', () => {
+ const route = routeFromLocation();
+ if (isKnownRoute(route)) history.replaceState(null, '', '/' + route);
+ navigate();
 });
 showSection();
 
@@ -2641,7 +2622,9 @@ function printMaterial(title, body) {
  const sheet = document.getElementById('print-material');
  const copy = body.cloneNode(true);
  copy.querySelector('.lipid-form')?.remove();
- sheet.replaceChildren(element('p', '백세내과의원'), element('h1', title), copy);
+ const note = element('p', printNote());
+ note.className = 'print-note';
+ sheet.replaceChildren(element('p', '백세내과의원'), element('h1', title), copy, note);
  document.body.classList.add('printing-material');
  window.print();
 }
@@ -2785,6 +2768,8 @@ async function downloadMaterial(title, body) {
  } else {
   write(bodyText, 12, 6);
  }
+ y += 4;
+ write(printNote(), 9, 5);
  pdf.save(title.replace(/[<>:"/\\|?*]/g, '-') + '.pdf');
 }
 
@@ -2870,12 +2855,12 @@ injectionGuide.append(materialActions(
 ));
 
 const educationComics = {/* PUBLIC_EDUCATION_COMICS */};
-function clinicComic(slug, spec) {
+function clinicComic(slug, spec, label) {
  const [imageName, title, lines] = spec;
  const section = element('section');
  section.className = 'education-comic education-comic--clinic';
  section.setAttribute('data-education-comic', '');
- const heading = element('h3', '웹툰으로 다시 보는 진료실');
+ const heading = element('h3', '웹툰으로 다시 보는 진료실' + (label ? ' · ' + label : ''));
  heading.id = slug + '-comic-title';
  heading.className = 'education-comic-heading';
  section.setAttribute('aria-labelledby', heading.id);
@@ -2928,7 +2913,7 @@ for (const topic of topicLinks) {
  const slug = topic.dataset.topic;
  const guide = document.getElementById('topic-' + slug);
  const body = guide.querySelector('.guide-body');
- if (Object.hasOwn(educationComics, slug)) body.append(clinicComic(slug, educationComics[slug]));
+ if (Object.hasOwn(educationComics, slug)) body.append(clinicComic(slug, educationComics[slug], (document.getElementById(topic.dataset.topicGroup + '-title')?.textContent ?? '') + ' ' + topic.textContent.trim()));
  const comic = body.querySelector('[data-education-comic]');
  // Leave urgent instructions and the clinician's intake form first, with no bypass.
  if (comic && !slug.endsWith('-urgent') && slug !== 'dyslipidemia-interview') addComicJump(guide, comic);
@@ -2942,12 +2927,133 @@ if (!research) {
   const type = item.id === 'clinic-education-strength' ? 'strength' : 'aerobic';
   const container = document.getElementById('exercise-' + type + '-guides');
   container.dataset.exerciseTopic = 'exercise-' + type;
-  container.hidden = type !== (location.hash === '#exercise-strength' ? 'strength' : 'aerobic');
+  container.hidden = type !== (routeFromLocation() === 'exercise-strength' ? 'strength' : 'aerobic');
   const guide = article(item);
   guide.open = true;
   container.append(guide);
  }
 }
+
+const SITE_INFO = {/* SITE_INFO */};
+const DISCLAIMER = '이 자료는 일반적인 건강 정보이며 진료를 대신하지 않습니다. 약을 바꾸거나 끊기 전에는 진료팀과 상의하세요.';
+function formatDate(value) {
+ const [y, m, d] = String(value ?? '').split('-').map(Number);
+ return y ? y + '년 ' + m + '월 ' + d + '일' : '';
+}
+function printNote() {
+ return '감수 ' + (SITE_INFO.reviewer ?? '') + ' · ' + DISCLAIMER + ' 문의 ' + (SITE_INFO.phone ?? '');
+}
+for (const panel of document.querySelectorAll('#reading-panels > section[id^="panel-"]')) {
+ const key = panel.id.slice('panel-'.length);
+ const note = element('aside');
+ note.className = 'review-note';
+ note.setAttribute('aria-label', '감수와 이용 안내');
+ const meta = element('p');
+ meta.className = 'review-meta';
+ meta.append(element('strong', '감수'), ' ' + (SITE_INFO.reviewer ?? ''));
+ const updated = formatDate(SITE_INFO.updated?.[key]);
+ if (updated) meta.append(element('span', '·'), element('strong', '최종 수정'), ' ' + updated);
+ note.append(meta, element('p', DISCLAIMER));
+ panel.append(note);
+}
+
+// Larger text for older readers; remembered on this device only.
+const textSizeToggle = document.getElementById('text-size-toggle');
+function applyTextSize(large) {
+ document.documentElement.classList.toggle('large-text', large);
+ textSizeToggle.setAttribute('aria-pressed', String(large));
+ textSizeToggle.lastChild.textContent = large ? '글자 보통' : '글자 크게';
+}
+try { applyTextSize(localStorage.getItem('text-size') === 'large'); } catch { applyTextSize(false); }
+textSizeToggle.addEventListener('click', () => {
+ const large = !document.documentElement.classList.contains('large-text');
+ applyTextSize(large);
+ try { localStorage.setItem('text-size', large ? 'large' : 'normal'); } catch {}
+});
+
+// Search across every guide on the page.
+const searchToggle = document.getElementById('search-toggle');
+const siteSearch = document.getElementById('site-search');
+const searchInput = document.getElementById('search-input');
+const searchResults = document.getElementById('search-results');
+const searchStatus = document.getElementById('search-status');
+let searchIndex;
+const normalize = text => text.toLowerCase().replace(/\s+/g, '');
+function buildSearchIndex() {
+ const entries = [];
+ const sectionTitle = node => {
+  const panel = node.closest('section[id^="panel-"]');
+  return panel ? document.getElementById(panel.getAttribute('aria-labelledby'))?.textContent ?? '' : '';
+ };
+ const add = (route, title, node) => {
+  if (!node) return;
+  const parts = [];
+  const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
+   acceptNode: text => text.parentElement.closest('summary, nav, button, script, style, .material-actions, .review-note') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
+  while (walker.nextNode()) parts.push(walker.currentNode.nodeValue);
+  const text = parts.join(' ').replace(/\s+/g, ' ').trim();
+  entries.push({ route, title, group: sectionTitle(node), text, key: normalize(title + ' ' + text), titleKey: normalize(title) });
+ };
+ for (const link of topicLinks) add(link.dataset.topic, link.textContent.trim(), document.getElementById('topic-' + link.dataset.topic));
+ for (const [route, entry] of productRoutes) add(route, entry.itemLink.textContent, entry.guide);
+ add('diet', '체중 관리 식단', document.getElementById('panel-diet'));
+ add('injection', '체중 관리 주사제 안내', document.getElementById('weight-injection-guide'));
+ for (const container of document.querySelectorAll('[data-exercise-topic]')) add(container.dataset.exerciseTopic, container.dataset.exerciseTopic === 'exercise-strength' ? '근력운동' : '유산소 운동', container);
+ return entries;
+}
+function snippet(text, term) {
+ const index = text.toLowerCase().indexOf(term.toLowerCase());
+ if (index < 0) return text.slice(0, 70) + (text.length > 70 ? '…' : '');
+ const start = Math.max(0, index - 30);
+ return (start ? '…' : '') + text.slice(start, index + term.length + 40) + '…';
+}
+function runSearch() {
+ const query = searchInput.value.trim();
+ searchResults.replaceChildren();
+ if (!query) {
+  searchResults.hidden = true;
+  searchStatus.textContent = '';
+  return;
+ }
+ searchIndex ??= buildSearchIndex();
+ const terms = query.split(/\s+/).map(normalize).filter(Boolean);
+ const matches = searchIndex
+  .filter(entry => terms.every(term => entry.key.includes(term)))
+  .map(entry => ({ entry, score: terms.filter(term => entry.titleKey.includes(term)).length * 10 - entry.route.split('-').length }))
+  .sort((a, b) => b.score - a.score)
+  .slice(0, 12);
+ for (const { entry } of matches) {
+  const item = element('li');
+  const anchor = element('a');
+  anchor.href = '/' + entry.route;
+  anchor.append(element('strong', entry.title));
+  if (entry.group && entry.group !== entry.title) anchor.append(element('span', entry.group));
+  anchor.append(element('small', snippet(entry.text, query.split(/\s+/)[0])));
+  item.append(anchor);
+  searchResults.append(item);
+ }
+ searchResults.hidden = !matches.length;
+ searchStatus.textContent = matches.length ? '검색 결과 ' + matches.length + '건' : '검색 결과가 없습니다. 다른 낱말로 찾아보세요.';
+}
+searchInput.addEventListener('input', runSearch);
+document.getElementById('search-form').addEventListener('submit', event => {
+ event.preventDefault();
+ searchResults.querySelector('a')?.click();
+});
+searchResults.addEventListener('click', event => {
+ if (!event.target.closest('a')) return;
+ searchInput.value = '';
+ runSearch();
+ if (!document.body.classList.contains('is-library-home')) setSearchOpen(false);
+});
+function setSearchOpen(open) {
+ siteSearch.classList.toggle('is-open', open);
+ searchToggle.setAttribute('aria-expanded', String(open));
+ if (open) searchInput.focus();
+}
+searchToggle.addEventListener('click', () => setSearchOpen(!siteSearch.classList.contains('is-open')));
+if (research) searchToggle.hidden = true;
 
 async function load() {
  const groups = research

@@ -1,6 +1,9 @@
 import fs from 'node:fs';
 import { clinicMaterials } from './worker/clinic-materials.js';
 import { educationComics } from './worker/education-comics.js';
+import { siteInfo } from './site-info.mjs';
+import { collectRoutes, headTags, sitemapXml, robotsTxt } from './seo.mjs';
+import { createHash } from 'node:crypto';
 
 fs.mkdirSync('dist/server',{recursive:true});
 fs.mkdirSync('dist/.openai',{recursive:true});
@@ -17,12 +20,28 @@ const exerciseGuides = exerciseGuideIds.map(id => {
 const exerciseGuideJson = JSON.stringify(exerciseGuides).replaceAll('<', '\\u003c');
 const publicHtml=fs.readFileSync('public.html','utf8')
  .replace('[/* PUBLIC_EXERCISE_GUIDES */]', () => exerciseGuideJson)
- .replace('{/* PUBLIC_EDUCATION_COMICS */}', () => JSON.stringify(educationComics).replaceAll('<', '\\u003c'));
+ .replace('{/* PUBLIC_EDUCATION_COMICS */}', () => JSON.stringify(educationComics).replaceAll('<', '\\u003c'))
+ .replace('{/* SITE_INFO */}', () => JSON.stringify({ reviewer: siteInfo.reviewer, updated: siteInfo.updated, phone: siteInfo.phone }).replaceAll('<', '\\u003c'));
+const escapeHtml = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const filledHtml = publicHtml
+ .replaceAll('%%CLINIC_NAME%%', escapeHtml(siteInfo.clinicName))
+ .replaceAll('%%ADDRESS%%', escapeHtml(siteInfo.address))
+ .replaceAll('%%PHONE_DIGITS%%', siteInfo.phone.replace(/\D/g, ''))
+ .replaceAll('%%PHONE%%', escapeHtml(siteInfo.phone))
+ .replaceAll('%%HOMEPAGE%%', escapeHtml(siteInfo.homepage));
+if (/%%[A-Z_]+%%/.test(filledHtml)) throw new Error('Unfilled site-info token in public.html');
+const routes = collectRoutes(filledHtml, siteInfo);
+const titleTag = '<title>백세 교육서재 | 환자 교육자료</title>\n<!-- SEO_HEAD -->\n';
+if (!filledHtml.includes(titleTag)) throw new Error('Missing SEO head marker in public.html');
+const [htmlHead, htmlRest] = filledHtml.split(titleTag);
+const routeHeads = Object.fromEntries(Object.entries(routes).map(([path, meta]) => [path, headTags(path, meta, siteInfo)]));
+const buildTag = createHash('sha256').update(filledHtml + JSON.stringify(routeHeads)).digest('hex').slice(0, 16);
 const mealGuidePdf=fs.readFileSync('materials/weight-management-meal.pdf').toString('base64');
 const pdfAssets = Object.fromEntries([
  ['jspdf.umd.min.js', 'text/javascript; charset=utf-8'],
  ['NanumGothic-Regular.ttf', 'font/ttf'],
  ['diet-water-tea.webp', 'image/webp'],
+ ['og-image.png', 'image/png'],
  ['chair-webtoon-sit.webp', 'image/webp'],
  ['chair-webtoon-stand.webp', 'image/webp'],
  ['chair-webtoon-lower.webp', 'image/webp'],
@@ -32,11 +51,14 @@ const pdfAssets = Object.fromEntries([
 ].map(([file, type]) => ['/assets/' + file, { type, base64: fs.readFileSync('assets/' + file).toString('base64') }]));
 const router=`
 const headers={"Content-Type":"text/html; charset=utf-8","X-Content-Type-Options":"nosniff","Cache-Control":"no-store"};
+const pageHeaders={"Content-Type":"text/html; charset=utf-8","X-Content-Type-Options":"nosniff","Cache-Control":"public, max-age=300, stale-while-revalidate=86400","ETag":'"'+BUILD_TAG+'"'};
 export default {
  fetch(req,env){
   const url=new URL(req.url);
   if(url.pathname.startsWith('/api/'))return api(req,env);
   if(req.method!=='GET'&&req.method!=='HEAD')return new Response(null,{status:405});
+  if(url.pathname==='/robots.txt')return new Response(req.method==='HEAD'?null:ROBOTS_TXT,{headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'public, max-age=3600'}});
+  if(url.pathname==='/sitemap.xml')return new Response(req.method==='HEAD'?null:SITEMAP_XML,{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'public, max-age=3600'}});
   const asset=Object.hasOwn(PDF_ASSETS,url.pathname)?PDF_ASSETS[url.pathname]:null;
   if(asset){
    return new Response(req.method==='HEAD'?null:Uint8Array.from(atob(asset.base64), character=>character.charCodeAt(0)),{headers:{
@@ -54,20 +76,22 @@ export default {
     'X-Content-Type-Options':'nosniff'
    }});
   }
-  let status=200, page=PUBLIC_HTML;
   if(url.pathname==='/manage'){
    if(!req.headers.get('oai-authenticated-user-id')){
     return new Response('<!doctype html><html lang="ko"><meta charset="utf-8"><title>백세 교육서재 관리</title><a href="/signin-with-chatgpt?return_to=%2Fmanage" target="_top">ChatGPT로 로그인</a></html>',{headers});
    }
-   if(!isReviewer(req,env)){
-    status=403;page='교육서재 관리 권한이 필요합니다.';
-   }else page=ADMIN_HTML;
-  }else if(url.pathname!=='/'&&url.pathname!=='/research'){
-   status=404;page='페이지를 찾을 수 없습니다.';
+   if(!isReviewer(req,env))return new Response(req.method==='HEAD'?null:'교육서재 관리 권한이 필요합니다.',{status:403,headers});
+   return new Response(req.method==='HEAD'?null:ADMIN_HTML,{headers});
   }
-  return new Response(req.method==='HEAD'?null:page,{status,headers});
+  const path=url.pathname.length>1?url.pathname.replace(/\\/+$/,''):'/';
+  if(path!==url.pathname)return Response.redirect(url.origin+path+url.search,301);
+  const head=Object.hasOwn(ROUTE_HEADS,path)?ROUTE_HEADS[path]:null;
+  if(!head)return new Response(req.method==='HEAD'?null:'페이지를 찾을 수 없습니다.',{status:404,headers});
+  const etag='"'+BUILD_TAG+'"';
+  if(req.headers.get('if-none-match')===etag)return new Response(null,{status:304,headers:pageHeaders});
+  return new Response(req.method==='HEAD'?null:HTML_HEAD+head+HTML_REST,{headers:pageHeaders});
  }
 };
 `;
-fs.writeFileSync('dist/server/index.js',materials+'\n'+api+'\nconst ADMIN_HTML='+JSON.stringify(adminHtml)+';\nconst PUBLIC_HTML='+JSON.stringify(publicHtml)+';\nconst MEAL_GUIDE_PDF='+JSON.stringify(mealGuidePdf)+';\nconst PDF_ASSETS='+JSON.stringify(pdfAssets)+';\n'+router);
+fs.writeFileSync('dist/server/index.js',materials+'\n'+api+'\nconst ADMIN_HTML='+JSON.stringify(adminHtml)+';\nconst HTML_HEAD='+JSON.stringify(htmlHead)+';\nconst HTML_REST='+JSON.stringify(htmlRest)+';\nconst ROUTE_HEADS='+JSON.stringify(routeHeads)+';\nconst BUILD_TAG='+JSON.stringify(buildTag)+';\nconst ROBOTS_TXT='+JSON.stringify(robotsTxt(siteInfo))+';\nconst SITEMAP_XML='+JSON.stringify(sitemapXml(routes, siteInfo))+';\nconst MEAL_GUIDE_PDF='+JSON.stringify(mealGuidePdf)+';\nconst PDF_ASSETS='+JSON.stringify(pdfAssets)+';\n'+router);
 fs.copyFileSync('.openai/hosting.json','dist/.openai/hosting.json');
