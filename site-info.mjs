@@ -7,7 +7,7 @@ export const siteInfo = {
   homepage: 'https://100semedicine.com',
   address: '부산광역시 해운대구 중동1로 39, 3층',
   phone: '051-900-7711',
-  // 감수자: 실제로 내용을 검토한 의료진으로 확인 후 고쳐 주세요.
+  // 감수자 (2026-12-10 확인)
   reviewer: '강병모 대표원장 (내과 전문의)',
   // 주제별 최종 검토일 (YYYY-MM-DD). 내용을 고치면 해당 주제 날짜를 바꿔 주세요.
   updated: {
