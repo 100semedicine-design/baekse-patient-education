@@ -54,6 +54,11 @@ main{width:100%;padding:0}
 .meal-figure li+li{margin-top:.55rem}
 @media(max-width:34rem){.meal-figure{grid-template-columns:1fr}}
 @media print{.meal-figure{grid-template-columns:44mm 1fr}.meal-plate{width:42mm}}
+@media screen{
+ .meal-drink-example{display:grid;grid-template-columns:minmax(0,1fr) clamp(4.75rem,25%,9rem);align-items:center;gap:.75rem;width:min(100%,26rem);margin-top:.65rem;padding:.5rem .5rem .5rem .75rem;border:1px solid #d6e3da;border-radius:.7rem;background:#f5f8f5}
+ .meal-drink-example img{display:block;width:100%;height:auto;border-radius:.4rem}
+}
+@media print{.meal-drink-example img{display:none!important}}
 /* Chair-rise illustration: the surrounding exercise advice is unchanged. */
 .exercise-visual{margin:0 0 1.35rem;padding:clamp(.75rem,2.35vw,1.25rem);background:#f2f8f3;border:1px solid #cfdfd4;border-radius:.8rem}
 .exercise-visual h3{margin:0 0 .75rem;color:#163e31;font-size:1.12rem}
@@ -636,7 +641,7 @@ main{width:100%;padding:0}
        </ul>
       </figcaption>
      </figure>
-     <p><strong>한 끼 예시</strong> · 시금치나물과 오이 + 구운 두부 + 잡곡밥. 음료는 물이나 무가당 차를 고르세요.</p>
+     <p><strong>한 끼 예시</strong> · 시금치나물과 오이 + 구운 두부 + 잡곡밥. <span class="meal-drink-example"><span>음료는 물이나 무가당 차를 고르세요.</span><img src="/assets/diet-water-tea.webp" width="1448" height="1086" loading="lazy" decoding="async" alt=""></span></p>
      <p>밥과 감자를 함께 먹는다면 같은 탄수화물 칸에 나눠 담아보세요. 이 그림은 음식의 비율을 보여줍니다. 한 끼 식사량과 간식은 혈당약, 활동량, 콩팥 상태에 맞춰 의료진과 정하세요.</p>
      <p>참고 자료 · <a href="https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html" target="_blank" rel="noopener noreferrer">미국 CDC 한 접시 식단</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5305" target="_blank" rel="noopener noreferrer">질병관리청 당뇨병 안내</a></p>
     </div>

@@ -22,6 +22,7 @@ const mealGuidePdf=fs.readFileSync('materials/weight-management-meal.pdf').toStr
 const pdfAssets = Object.fromEntries([
  ['jspdf.umd.min.js', 'text/javascript; charset=utf-8'],
  ['NanumGothic-Regular.ttf', 'font/ttf'],
+ ['diet-water-tea.webp', 'image/webp'],
  ['chair-webtoon-sit.webp', 'image/webp'],
  ['chair-webtoon-stand.webp', 'image/webp'],
  ['chair-webtoon-lower.webp', 'image/webp'],
