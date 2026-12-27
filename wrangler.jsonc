@@ -1,0 +1,20 @@
+// Cloudflare Workers 배포 설정. GitHub main 브랜치에 올라가면 Cloudflare가
+// `npm run build` → `npx wrangler deploy` 순서로 자동 배포합니다.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "baekse-edu",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "./dist/client" },
+  "kv_namespaces": [
+    // 관리 화면(/manage)에서 저장·공개한 자료
+    { "binding": "LIBRARY", "id": "617ea2da3b3f429fb903d62d748f2036" }
+  ],
+  "vars": {
+    // 관리 화면 로그인(Cloudflare Access). 관리자 이메일은 LIBRARY_REVIEWER_EMAIL 비밀값으로 따로 저장합니다.
+    "ACCESS_TEAM_DOMAIN": "shrill-sun-4e1d.cloudflareaccess.com",
+    "ACCESS_AUD": "7b6e152aa042d0fbe5209cd30582aecfc7a18a50eea3061966e19009b4e59c0f"
+  },
+  "observability": { "enabled": true }
+}
