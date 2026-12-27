@@ -1,6 +1,5 @@
 import fs from 'node:fs';
 import { clinicMaterials } from './worker/clinic-materials.js';
-import { educationComics } from './worker/education-comics.js';
 import { siteInfo } from './site-info.mjs';
 import { collectRoutes, headTags, sitemapXml, robotsTxt } from './seo.mjs';
 import { createHash } from 'node:crypto';
@@ -17,7 +16,6 @@ const exerciseGuides = exerciseGuideIds.map(id => {
 const exerciseGuideJson = JSON.stringify(exerciseGuides).replaceAll('<', '\\u003c');
 const publicHtml=fs.readFileSync('public.html','utf8')
  .replace('[/* PUBLIC_EXERCISE_GUIDES */]', () => exerciseGuideJson)
- .replace('{/* PUBLIC_EDUCATION_COMICS */}', () => JSON.stringify(educationComics).replaceAll('<', '\\u003c'))
  .replace('{/* SITE_INFO */}', () => JSON.stringify({ reviewer: siteInfo.reviewer, updated: siteInfo.updated, phone: siteInfo.phone }).replaceAll('<', '\\u003c'));
 const escapeHtml = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const filledHtml = publicHtml
