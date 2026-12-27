@@ -1,7 +1,9 @@
 // 사이트 공통 정보. 이 파일만 고치면 푸터, 감수 표기, 검색엔진용 설명이 함께 바뀝니다.
 // 주소·전화는 100semedicine.com 홈페이지에 공개된 내용을 옮겼습니다. 바뀌면 여기서 고쳐 주세요.
 export const siteInfo = {
-  origin: 'https://edu.100semedicine.com',
+  // 대표 주소. 아래 redirectHosts 로 들어온 방문자는 이 주소로 옮겨집니다.
+  origin: 'https://baekseedu.com',
+  redirectHosts: ['www.baekseedu.com', 'edu.100semedicine.com'],
   siteName: '백세 교육서재',
   clinicName: '백세내과의원',
   homepage: 'https://100semedicine.com',
