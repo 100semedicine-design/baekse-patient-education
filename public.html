@@ -225,19 +225,19 @@ html.large-text{font-size:118.75%}
 .is-library-home .hero{padding-block:clamp(1.4rem,3.5vw,2.4rem)!important}
 .is-library-home .hero h1{font-size:clamp(1.8rem,4.4vw,2.6rem)!important}
 body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
-.shelf{--edge:max(1rem,calc((100% - 58rem)/2));margin-bottom:clamp(1.4rem,4vw,2.4rem)}
+.shelf{--edge:1rem;margin-bottom:clamp(1.4rem,4vw,2.4rem)}
 .shelf h2{font-family:var(--font-display);font-weight:var(--display-weight);font-size:clamp(1.35rem,3vw,1.75rem);letter-spacing:var(--display-tracking);line-height:1.35;margin:0;padding-inline:var(--edge)}
 .shelf h2 span{color:var(--muted)}
 .shelf-row{display:flex;gap:1.1rem;list-style:none;margin:0;padding:1.1rem var(--edge) 1.4rem;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);scrollbar-width:none}
 .shelf-row::-webkit-scrollbar{display:none}
-.shelf-row li{flex:none;scroll-snap-align:start}
+.shelf-row li{flex:1 0 auto;scroll-snap-align:start}
 .shelf-card{position:relative;display:flex;flex-direction:column;width:min(19.5rem,78vw);height:26rem;padding:1.6rem 1.6rem 1.3rem;border-radius:1.6rem;overflow:hidden;background:var(--card);color:var(--card-ink);text-decoration:none;box-shadow:var(--card-shadow)}
 .shelf-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .card-topic{font-weight:650;font-size:1rem;color:var(--card-soft)}
 .shelf-card strong{font-family:var(--font-display);font-weight:var(--display-weight);font-size:1.6rem;line-height:1.3;letter-spacing:var(--display-tracking);margin:.25rem 0 .5rem;text-wrap:balance}
 .shelf-card small{font-size:1rem;line-height:1.5;color:var(--card-soft)}
 .card-art{margin-top:auto}
-.card-art svg{display:block;max-width:100%;width:14rem;height:11.7rem;margin-inline:auto}
+.card-art svg{display:block;max-width:100%;width:13rem;height:10.8rem}
 .card-go{position:absolute;right:1.1rem;bottom:1.1rem;display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--card-go);color:var(--card-ink)}
 .card-go svg{width:1.1rem;height:1.1rem}
 .shelf-card-small{width:min(15.5rem,66vw);height:16.5rem;padding:1.3rem}
@@ -248,6 +248,22 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
 .shelf-buttons button:disabled{opacity:.4;cursor:default}
 .shelf-buttons.is-idle{display:none}
 .shelf-buttons svg{width:1.2rem;height:1.2rem}
+/* PC: 머리글과 첫 화면은 좌우 여백을 좁고 똑같이 두고, 카드가 다 들어가면 폭을 고르게 채웁니다. */
+@media screen and (min-width:48rem){
+ body{--gutter:clamp(1.5rem,3vw,3.5rem)}
+ .site-header>.shell,.is-library-home .shell,.is-library-home .site-footer{width:min(100% - 2*var(--gutter),113rem)}
+ .shelf{--edge:max(var(--gutter),calc((100% - 113rem)/2))}
+ .shelf-card{width:100%}
+ .shelf-row li{flex-basis:17.5rem}
+ .shelf-row li:has(.shelf-card-small){flex-basis:15.5rem}
+ .tabs,.site-header .site-search{width:min(100%,58rem);margin-inline:auto}
+}
+@media screen and (min-width:64rem){
+ .is-library-home .hero .shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,36rem);column-gap:3rem;align-items:end}
+ .is-library-home .hero .shell>:not(.site-search){grid-column:1}
+ .is-library-home .hero .site-search{grid-column:2;grid-row:1/span 3;padding:0;width:100%;position:relative}
+ .is-library-home .search-results{position:absolute;z-index:1;inset-inline:0;top:100%}
+}
 @media(max-width:40rem){
  .is-library-home .tabs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))}
  .shelf-row{gap:.8rem}
