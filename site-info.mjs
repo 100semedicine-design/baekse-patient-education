@@ -14,8 +14,8 @@ export const siteInfo = {
   // 주제별 최종 검토일 (YYYY-MM-DD). 내용을 고치면 해당 주제 날짜를 바꿔 주세요.
   updated: {
     hypertension: '2026-12-28',
-    diabetes: '2026-12-10',
-    dyslipidemia: '2026-12-10',
+    diabetes: '2026-12-28',
+    dyslipidemia: '2026-12-28',
     diet: '2026-12-10',
     exercise: '2026-12-10',
     injection: '2026-12-10',
@@ -26,8 +26,8 @@ export const siteInfo = {
   description: '백세내과의원 환자 교육자료. 고혈압, 당뇨, 고지혈증, 식단과 운동, 내시경, 예방접종을 진료 후 집에서 다시 읽을 수 있게 정리했습니다.',
   sections: {
     hypertension: { title: '고혈압', description: '고혈압 진단 기준과 발생 원인, 혈압약 치료, 약 없이 혈압을 낮추는 생활습관을 쉽게 정리한 고혈압 환자 교육자료입니다.' },
-    diabetes: { title: '당뇨', description: '자가혈당 측정, 당뇨약과 인슐린, 식단과 운동, 저혈당 대처를 쉽게 정리한 당뇨 환자 교육자료입니다.' },
-    dyslipidemia: { title: '고지혈증', description: '콜레스테롤 검사 결과 읽는 법, LDL 목표, 콜레스테롤약 복용과 생활습관을 정리한 고지혈증 환자 교육자료입니다.' },
+    diabetes: { title: '당뇨', description: '자가혈당 측정, 당뇨약과 인슐린 치료, 약 이외의 식사와 운동, 저혈당 대처를 쉽게 정리한 당뇨 환자 교육자료입니다.' },
+    dyslipidemia: { title: '고지혈증', description: '콜레스테롤 검사 결과 읽는 법, LDL 목표, 콜레스테롤약 치료와 약 이외의 생활습관을 정리한 고지혈증 환자 교육자료입니다.' },
     diet: { title: '식단', description: '체중 관리를 위한 한 끼 식사 비율과 식단 구성 방법을 정리한 교육자료입니다.' },
     exercise: { title: '운동', description: '유산소 운동과 근력운동을 안전하게 시작하는 방법을 그림과 함께 정리한 교육자료입니다.' },
     injection: { title: '주사 치료', description: '체중 관리 주사제의 성분, 허가 기준, 주의사항을 정리한 교육자료입니다.' },

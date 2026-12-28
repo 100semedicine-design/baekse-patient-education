@@ -210,6 +210,7 @@ html.large-text{font-size:118.75%}
  .condition-nav:not([hidden]),#panel-hypertension .condition-nav:not([hidden]){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:.4rem;padding-bottom:.2rem}
  .condition-nav a{flex:none;white-space:nowrap}
  #panel-hypertension>.condition-nav:not([hidden]){display:grid!important;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}
+ #panel-diabetes>.condition-nav:not([hidden]),#panel-dyslipidemia>.condition-nav:not([hidden]){flex-wrap:wrap!important}
  #panel-hypertension>.condition-nav a{white-space:normal;word-break:keep-all;padding-inline:.2rem;font-size:.95rem;line-height:1.3}
 }
 .is-library-home #search-toggle{display:none!important}
@@ -345,8 +346,8 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
    <h2 id="home-topics-title">주제별 안내 <span>궁금한 것부터 골라 보세요</span></h2>
    <ul class="shelf-row">
     <li><a class="shelf-card" data-tone="hypertension" href="/hypertension"><span class="card-topic">고혈압</span><strong>내 혈압은 어느 단계일까요?</strong><small>진단 기준, 원인, 치료</small><span class="card-art"><svg aria-hidden="true" focusable="false"><use href="#art-hypertension"/></svg></span><span class="card-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></a></li>
-    <li><a class="shelf-card" data-tone="diabetes" href="/diabetes"><span class="card-topic">당뇨</span><strong>집에서 혈당 재는 법부터 차근차근</strong><small>혈당 재는 법, 생활습관</small><span class="card-art"><svg aria-hidden="true" focusable="false"><use href="#art-diabetes"/></svg></span><span class="card-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></a></li>
-    <li><a class="shelf-card" data-tone="dyslipidemia" href="/dyslipidemia"><span class="card-topic">고지혈증</span><strong>콜레스테롤 검사 결과 읽기</strong><small>콜레스테롤 검사와 약</small><span class="card-art"><svg aria-hidden="true" focusable="false"><use href="#art-dyslipidemia"/></svg></span><span class="card-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></a></li>
+    <li><a class="shelf-card" data-tone="diabetes" href="/diabetes"><span class="card-topic">당뇨</span><strong>집에서 혈당 재는 법부터 차근차근</strong><small>혈당 재는 법, 약물치료, 약물치료 외</small><span class="card-art"><svg aria-hidden="true" focusable="false"><use href="#art-diabetes"/></svg></span><span class="card-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></a></li>
+    <li><a class="shelf-card" data-tone="dyslipidemia" href="/dyslipidemia"><span class="card-topic">고지혈증</span><strong>콜레스테롤 검사 결과 읽기</strong><small>검사 결과, 약물치료, 약물치료 외</small><span class="card-art"><svg aria-hidden="true" focusable="false"><use href="#art-dyslipidemia"/></svg></span><span class="card-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></a></li>
     <li><a class="shelf-card" data-tone="diet" href="/diet"><span class="card-topic">다이어트</span><strong>한 접시로 배우는 식사 비율</strong><small>식단, 운동, 주사 치료</small><span class="card-art"><svg aria-hidden="true" focusable="false"><use href="#art-diet"/></svg></span><span class="card-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></a></li>
     <li><a class="shelf-card" data-tone="endoscopy" href="/endoscopy"><span class="card-topic">내시경</span><strong>검사 준비부터 검사 후까지</strong><small>위·대장내시경 안내</small><span class="card-art"><svg aria-hidden="true" focusable="false"><use href="#art-endoscopy"/></svg></span><span class="card-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></a></li>
     <li><a class="shelf-card" data-tone="vaccination" href="/vaccination"><span class="card-topic">예방접종</span><strong>나에게 필요한 백신 찾아보기</strong><small>백신별 접종 안내</small><span class="card-art"><svg aria-hidden="true" focusable="false"><use href="#art-vaccination"/></svg></span><span class="card-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></span></a></li>
@@ -767,9 +768,8 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
    <h2 id="diabetes-title">당뇨</h2>
    <nav class="condition-nav" aria-label="당뇨 하위 메뉴">
     <a href="/diabetes-measure" data-topic="diabetes-measure" data-topic-group="diabetes">집에서 혈당 재기</a>
-    <a href="/diabetes-medicine" data-topic="diabetes-medicine" data-topic-group="diabetes">당뇨약과 인슐린</a>
-    <a href="/diabetes-food" data-topic="diabetes-food" data-topic-group="diabetes">식단</a>
-    <a href="/diabetes-activity" data-topic="diabetes-activity" data-topic-group="diabetes">운동과 생활습관</a>
+    <a href="/diabetes-medicine" data-topic="diabetes-medicine" data-topic-group="diabetes">약물치료</a>
+    <a href="/diabetes-lifestyle" data-topic="diabetes-lifestyle" data-topic-group="diabetes">약물치료 외</a>
     <a href="/diabetes-urgent" data-topic="diabetes-urgent" data-topic-group="diabetes">저혈당과 응급 대처</a>
     <a href="/diabetes-followup" data-topic="diabetes-followup" data-topic-group="diabetes">합병증과 정기검사</a>
    </nav>
@@ -800,18 +800,19 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
     </div>
    </details>
    <details id="topic-diabetes-medicine" hidden open>
-    <summary>당뇨약과 인슐린</summary>
+    <summary>약물치료</summary>
     <div class="guide-body">
-     <p>위에서 약 계열을 선택하면 대표 성분명, 국내 상품명과 주의사항을 볼 수 있습니다. 같은 성분의 다른 상품이 많으니, 약 봉투나 처방전의 성분명을 함께 확인하세요.</p>
+     <p>위에서 약 계열을 선택하면 대표 성분명과 주의사항을 볼 수 있습니다. 같은 성분의 상품이 많으니, 약 봉투나 처방전의 성분명을 함께 확인하세요.</p>
      <p>약을 잊었거나 아파서 식사를 못 하거나 검사를 앞두고 금식해야 할 때는 약마다 대처가 다릅니다. 처방한 곳에 문의하세요.</p>
      <p><a href="/diabetes-urgent">저혈당과 응급 대처 보기</a></p>
      <p>참고 자료 · <a href="https://www.diabetes.or.kr/bbs/?code=guide&amp;mode=view&amp;number=2099" target="_blank" rel="noopener noreferrer">대한당뇨병학회 진료지침</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6471" target="_blank" rel="noopener noreferrer">질병관리청 약물요법</a></p>
     </div>
    </details>
-   <details id="topic-diabetes-food" hidden open>
-    <summary>식단</summary>
+   <details id="topic-diabetes-lifestyle" hidden open>
+    <summary>약물치료 외</summary>
     <div class="guide-body">
-     <h3>한 접시로 보는 당뇨 식단</h3>
+     <p>식사와 운동은 약을 쓰는 분도 함께 하는 치료입니다. 약을 대신하는 것은 아니니, 드시던 약이나 인슐린은 스스로 끊지 마세요.</p>
+     <h3>식사 · 한 접시로 보는 당뇨 식단</h3>
      <figure class="meal-figure">
       <div class="meal-plate" data-meal-plate aria-hidden="true">
        <span class="meal-vegetables"><strong>½</strong>채소</span>
@@ -829,11 +830,7 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
      <p><strong>한 끼 예시</strong> · 시금치나물과 오이 + 구운 두부 + 잡곡밥. <span class="meal-drink-example"><span>음료는 물이나 무가당 차를 고르세요.</span><img src="/assets/diet-water-tea.webp" width="1448" height="1086" loading="lazy" decoding="async" alt=""></span></p>
      <p>밥과 감자를 함께 먹는다면 같은 탄수화물 칸에 나눠 담아보세요. 이 그림은 음식의 비율을 보여줍니다. 한 끼 식사량과 간식은 혈당약, 활동량, 콩팥 상태에 맞춰 의료진과 정하세요.</p>
      <p>참고 자료 · <a href="https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html" target="_blank" rel="noopener noreferrer">미국 CDC 한 접시 식단</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5305" target="_blank" rel="noopener noreferrer">질병관리청 당뇨병 안내</a></p>
-    </div>
-   </details>
-   <details id="topic-diabetes-activity" hidden open>
-    <summary>운동과 생활습관</summary>
-    <div class="guide-body">
+     <h3>운동 · 평지 걷기부터</h3>
      <p>처음에는 편한 신발을 신고 평지 걷기부터 시작하세요. 몸이 적응하면 시간을 조금씩 늘리세요.</p>
      <p>인슐린이나 저혈당을 일으킬 수 있는 약을 사용 중이면 운동 전후 혈당 확인 계획을 세우고 포도당을 휴대하세요. 발에 상처가 있거나 감각이 둔하면 운동 종류와 강도를 진료 때 확인하세요.</p>
      <p><a href="https://www.diabetes.or.kr/bbs/?category=M&amp;code=faq" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/exercise">다이어트 운동 자료</a></p>
@@ -864,9 +861,8 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
    <nav class="condition-nav" aria-label="고지혈증 하위 메뉴">
 <a href="/dyslipidemia-interview" data-topic="dyslipidemia-interview" data-topic-group="dyslipidemia">문진과 LDL 목표</a>
     <a href="/dyslipidemia-results" data-topic="dyslipidemia-results" data-topic-group="dyslipidemia">검사 결과 읽기</a>
-    <a href="/dyslipidemia-medicine" data-topic="dyslipidemia-medicine" data-topic-group="dyslipidemia">콜레스테롤약 복용</a>
-    <a href="/dyslipidemia-food" data-topic="dyslipidemia-food" data-topic-group="dyslipidemia">식단</a>
-    <a href="/dyslipidemia-activity" data-topic="dyslipidemia-activity" data-topic-group="dyslipidemia">운동과 생활습관</a>
+    <a href="/dyslipidemia-medicine" data-topic="dyslipidemia-medicine" data-topic-group="dyslipidemia">약물치료</a>
+    <a href="/dyslipidemia-lifestyle" data-topic="dyslipidemia-lifestyle" data-topic-group="dyslipidemia">약물치료 외</a>
     <a href="/dyslipidemia-urgent" data-topic="dyslipidemia-urgent" data-topic-group="dyslipidemia">언제 병원에 가나요?</a>
     <a href="/dyslipidemia-followup" data-topic="dyslipidemia-followup" data-topic-group="dyslipidemia">합병증과 정기검사</a>
    </nav>
@@ -928,9 +924,9 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
     </div>
    </details>
    <details id="topic-dyslipidemia-medicine" hidden open>
-    <summary>콜레스테롤약 복용</summary>
+    <summary>약물치료</summary>
     <div class="guide-body">
-     <p>위 메뉴에서 약물 계열을 선택한 뒤, 약 봉투에 적힌 성분명이나 상품명을 누르면 해당 약의 안내가 열립니다.</p>
+     <p>위 메뉴에서 약물 계열을 선택한 뒤, 약 봉투에 적힌 성분명을 누르면 해당 약의 안내가 열립니다.</p>
      <h3>LDL을 낮추면 심근경색과 뇌졸중을 줄일 수 있어요</h3>
      <p>스타틴은 LDL 콜레스테롤을 낮추는 대표 약입니다. 대규모 임상시험을 모아 분석했을 때 LDL이 약 39 mg/dL 낮아질 때마다 심근경색, 뇌졸중 등을 포함한 주요 혈관질환 위험이 상대적으로 약 21% 낮아졌습니다. 이미 심근경색이나 뇌경색을 겪는 등 원래 위험이 높은 분은 같은 비율로 위험이 줄어도 실제 예방되는 환자 수가 더 많습니다.</p>
      <h3>대부분 잘 복용하며 심한 부작용은 드뭅니다</h3>
@@ -944,18 +940,17 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
      <p><a href="https://lipid.or.kr/reference/guideline.php?boardid=guideline&amp;idx=1456&amp;mode=view" target="_blank" rel="noopener noreferrer">한국지질·동맥경화학회 2026년 진료지침</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/22607822/" target="_blank" rel="noopener noreferrer">LDL 저하 효과 분석</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/36049498/" target="_blank" rel="noopener noreferrer">근육 증상 분석</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/38554713/" target="_blank" rel="noopener noreferrer">혈당 영향 분석</a></p>
     </div>
    </details>
-   <details id="topic-dyslipidemia-food" hidden open>
-    <summary>식단</summary>
+   <details id="topic-dyslipidemia-lifestyle" hidden open>
+    <summary>약물치료 외</summary>
     <div class="guide-body">
+     <p>식사와 운동, 금연은 약을 드시는 분도 함께 하는 치료입니다. 약을 대신하는 것은 아니니, 드시던 약은 스스로 끊지 마세요.</p>
+     <h3>식사 · 기름진 고기 대신 생선과 콩</h3>
      <p>삼겹살·버터·가공육을 자주 먹는다면 생선·콩·두부나 기름기 적은 고기로 바꿔 보세요. 채소, 통곡물, 콩처럼 식이섬유가 많은 음식을 챙기세요.</p>
      <p>중성지방이 높다면 술과 단 음료, 달콤한 간식부터 줄이세요. 중성지방이 매우 높아 별도 식단을 안내받았다면 그 계획을 따르세요.</p>
      <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6714" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/diet">다이어트 식단 자료</a></p>
-    </div>
-   </details>
-   <details id="topic-dyslipidemia-activity" hidden open>
-    <summary>운동과 생활습관</summary>
-    <div class="guide-body">
+     <h3>운동 · 계속할 수 있는 것부터</h3>
      <p>걷기나 자전거처럼 계속할 수 있는 운동을 고르세요. 짧은 시간부터 시작해 조금씩 늘리고, 오래 앉아 있다면 중간에 일어나 움직이세요.</p>
+     <h3>담배, 술, 체중</h3>
      <p>금연하고 술을 줄이세요. 체중 관리가 필요한 경우 한 끼 식사와 활동 계획을 작게 정해 꾸준히 실천하세요.</p>
      <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6715" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/exercise">다이어트 운동 자료</a></p>
     </div>
@@ -1775,7 +1770,7 @@ const vaccineProducts = {
 };
 const productRoutes = new Map();
 // Old product-name routes kept working after switching to ingredient names.
-const legacyRoutes = {"hypertension-measure":"hypertension-diagnosis","hypertension-urgent":"hypertension-diagnosis","hypertension-followup":"hypertension-medicine","hypertension-food":"hypertension-lifestyle","hypertension-activity":"hypertension-lifestyle","hypertension-medicine-arb":"hypertension-medicine","hypertension-medicine-acei":"hypertension-medicine","hypertension-medicine-ccb":"hypertension-medicine","hypertension-medicine-diuretics":"hypertension-medicine","vaccination-shingles-shingrix":"vaccination-shingles-recombinant","vaccination-shingles-skyzoster":"vaccination-shingles-live","vaccination-shingles-zostavax":"vaccination-shingles-live","vaccination-pneumococcal-prevenar13":"vaccination-pneumococcal-pcv13","vaccination-pneumococcal-vaxneuvance":"vaccination-pneumococcal-pcv15","vaccination-pneumococcal-prevenar20":"vaccination-pneumococcal-pcv20","vaccination-pneumococcal-capvaxive":"vaccination-pneumococcal-pcv21","vaccination-pneumococcal-pneumovax23":"vaccination-pneumococcal-ppsv23","vaccination-tetanus-adacel":"vaccination-tetanus-tdap","vaccination-tetanus-boostrix":"vaccination-tetanus-tdap","vaccination-tetanus-dt-booster":"vaccination-tetanus-td","vaccination-tetanus-gc-td":"vaccination-tetanus-td","vaccination-tetanus-boryung-dtap":"vaccination-tetanus-dtap","vaccination-tetanus-tetraxim":"vaccination-tetanus-dtap-ipv","vaccination-tetanus-infanrix-ipv":"vaccination-tetanus-dtap-ipv","vaccination-tetanus-pentaxim":"vaccination-tetanus-dtap-ipv-hib","vaccination-tetanus-infanrix-ipv-hib":"vaccination-tetanus-dtap-ipv-hib","vaccination-tetanus-hexaxim":"vaccination-tetanus-hexavalent","vaccination-hepatitis-b-euvax-b":"vaccination-hepatitis-b-recombinant","vaccination-hepatitis-b-hepammune":"vaccination-hepatitis-b-recombinant","vaccination-hepatitis-b-hexaxim":"vaccination-hepatitis-b-hexavalent","vaccination-hepatitis-a-havrix":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-vaqta":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-avaxim":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-boryung-hepa":"vaccination-hepatitis-a-inactivated","vaccination-rsv-arexvy":"vaccination-rsv-adult-vaccine","vaccination-rsv-mresvia":"vaccination-rsv-adult-vaccine","vaccination-rsv-abrysvo":"vaccination-rsv-maternal-vaccine","vaccination-rsv-beyfortus":"vaccination-rsv-nirsevimab","vaccination-rsv-enflonsia":"vaccination-rsv-clesrovimab","vaccination-rsv-synagis":"vaccination-rsv-palivizumab","vaccination-varicella-varicella-bary":"vaccination-varicella-live","vaccination-varicella-skyvaricella":"vaccination-varicella-live","vaccination-varicella-vari-l":"vaccination-varicella-live","diabetes-medicine-metformin-dia-bex":"diabetes-medicine-metformin-metformin","diabetes-medicine-metformin-dia-bex-xr":"diabetes-medicine-metformin-metformin","diabetes-medicine-metformin-glupa":"diabetes-medicine-metformin-metformin","diabetes-medicine-dpp4-januvia":"diabetes-medicine-dpp4-sitagliptin","diabetes-medicine-dpp4-trajenta":"diabetes-medicine-dpp4-linagliptin","diabetes-medicine-dpp4-zemiglo":"diabetes-medicine-dpp4-gemigliptin","diabetes-medicine-dpp4-tenelia":"diabetes-medicine-dpp4-teneligliptin","diabetes-medicine-dpp4-suganon":"diabetes-medicine-dpp4-evogliptin","diabetes-medicine-sglt2-jardiance":"diabetes-medicine-sglt2-empagliflozin","diabetes-medicine-sglt2-forsuga":"diabetes-medicine-sglt2-dapagliflozin","diabetes-medicine-sglt2-enblo":"diabetes-medicine-sglt2-enavogliflozin","diabetes-medicine-glp1-ozempic":"diabetes-medicine-glp1-semaglutide","diabetes-medicine-glp1-trulicity":"diabetes-medicine-glp1-dulaglutide","diabetes-medicine-gip-glp1-mounjaro":"diabetes-medicine-gip-glp1-tirzepatide","diabetes-medicine-sulfonylurea-amaryl":"diabetes-medicine-sulfonylurea-glimepiride","diabetes-medicine-sulfonylurea-glimel":"diabetes-medicine-sulfonylurea-glimepiride","diabetes-medicine-sulfonylurea-diamicron-mr":"diabetes-medicine-sulfonylurea-gliclazide","diabetes-medicine-tzd-actos":"diabetes-medicine-tzd-pioglitazone","diabetes-medicine-agi-basen":"diabetes-medicine-agi-voglibose","diabetes-medicine-insulin-lantus":"diabetes-medicine-insulin-insulin-glargine","diabetes-medicine-insulin-toujeo":"diabetes-medicine-insulin-insulin-glargine","diabetes-medicine-insulin-tresiba":"diabetes-medicine-insulin-insulin-degludec","diabetes-medicine-insulin-humalog":"diabetes-medicine-insulin-insulin-lispro","diabetes-medicine-insulin-apidra":"diabetes-medicine-insulin-insulin-glulisine","diabetes-medicine-combinations-trajenta-duo":"diabetes-medicine-combinations-linagliptin-metformin","diabetes-medicine-combinations-jardiance-duo":"diabetes-medicine-combinations-empagliflozin-metformin","diabetes-medicine-combinations-enblomet":"diabetes-medicine-combinations-enavogliflozin-metformin","diabetes-medicine-combinations-zemidapa":"diabetes-medicine-combinations-gemigliptin-dapagliflozin","dyslipidemia-medicine-statin-lipitor":"dyslipidemia-medicine-statin-atorvastatin","dyslipidemia-medicine-statin-crestor":"dyslipidemia-medicine-statin-rosuvastatin","dyslipidemia-medicine-statin-livaro":"dyslipidemia-medicine-statin-pitavastatin","dyslipidemia-medicine-ezetimibe-ezetrol":"dyslipidemia-medicine-ezetimibe-ezetimibe","dyslipidemia-medicine-combo-rosuzet":"dyslipidemia-medicine-combo-rosuvastatin-ezetimibe","dyslipidemia-medicine-combo-pevarozet":"dyslipidemia-medicine-combo-pitavastatin-ezetimibe","dyslipidemia-medicine-pcsk9-repatha":"dyslipidemia-medicine-pcsk9-evolocumab","dyslipidemia-medicine-pcsk9-praluent":"dyslipidemia-medicine-pcsk9-alirocumab","dyslipidemia-medicine-sirna-leqvio":"dyslipidemia-medicine-sirna-inclisiran","dyslipidemia-medicine-fibrate-lipidil":"dyslipidemia-medicine-fibrate-fenofibrate","dyslipidemia-medicine-omega3-omacor":"dyslipidemia-medicine-omega3-omega3-ethyl-esters","injection-wegovy":"injection-semaglutide","injection-mounjaro":"injection-tirzepatide","injection-saxenda":"injection-liraglutide","injection-epe":"injection-efpeglenatide"};
+const legacyRoutes = {"hypertension-measure":"hypertension-diagnosis","hypertension-urgent":"hypertension-diagnosis","hypertension-followup":"hypertension-medicine","hypertension-food":"hypertension-lifestyle","hypertension-activity":"hypertension-lifestyle","hypertension-medicine-arb":"hypertension-medicine","hypertension-medicine-acei":"hypertension-medicine","hypertension-medicine-ccb":"hypertension-medicine","hypertension-medicine-diuretics":"hypertension-medicine","vaccination-shingles-shingrix":"vaccination-shingles-recombinant","vaccination-shingles-skyzoster":"vaccination-shingles-live","vaccination-shingles-zostavax":"vaccination-shingles-live","vaccination-pneumococcal-prevenar13":"vaccination-pneumococcal-pcv13","vaccination-pneumococcal-vaxneuvance":"vaccination-pneumococcal-pcv15","vaccination-pneumococcal-prevenar20":"vaccination-pneumococcal-pcv20","vaccination-pneumococcal-capvaxive":"vaccination-pneumococcal-pcv21","vaccination-pneumococcal-pneumovax23":"vaccination-pneumococcal-ppsv23","vaccination-tetanus-adacel":"vaccination-tetanus-tdap","vaccination-tetanus-boostrix":"vaccination-tetanus-tdap","vaccination-tetanus-dt-booster":"vaccination-tetanus-td","vaccination-tetanus-gc-td":"vaccination-tetanus-td","vaccination-tetanus-boryung-dtap":"vaccination-tetanus-dtap","vaccination-tetanus-tetraxim":"vaccination-tetanus-dtap-ipv","vaccination-tetanus-infanrix-ipv":"vaccination-tetanus-dtap-ipv","vaccination-tetanus-pentaxim":"vaccination-tetanus-dtap-ipv-hib","vaccination-tetanus-infanrix-ipv-hib":"vaccination-tetanus-dtap-ipv-hib","vaccination-tetanus-hexaxim":"vaccination-tetanus-hexavalent","vaccination-hepatitis-b-euvax-b":"vaccination-hepatitis-b-recombinant","vaccination-hepatitis-b-hepammune":"vaccination-hepatitis-b-recombinant","vaccination-hepatitis-b-hexaxim":"vaccination-hepatitis-b-hexavalent","vaccination-hepatitis-a-havrix":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-vaqta":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-avaxim":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-boryung-hepa":"vaccination-hepatitis-a-inactivated","vaccination-rsv-arexvy":"vaccination-rsv-adult-vaccine","vaccination-rsv-mresvia":"vaccination-rsv-adult-vaccine","vaccination-rsv-abrysvo":"vaccination-rsv-maternal-vaccine","vaccination-rsv-beyfortus":"vaccination-rsv-nirsevimab","vaccination-rsv-enflonsia":"vaccination-rsv-clesrovimab","vaccination-rsv-synagis":"vaccination-rsv-palivizumab","vaccination-varicella-varicella-bary":"vaccination-varicella-live","vaccination-varicella-skyvaricella":"vaccination-varicella-live","vaccination-varicella-vari-l":"vaccination-varicella-live","diabetes-medicine-metformin-dia-bex":"diabetes-medicine-metformin-metformin","diabetes-medicine-metformin-dia-bex-xr":"diabetes-medicine-metformin-metformin","diabetes-medicine-metformin-glupa":"diabetes-medicine-metformin-metformin","diabetes-medicine-dpp4-januvia":"diabetes-medicine-dpp4-sitagliptin","diabetes-medicine-dpp4-trajenta":"diabetes-medicine-dpp4-linagliptin","diabetes-medicine-dpp4-zemiglo":"diabetes-medicine-dpp4-gemigliptin","diabetes-medicine-dpp4-tenelia":"diabetes-medicine-dpp4-teneligliptin","diabetes-medicine-dpp4-suganon":"diabetes-medicine-dpp4-evogliptin","diabetes-medicine-sglt2-jardiance":"diabetes-medicine-sglt2-empagliflozin","diabetes-medicine-sglt2-forsuga":"diabetes-medicine-sglt2-dapagliflozin","diabetes-medicine-sglt2-enblo":"diabetes-medicine-sglt2-enavogliflozin","diabetes-medicine-glp1-ozempic":"diabetes-medicine-glp1-semaglutide","diabetes-medicine-glp1-trulicity":"diabetes-medicine-glp1-dulaglutide","diabetes-medicine-gip-glp1-mounjaro":"diabetes-medicine-gip-glp1-tirzepatide","diabetes-medicine-sulfonylurea-amaryl":"diabetes-medicine-sulfonylurea-glimepiride","diabetes-medicine-sulfonylurea-glimel":"diabetes-medicine-sulfonylurea-glimepiride","diabetes-medicine-sulfonylurea-diamicron-mr":"diabetes-medicine-sulfonylurea-gliclazide","diabetes-medicine-tzd-actos":"diabetes-medicine-tzd-pioglitazone","diabetes-medicine-agi-basen":"diabetes-medicine-agi-voglibose","diabetes-medicine-insulin-lantus":"diabetes-medicine-insulin-insulin-glargine","diabetes-medicine-insulin-toujeo":"diabetes-medicine-insulin-insulin-glargine","diabetes-medicine-insulin-tresiba":"diabetes-medicine-insulin-insulin-degludec","diabetes-medicine-insulin-humalog":"diabetes-medicine-insulin-insulin-lispro","diabetes-medicine-insulin-apidra":"diabetes-medicine-insulin-insulin-glulisine","diabetes-medicine-combinations-trajenta-duo":"diabetes-medicine-combinations-linagliptin-metformin","diabetes-medicine-combinations-jardiance-duo":"diabetes-medicine-combinations-empagliflozin-metformin","diabetes-medicine-combinations-enblomet":"diabetes-medicine-combinations-enavogliflozin-metformin","diabetes-medicine-combinations-zemidapa":"diabetes-medicine-combinations-gemigliptin-dapagliflozin","dyslipidemia-medicine-statin-lipitor":"dyslipidemia-medicine-statin-atorvastatin","dyslipidemia-medicine-statin-crestor":"dyslipidemia-medicine-statin-rosuvastatin","dyslipidemia-medicine-statin-livaro":"dyslipidemia-medicine-statin-pitavastatin","dyslipidemia-medicine-ezetimibe-ezetrol":"dyslipidemia-medicine-ezetimibe-ezetimibe","dyslipidemia-medicine-combo-rosuzet":"dyslipidemia-medicine-combo-rosuvastatin-ezetimibe","dyslipidemia-medicine-combo-pevarozet":"dyslipidemia-medicine-combo-pitavastatin-ezetimibe","dyslipidemia-medicine-pcsk9-repatha":"dyslipidemia-medicine-pcsk9-evolocumab","dyslipidemia-medicine-pcsk9-praluent":"dyslipidemia-medicine-pcsk9-alirocumab","dyslipidemia-medicine-sirna-leqvio":"dyslipidemia-medicine-sirna-inclisiran","dyslipidemia-medicine-fibrate-lipidil":"dyslipidemia-medicine-fibrate-fenofibrate","dyslipidemia-medicine-omega3-omacor":"dyslipidemia-medicine-omega3-omega3-ethyl-esters","injection-wegovy":"injection-semaglutide","injection-mounjaro":"injection-tirzepatide","injection-saxenda":"injection-liraglutide","injection-epe":"injection-efpeglenatide","diabetes-food":"diabetes-lifestyle","diabetes-activity":"diabetes-lifestyle","dyslipidemia-food":"dyslipidemia-lifestyle","dyslipidemia-activity":"dyslipidemia-lifestyle"};
 const medicineMenus = new Map();
 const productMenus = new Map();
 
