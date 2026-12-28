@@ -1,4 +1,4 @@
-// 주제별 주소(/hypertension-measure 등)마다 검색엔진·카카오톡 미리보기용 제목과 설명을 만듭니다.
+// 주제별 주소(/hypertension-diagnosis 등)마다 검색엔진·카카오톡 미리보기용 제목과 설명을 만듭니다.
 const escapeHtml = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 function dataArray(html, name) {
@@ -47,7 +47,6 @@ export function collectRoutes(html, site) {
     ['endoscopy-gastroscopy', dataArray(html, 'gastroscopyGuides')],
     ['endoscopy-colonoscopy', dataArray(html, 'colonoscopyGuides')],
     ['dyslipidemia-results', dataArray(html, 'lipidResultGuides')],
-    ['hypertension-medicine', [...html.matchAll(/data-drug-class="([^"]+)"[^>]*data-drug-tab="([^"]+)"/g)].map(m => ({ id: m[1], name: m[2] }))],
     ...Object.entries(dataArray(html, 'vaccineProducts')).map(([key, items]) => ['vaccination-' + key, items])
   ];
   for (const [topic, items] of groups) {
@@ -72,6 +71,15 @@ export function collectRoutes(html, site) {
     }
   }
   return routes;
+}
+
+// 없어지거나 이름이 바뀐 주소를 지금 주소로 이어 줍니다. 목록은 public.html 의 legacyRoutes 하나로 관리합니다.
+export function collectRedirects(html, routes) {
+  const redirects = Object.fromEntries(Object.entries(dataArray(html, 'legacyRoutes')).map(([from, to]) => ['/' + from, '/' + to]));
+  for (const [from, to] of Object.entries(redirects)) {
+    if (routes[from] || !routes[to]) throw new Error('Bad redirect: ' + from + ' -> ' + to);
+  }
+  return redirects;
 }
 
 export function headTags(path, meta, site) {

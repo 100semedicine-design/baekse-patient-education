@@ -2,7 +2,7 @@
 // 그림·글꼴·PDF(dist/client)는 Cloudflare가 Worker보다 먼저 직접 내려보냅니다.
 import { api } from './api.js';
 import { accessUser, isReviewer } from './auth.js';
-import { ADMIN_HTML, HTML_HEAD, HTML_REST, ROUTE_HEADS, BUILD_TAG, ROBOTS_TXT, SITEMAP_XML, CANONICAL_ORIGIN, REDIRECT_HOSTS } from '../dist/server/site-data.js';
+import { ADMIN_HTML, HTML_HEAD, HTML_REST, ROUTE_HEADS, MOVED_ROUTES, BUILD_TAG, ROBOTS_TXT, SITEMAP_XML, CANONICAL_ORIGIN, REDIRECT_HOSTS } from '../dist/server/site-data.js';
 
 const headers = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store' };
 const pageHeaders = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400', 'ETag': '"' + BUILD_TAG + '"' };
@@ -25,6 +25,7 @@ export default {
     }
     const path = url.pathname.length > 1 ? url.pathname.replace(/\/+$/, '') : '/';
     if (path !== url.pathname) return Response.redirect(url.origin + path + url.search, 301);
+    if (Object.hasOwn(MOVED_ROUTES, path)) return Response.redirect(url.origin + MOVED_ROUTES[path] + url.search, 301);
     const head = Object.hasOwn(ROUTE_HEADS, path) ? ROUTE_HEADS[path] : null;
     if (!head) return new Response(body(req, '페이지를 찾을 수 없습니다.'), { status: 404, headers });
     const etag = '"' + BUILD_TAG + '"';
