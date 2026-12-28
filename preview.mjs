@@ -11,7 +11,7 @@ const BUCKET = {
   async delete(k) { m.delete(k); }
 };
 const env = { BUCKET, DEV_USER: { id: 'preview', email: 'preview@localhost' }, LIBRARY_REVIEWER_EMAIL: 'preview@localhost' };
-const types = { '.webp': 'image/webp', '.png': 'image/png', '.ttf': 'font/ttf', '.js': 'text/javascript; charset=utf-8', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8' };
+const types = { '.webp': 'image/webp', '.woff2': 'font/woff2', '.css': 'text/css; charset=utf-8', '.png': 'image/png', '.ttf': 'font/ttf', '.js': 'text/javascript; charset=utf-8', '.pdf': 'application/pdf', '.txt': 'text/plain; charset=utf-8' };
 http.createServer(async (req, res) => {
   const origin = 'http://' + req.headers.host;
   const file = path.join('dist/client', decodeURIComponent(new URL(req.url, origin).pathname));
