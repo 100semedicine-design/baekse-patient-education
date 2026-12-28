@@ -103,7 +103,7 @@ main{width:100%;padding:0}
 @media screen and (max-width:36rem){.gastric-shape-diagram ul{grid-template-columns:repeat(2,minmax(0,1fr))}.gastric-depth-diagram figure{padding:.45rem}.gastric-depth-diagram svg text{font-size:15px}}
 @media print{.gastric-depth-diagram,.gastric-shape-diagram{break-inside:avoid}.gastric-depth-diagram svg,.gastric-shape-diagram svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .gastric-stage-gallery{margin:1rem 0}.gastric-stage-gallery img{display:block;width:100%;height:auto;border-radius:.45rem}.gastric-stage-gallery figcaption{font-size:.85rem;margin-top:.4rem}.kimura-types{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.kimura-types ul{list-style:none;margin:0;padding:0}.kimura-types li{padding:.55rem .65rem;margin:.35rem 0;border:1px solid #d6e3da;border-radius:.45rem;break-inside:avoid}.kimura-types h4{margin:.3rem 0}.kimura-types p{margin:.15rem 0 0}@media(max-width:32rem){.kimura-types{grid-template-columns:1fr}}@media print{.gastric-stage-gallery{break-inside:avoid}.gastric-stage-gallery img{max-height:100mm;object-fit:contain}}
-.diet-comparison table{table-layout:fixed;min-width:0;line-height:1.45}.diet-comparison th:first-child{width:19%}.diet-comparison td:nth-child(2){white-space:normal}.diet-comparison th,.diet-comparison td{padding:.45rem .55rem;overflow-wrap:break-word}@media(max-width:36rem){.diet-comparison th,.diet-comparison td{font-size:.86rem;padding:.38rem .35rem}}
+.diet-comparison table{table-layout:fixed;min-width:0;line-height:1.45}.diet-comparison th:first-child{width:19%}.diet-comparison td:nth-child(2){white-space:normal}.diet-comparison th,.diet-comparison td{padding:.45rem .55rem;overflow-wrap:break-word}#panel-hypertension .diet-comparison th{word-break:keep-all}#panel-hypertension .diet-comparison th:first-child{width:27%}#panel-hypertension .wide-label th:first-child{width:58%}@media(max-width:36rem){.diet-comparison th,.diet-comparison td{font-size:.86rem;padding:.38rem .35rem}}
 .metaplasia-grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;list-style:none;padding:0}.metaplasia-grades li{border:1px solid #d6e3da;border-radius:.45rem;padding:.55rem .65rem;break-inside:avoid}.metaplasia-grades p{margin:.25rem 0 0}@media(max-width:35rem){.metaplasia-grades{grid-template-columns:1fr}}
 
 .lipid-start{display:flex;justify-content:space-between;align-items:center;gap:.8rem 1.1rem;flex-wrap:wrap;padding:.85rem 1rem;background:#eef7f1;border:1px solid #cfdfd6;border-radius:.6rem}
@@ -223,6 +223,8 @@ html.large-text{font-size:118.75%}
  .tabs a{flex:none;padding-inline:.85rem!important;scroll-snap-align:start}
  .condition-nav:not([hidden]),#panel-hypertension .condition-nav:not([hidden]){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:.4rem;padding-bottom:.2rem}
  .condition-nav a{flex:none;white-space:nowrap}
+ #panel-hypertension>.condition-nav:not([hidden]){display:grid!important;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}
+ #panel-hypertension>.condition-nav a{white-space:normal;word-break:keep-all;padding-inline:.2rem;font-size:.95rem;line-height:1.3}
 }
 .is-library-home .tabs,.is-library-home #search-toggle{display:none!important}
 @media(max-width:22rem){#text-size-toggle{font-size:0;gap:0}#text-size-toggle .text-size-icon{font-size:1.1rem}#search-toggle{font-size:0;gap:0}}
@@ -271,7 +273,7 @@ html.large-text{font-size:118.75%}
  <nav class="shell home-topics" id="home-topics" aria-labelledby="home-topics-title">
   <h2 id="home-topics-title">주제별 자료 찾기</h2>
   <ul class="home-topic-grid">
-   <li><a href="/hypertension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.9a4.8 4.8 0 0 0-6.8 0l-2 2-2-2a4.8 4.8 0 0 0-6.8 6.8l8.8 8.8 8.8-8.8a4.8 4.8 0 0 0 0-6.8Z"/><path d="M4 12h4l1.6-2.7 2.3 5.3 1.8-2.6H20"/></svg><span><strong>고혈압</strong><small>집에서 혈압 재기, 혈압약</small></span></a></li>
+   <li><a href="/hypertension"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.8 4.9a4.8 4.8 0 0 0-6.8 0l-2 2-2-2a4.8 4.8 0 0 0-6.8 6.8l8.8 8.8 8.8-8.8a4.8 4.8 0 0 0 0-6.8Z"/><path d="M4 12h4l1.6-2.7 2.3 5.3 1.8-2.6H20"/></svg><span><strong>고혈압</strong><small>진단 기준, 원인, 치료</small></span></a></li>
    <li><a href="/diabetes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3C10 6.3 6 10.7 6 14.4a6 6 0 1 0 12 0C18 10.7 14 6.3 12 3Z"/><path d="M9 15.2a3.2 3.2 0 0 0 2.4 2.7"/></svg><span><strong>당뇨</strong><small>혈당 재는 법, 생활습관</small></span></a></li>
    <li><a href="/dyslipidemia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 4.5h16v15H4zM7.6 16v-3m4.4 3V8m4.4 8v-5"/></svg><span><strong>고지혈증</strong><small>콜레스테롤 검사와 약</small></span></a></li>
    <li><a href="/diet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17M12 12h8.5"/></svg><span><strong>다이어트</strong><small>식단, 운동, 주사 치료</small></span></a></li>
@@ -403,38 +405,141 @@ html.large-text{font-size:118.75%}
   <section id="panel-hypertension" aria-labelledby="hypertension-title" hidden>
    <h2 id="hypertension-title">고혈압</h2>
    <nav class="condition-nav" aria-label="고혈압 하위 메뉴">
-    <a href="/hypertension-measure" data-topic="hypertension-measure" data-topic-group="hypertension">집에서 혈압 재기</a>
-    <a href="/hypertension-medicine" data-topic="hypertension-medicine" data-topic-group="hypertension">혈압약 복용</a>
-    <a href="/hypertension-food" data-topic="hypertension-food" data-topic-group="hypertension">식단</a>
-    <a href="/hypertension-activity" data-topic="hypertension-activity" data-topic-group="hypertension">운동과 생활습관</a>
-    <a href="/hypertension-urgent" data-topic="hypertension-urgent" data-topic-group="hypertension">언제 병원에 가나요?</a>
-    <a href="/hypertension-followup" data-topic="hypertension-followup" data-topic-group="hypertension">합병증과 정기검사</a>
+    <a href="/hypertension-diagnosis" data-topic="hypertension-diagnosis" data-topic-group="hypertension">진단 기준</a>
+    <a href="/hypertension-cause" data-topic="hypertension-cause" data-topic-group="hypertension">발생 원인</a>
+    <a href="/hypertension-medicine" data-topic="hypertension-medicine" data-topic-group="hypertension">약물치료</a>
+    <a href="/hypertension-lifestyle" data-topic="hypertension-lifestyle" data-topic-group="hypertension">약물치료 외</a>
    </nav>
-   <details id="topic-hypertension-measure" hidden open>
-    <summary>집에서 혈압 재기</summary>
+   <details id="topic-hypertension-diagnosis" hidden open>
+    <summary>진단 기준</summary>
     <div class="guide-body">
-     <h3>그림으로 따라 하는 가정혈압 측정</h3>
+     <p><strong>병원에서 잰 혈압이 140/90 mmHg 이상이면 고혈압입니다.</strong> 위 혈압(수축기)과 아래 혈압(이완기) 중 하나만 넘어도 해당합니다. 한 번 높게 나왔다고 바로 진단하지 않고, 다시 재거나 집에서 잰 혈압을 함께 확인합니다.</p>
+     <div class="injection-comparison diet-comparison" role="region" aria-label="혈압 단계 (병원에서 잰 혈압, mmHg)" tabindex="0">
+      <table><caption>혈압 단계 (병원에서 잰 혈압, mmHg)</caption>
+       <thead><tr><th scope="col">단계</th><th scope="col">위 혈압</th><th scope="col">아래 혈압</th></tr></thead>
+       <tbody>
+        <tr><th scope="row">정상</th><td>120 미만</td><td>그리고 80 미만</td></tr>
+        <tr><th scope="row">주의혈압</th><td>120~129</td><td>그리고 80 미만</td></tr>
+        <tr><th scope="row">고혈압 전단계</th><td>130~139</td><td>또는 80~89</td></tr>
+        <tr><th scope="row">1기 고혈압</th><td>140~159</td><td>또는 90~99</td></tr>
+        <tr><th scope="row">2기 고혈압</th><td>160 이상</td><td>또는 100 이상</td></tr>
+       </tbody>
+      </table>
+     </div>
+     <p>두 수치의 단계가 다르면 더 높은 단계로 봅니다. 젊은 층에서는 위 혈압은 140 미만인데 아래 혈압만 90 이상인 경우도 있으며, 이것도 고혈압입니다.</p>
+     <div class="injection-comparison diet-comparison wide-label" role="region" aria-label="어디서 쟀는지에 따라 기준이 다릅니다" tabindex="0">
+      <table><caption>어디서 쟀는지에 따라 기준이 다릅니다</caption>
+       <thead><tr><th scope="col">재는 방법</th><th scope="col">고혈압 기준 (mmHg)</th></tr></thead>
+       <tbody>
+        <tr><th scope="row">병원</th><td>140/90 이상</td></tr>
+        <tr><th scope="row">집 (가정혈압 평균)</th><td>135/85 이상</td></tr>
+        <tr><th scope="row">24시간 혈압계 · 하루 평균</th><td>130/80 이상</td></tr>
+        <tr><th scope="row">24시간 혈압계 · 낮 평균</th><td>135/85 이상</td></tr>
+        <tr><th scope="row">24시간 혈압계 · 밤 평균</th><td>120/70 이상</td></tr>
+       </tbody>
+      </table>
+     </div>
+     <h3>병원과 집의 혈압이 다를 때</h3>
+     <ul>
+      <li><strong>백의고혈압</strong> · 병원에서만 높고 집에서는 정상입니다. 나중에 고혈압이 될 수 있어 정기적으로 확인합니다.</li>
+      <li><strong>가면고혈압</strong> · 병원에서는 정상인데 집에서는 높습니다. 놓치기 쉬워 집에서 재 보는 것이 중요합니다.</li>
+     </ul>
+     <h3>집에서 혈압 재는 법</h3>
      <ol class="measurement-steps">
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="14" width="37" height="37" rx="6" fill="#ceeadc"/><rect x="14" y="20" width="25" height="14" rx="2" fill="#fff"/><path d="M19 27h15m-9 15h4M26 51v7c0 11 31 9 31-3V47"/><rect x="49" y="19" width="17" height="29" rx="5" fill="#d9eaf5"/><path d="M55 23v21"/></svg><div><strong>1. 위팔 혈압계 준비</strong><p>검증된 위팔 자동혈압계와 내 팔 둘레에 맞는 커프를 준비하세요. 측정 전 30분은 커피 같은 카페인 음료, 흡연, 운동을 피하세요.</p></div></li>
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="29" cy="13" r="7" fill="#f5cbbb"/><path d="M15 25v26h31m-29 0v16m26-16v16M24 24v18h17l8 7v16h12m-49 3h53" stroke-width="3"/><circle cx="56" cy="23" r="12" fill="#f3d898"/><path d="M56 16v7l4 3"/></svg><div><strong>2. 등을 기대고 5분 쉬기</strong><p>화장실에 다녀온 뒤 등을 의자에 기대고 앉으세요. 두 발을 바닥에 붙이고 다리를 꼬지 않은 채 조용히 5분간 쉬세요.</p></div></li>
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="13" r="7" fill="#f5cbbb"/><path d="M12 56V29c0-8 11-11 16-3l9 13h25a4 4 0 0 1 0 8H32L21 35" fill="#f5cbbb"/><path d="m25 29 6-4 10 13-7 5z" fill="#d9eaf5"/><path d="M36 48h32m-6 0v18"/><path d="M16 34h47" stroke-dasharray="3 4" stroke="#ad5549"/><path d="M18 33c-4-5-9 0 0 6 9-6 4-11 0-6z" fill="#f29189" stroke="#ad5549"/></svg><div><strong>3. 맨 위팔에 커프 감기</strong><p>커프 아래쪽이 팔꿈치 접히는 곳에서 약 2~3 cm 위에 오게 감으세요. 팔을 탁자에 받쳐 커프를 심장 높이에 두고, 재는 동안 말하거나 움직이지 마세요.</p></div></li>
       <li><svg aria-hidden="true" viewBox="0 0 74 74" fill="none" stroke="#274e43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="13" width="38" height="51" rx="5" fill="#ceeadc"/><rect x="23" y="9" width="18" height="11" rx="3" fill="#fff"/><path d="m20 31 3 3 5-6m-8 18 3 3 5-6m5-10h10m-10 15h10"/><circle cx="54" cy="53" r="13" fill="#f3d898"/><path d="M54 46v7h5"/></svg><div><strong>4. 1분 간격으로 두 번 재기</strong><p>1분 정도 기다렸다가 같은 자세로 한 번 더 재세요. 두 번의 수치와 날짜·시간을 모두 적어 다음 진료 때 가져오세요.</p></div></li>
      </ol>
-     <p><strong>아침·저녁에 재는 경우</strong> · 아침에는 일어나 소변을 본 뒤 식사와 혈압약 복용 전에, 저녁에는 잠들기 전에 재세요. 진료팀에서 정해 준 시간과 기록 기간이 있으면 그 계획을 따르세요.</p>
+     <p><strong>아침·저녁에 재세요</strong> · 아침에는 일어나 소변을 본 뒤 식사와 혈압약 복용 전에, 저녁에는 잠들기 전에 재세요. 진료 전 5~7일 동안 잰 기록을 가져오시면 진단과 약 조절에 도움이 됩니다. 진료팀에서 정해 준 시간과 기간이 있으면 그 계획을 따르세요.</p>
      <p>혈압 기록<br>
 날짜 ______  시간 ______  1차 ______ / ______  2차 ______ / ______ mmHg<br>
 맥박 ______  증상이나 약을 먹은 시간 ____________________<br>
 다음 진료 때 기록을 가져오세요.</p>
-     <p><a href="https://kdca.go.kr/bbs/kdca/42/307093/download.do#page=12" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+     <h3>얼마나 자주 확인하나요?</h3>
+     <p>고혈압은 대부분 증상이 없습니다. 20세 이상은 2년마다, 40세 이상이거나 비만·고혈압 전단계·고혈압 가족력이 있으면 매년 혈압을 재세요.</p>
+     <h3>진단받으면 하는 검사</h3>
+     <p>혈액검사(콩팥 기능, 전해질, 혈당, 콜레스테롤 등), 소변검사, 심전도, 흉부 X선 등으로 다른 위험요인과 장기 손상이 있는지 봅니다. 기본 검사는 진단할 때 하고, 이후 매년 한 번 권합니다.</p>
+     <h3>바로 도움을 받아야 하는 신호</h3>
+     <p>갑자기 가슴이 심하게 아프거나 숨쉬기 어렵거나, 한쪽 얼굴이나 팔에 힘이 빠지거나 말이 어눌해지면 혈압을 다시 재느라 기다리지 말고 <strong>119에 전화하세요.</strong></p>
+     <p>응급 증상 없이 위 혈압이 180을 넘거나 아래 혈압이 120을 넘으면 가만히 앉아 1분 이상 기다린 뒤 다시 재세요. 다시 재도 그 정도로 높으면 바로 의료기관에 연락해 안내를 받으세요.</p>
+     <p><a href="https://www.koreanhypertension.org/reference/guide?mode=read&amp;idno=10446" target="_blank" rel="noopener noreferrer">대한고혈압학회 · 2026 고혈압 진료지침</a> · <a href="https://kdca.go.kr/bbs/kdca/42/307093/download.do#page=12" target="_blank" rel="noopener noreferrer">질병관리청 · 가정혈압 측정</a> · <a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-high-blood-pressure/monitoring-your-blood-pressure-at-home/" target="_blank" rel="noopener noreferrer">미국심장협회 · 가정혈압과 응급 대응</a></p>
+    </div>
+   </details>
+   <details id="topic-hypertension-cause" hidden open>
+    <summary>발생 원인</summary>
+    <div class="guide-body">
+     <p><strong>대부분의 고혈압은 원인이 하나로 정해지지 않습니다.</strong> 타고난 체질에 나이와 생활습관이 겹쳐 생깁니다(일차성 고혈압). 일부는 콩팥이나 호르몬 질환처럼 뚜렷한 원인이 있습니다(이차성 고혈압).</p>
+     <h3>일차성 고혈압 · 여러 요인이 겹쳐 생깁니다</h3>
+     <div class="injection-comparison diet-comparison" role="region" aria-label="혈압을 올리는 요인" tabindex="0">
+      <table><caption>혈압을 올리는 요인</caption>
+       <thead><tr><th scope="col">요인</th><th scope="col">혈압이 오르는 이유</th></tr></thead>
+       <tbody>
+        <tr><th scope="row">가족력</th><td>혈압이 오르기 쉬운 체질을 물려받을 수 있습니다.</td></tr>
+        <tr><th scope="row">나이</th><td>나이가 들수록 혈관이 딱딱해집니다.</td></tr>
+        <tr><th scope="row">짠 음식</th><td>몸에 소금과 물이 남아 혈관 속 압력이 올라갑니다.</td></tr>
+        <tr><th scope="row">비만</th><td>혈압을 올리는 신경과 호르몬이 활발해지고 소금에 더 민감해집니다.</td></tr>
+        <tr><th scope="row">운동 부족</th><td>고혈압이 생길 위험이 커집니다.</td></tr>
+        <tr><th scope="row">음주</th><td>마시는 양이 늘수록 위험이 커지고, 혈압약 효과도 떨어집니다.</td></tr>
+        <tr><th scope="row">흡연</th><td>담배와 전자담배 모두 혈압과 맥박을 올립니다.</td></tr>
+        <tr><th scope="row">스트레스</th><td>긴장하면 교감신경이 활발해져 혈압이 오릅니다.</td></tr>
+       </tbody>
+      </table>
+     </div>
+     <p>가족력과 나이는 바꿀 수 없지만 나머지는 바꿀 수 있습니다. 줄이는 방법은 <a href="/hypertension-lifestyle">약물치료 외</a>에 정리했습니다.</p>
+     <h3>이차성 고혈압 · 원인 질환이 따로 있습니다</h3>
+     <p>연구에 따라 고혈압 환자의 약 10~35%로 보고됩니다. 원인을 찾아 치료하면 혈압이 좋아지거나 완치될 수도 있습니다.</p>
+     <div class="injection-comparison diet-comparison" role="region" aria-label="이차성 고혈압의 주요 원인" tabindex="0">
+      <table><caption>이차성 고혈압의 주요 원인</caption>
+       <thead><tr><th scope="col">원인</th><th scope="col">의심할 수 있는 특징</th></tr></thead>
+       <tbody>
+        <tr><th scope="row">일차성 알도스테론증</th><td>혈액 칼륨이 낮음, 근력 저하, 젊은 나이에 생긴 고혈압</td></tr>
+        <tr><th scope="row">콩팥 질환</th><td>단백뇨, 콩팥 기능 저하, 다낭콩팥병 가족력</td></tr>
+        <tr><th scope="row">콩팥 혈관이 좁아짐</th><td>약으로 조절되지 않거나 갑자기 나빠진 고혈압</td></tr>
+        <tr><th scope="row">수면무호흡증</th><td>심한 코골이, 자다가 숨이 멈춤, 낮 졸림</td></tr>
+        <tr><th scope="row">쿠싱증후군</th><td>빠른 체중 증가, 둥근 얼굴, 배의 보라색 줄무늬</td></tr>
+        <tr><th scope="row">갈색세포종</th><td>갑자기 혈압이 치솟으며 두통·두근거림·식은땀</td></tr>
+        <tr><th scope="row">갑상선 질환</th><td>맥박 변화, 체중 변화, 더위나 추위를 많이 탐</td></tr>
+       </tbody>
+      </table>
+     </div>
+     <h3>약 때문에 혈압이 오를 수도 있습니다</h3>
+     <p>소염진통제, 코막힘 약(슈도에페드린 등), 스테로이드, 먹는 피임약, 감초가 든 한약이나 식품은 혈압을 올릴 수 있습니다. 처방약은 스스로 끊지 말고, 드시는 약과 건강기능식품을 모두 진료 때 알려주세요.</p>
+     <h3>원인 검사를 상의하면 좋은 경우</h3>
+     <ul>
+      <li>40세 전에 고혈압이 생겼을 때</li>
+      <li>고혈압이 갑자기 생겼거나, 잘 조절되던 혈압이 이유 없이 다시 오를 때</li>
+      <li>약을 제대로 먹어도 혈압이 잘 내려가지 않을 때</li>
+      <li>혈액검사에서 칼륨이 낮거나, 코골이와 낮 졸림이 심할 때</li>
+     </ul>
+     <p><a href="https://www.koreanhypertension.org/reference/guide?mode=read&amp;idno=10446" target="_blank" rel="noopener noreferrer">대한고혈압학회 · 2026 고혈압 진료지침</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6765" target="_blank" rel="noopener noreferrer">질병관리청 · 고혈압</a> · <a href="https://medlineplus.gov/ency/article/000155.htm" target="_blank" rel="noopener noreferrer">미국 국립의학도서관 · 약물 유발 고혈압</a></p>
     </div>
    </details>
    <details id="topic-hypertension-medicine" hidden open>
-    <summary>혈압약 복용</summary>
+    <summary>약물치료</summary>
     <div class="guide-body">
+     <h3>약은 언제 시작하나요?</h3>
+     <p>혈압 수치와 함께 당뇨병, 콩팥병, 심장질환 같은 위험요인을 보고 정합니다. 약을 먹더라도 생활습관 관리는 함께 합니다.</p>
+     <ul>
+      <li><strong>고혈압 전단계 (130~139 또는 80~89)</strong> · 생활습관 관리가 먼저입니다. 심혈관질환이 있거나 위험이 높으면 약을 고려합니다.</li>
+      <li><strong>1기 고혈압 (140~159 또는 90~99)</strong> · 위험요인이 없으면 3개월 정도 생활습관을 먼저 바꿔 볼 수 있습니다. 그래도 높으면 약을 시작합니다. 위험요인이 있으면 처음부터 약을 함께 씁니다.</li>
+      <li><strong>2기 고혈압 (160 이상 또는 100 이상)</strong> · 생활습관 관리와 약을 동시에 시작합니다.</li>
+     </ul>
+     <div class="injection-comparison diet-comparison wide-label" role="region" aria-label="어디까지 낮추나요? (병원에서 잰 혈압, mmHg)" tabindex="0">
+      <table><caption>어디까지 낮추나요? (병원에서 잰 혈압, mmHg)</caption>
+       <thead><tr><th scope="col">대상</th><th scope="col">목표 혈압</th></tr></thead>
+       <tbody>
+        <tr><th scope="row">합병증이 없는 고혈압, 노인</th><td>140/90 미만</td></tr>
+        <tr><th scope="row">당뇨병, 만성콩팥병, 심혈관질환, 뇌졸중, 고위험군</th><td>130/80 미만</td></tr>
+       </tbody>
+      </table>
+     </div>
+     <p>나이, 어지럼, 함께 있는 질환에 따라 목표가 달라질 수 있습니다. 집에서 잰 혈압은 병원보다 조금 낮게 나오므로, 목표가 140/90이면 집에서는 135/85 미만을 봅니다.</p>
+     <p>내 혈압 목표 ______ / ______ mmHg    다음 진료일 ______</p>
      <section aria-labelledby="hypertension-drug-classes">
       <h3 id="hypertension-drug-classes">혈압약의 종류와 작용 원리</h3>
-      <p>혈압약은 혈관을 이완시키거나, 소금과 물의 배출을 늘리거나, 심장의 부담을 덜어 혈압을 낮춥니다. 의료진은 혈압과 맥박, 동반 질환, 혈액검사 결과에 따라 약을 하나 또는 여러 계열 조합으로 처방합니다.</p>
-      <section class="hypertension-drug-class" data-drug-class="arb" data-drug-tab="ARB">
+      <p>처음에는 주로 ARB, ACE 억제제, 칼슘통로차단제, 이뇨제, 베타차단제 중에서 고릅니다. 혈압과 맥박, 동반 질환, 혈액검사 결과에 따라 하나만 쓰거나 여러 계열을 함께 처방합니다.</p>
+      <section class="hypertension-drug-class" data-drug-class="arb">
        <h4>안지오텐신 II 수용체 차단제 (ARB)</h4>
        <ul>
         <li><strong>대표 성분</strong> · 로사르탄, 발사르탄, 텔미사르탄</li>
@@ -443,7 +548,7 @@ html.large-text{font-size:118.75%}
         <li><strong>단점과 주의점</strong> · 혈중 칼륨이나 크레아티닌이 오를 수 있어 혈액검사가 필요할 수 있습니다. 임신 중에는 사용하지 않습니다.</li>
        </ul>
       </section>
-      <section class="hypertension-drug-class" data-drug-class="acei" data-drug-tab="ACEI">
+      <section class="hypertension-drug-class" data-drug-class="acei">
        <h4>안지오텐신 전환효소 억제제 (ACE 억제제)</h4>
        <ul>
         <li><strong>대표 성분</strong> · 에날라프릴, 라미프릴, 페린도프릴</li>
@@ -452,7 +557,7 @@ html.large-text{font-size:118.75%}
         <li><strong>단점과 주의점</strong> · 마른기침이 생길 수 있고 칼륨과 콩팥 기능 확인이 필요할 수 있습니다. 임신 중에는 사용하지 않습니다. 드물게 입술·혀가 붓거나 숨쉬기 힘들면 즉시 119에 연락하세요.</li>
        </ul>
       </section>
-      <section class="hypertension-drug-class" data-drug-class="ccb" data-drug-tab="CCB">
+      <section class="hypertension-drug-class" data-drug-class="ccb">
        <h4>칼슘통로차단제 (CCB, 혈관에 주로 작용하는 계열)</h4>
        <ul>
         <li><strong>대표 성분</strong> · 암로디핀, 펠로디핀, 니페디핀 서방형</li>
@@ -461,7 +566,7 @@ html.large-text{font-size:118.75%}
         <li><strong>단점과 주의점</strong> · 발목 붓기, 얼굴 화끈거림, 두통이 생길 수 있습니다.</li>
        </ul>
       </section>
-      <section class="hypertension-drug-class" data-drug-class="diuretics" data-drug-tab="이뇨제">
+      <section class="hypertension-drug-class" data-drug-class="diuretics">
        <h4>티아지드·티아지드 유사 이뇨제</h4>
        <ul>
         <li><strong>대표 성분</strong> · 히드로클로로티아지드, 클로르탈리돈, 인다파미드</li>
@@ -470,7 +575,7 @@ html.large-text{font-size:118.75%}
         <li><strong>단점과 주의점</strong> · 나트륨이나 칼륨이 낮아질 수 있어 혈액검사가 필요할 수 있습니다. 요산이 올라 통풍이 악화될 수 있습니다.</li>
        </ul>
       </section>
-      <section class="hypertension-drug-class">
+      <section class="hypertension-drug-class" data-drug-class="beta">
        <h4>베타차단제</h4>
        <ul>
         <li><strong>대표 성분</strong> · 비스프로롤, 카르베딜롤, 네비볼롤</li>
@@ -479,7 +584,7 @@ html.large-text{font-size:118.75%}
         <li><strong>단점과 주의점</strong> · 맥박이 너무 느려지거나 피로·어지럼이 생길 수 있습니다. 천식이 있으면 약 선택에 주의하고, 복용 중에는 임의로 갑자기 끊지 마세요.</li>
        </ul>
       </section>
-      <section class="hypertension-drug-class">
+      <section class="hypertension-drug-class" data-drug-class="mra">
        <h4>알도스테론 차단제 (MRA)</h4>
        <ul>
         <li><strong>대표 성분</strong> · 스피로놀락톤, 에플레레논</li>
@@ -489,36 +594,55 @@ html.large-text{font-size:118.75%}
        </ul>
       </section>
       <p>복합제 한 알에 두 가지 이상의 성분이 들어 있을 수 있습니다. 복용 중인 약의 계열이 궁금하면 약 봉투의 성분명을 확인하거나 의료진에게 물어보세요. 임신 중이거나 임신을 계획 중이면 복용 중인 혈압약을 의료진에게 알려주세요.</p>
-      <p><a href="https://www.koreanhypertension.org/reference/guide?idno=10081&amp;mode=read" target="_blank" rel="noopener noreferrer">대한고혈압학회 고혈압 진료지침</a> · <a href="https://academic.oup.com/eurheartj/article/45/38/3912/7741010" target="_blank" rel="noopener noreferrer">유럽심장학회 고혈압 진료지침</a></p>
      </section>
      <h3>복용할 때 기억하세요</h3>
-     <p>매일 처방된 시간과 용량을 지키세요. 혈압이 좋아졌거나 몸이 편해도 약을 임의로 줄이거나 끊지 마세요.</p>
-     <p>약을 잊었다면 약 봉투의 안내를 확인하거나 약국에 문의하세요. 놓친 양을 보충하려고 두 배로 복용하지 마세요.</p>
-     <p>어지럼, 발목 붓기, 마른기침처럼 새 증상이 생기면 증상과 약 이름을 기록해 의료진에게 알리세요. 감기약이나 진통제를 새로 살 때는 혈압약 복용 사실을 약사에게 알려주세요.</p>
-     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6765" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
+     <ul>
+      <li>매일 처방된 시간과 용량을 지키세요. 혈압이 좋아졌거나 몸이 편해도 약을 임의로 줄이거나 끊지 마세요.</li>
+      <li>약을 잊었다면 약 봉투의 안내를 확인하거나 약국에 문의하세요. 놓친 양을 보충하려고 두 배로 복용하지 마세요.</li>
+      <li>어지럼, 발목 붓기, 마른기침처럼 새 증상이 생기면 증상과 약 이름을 기록해 의료진에게 알리세요.</li>
+      <li>감기약이나 진통제를 새로 살 때는 혈압약 복용 사실을 약사에게 알려주세요.</li>
+     </ul>
+     <h3>꾸준히 치료하고 확인해야 하는 이유</h3>
+     <p>혈압이 오래 조절되지 않으면 뇌졸중, 심장병, 콩팥병의 위험이 커집니다. 약을 시작하거나 바꾼 시기에는 더 자주, 혈압이 안정되면 진료팀과 정한 간격으로 확인하세요. 진료 때 집에서 잰 혈압과 복용 중인 약 목록을 보여주세요.</p>
+     <p><a href="https://www.koreanhypertension.org/reference/guide?mode=read&amp;idno=10446" target="_blank" rel="noopener noreferrer">대한고혈압학회 · 2026 고혈압 진료지침</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6765" target="_blank" rel="noopener noreferrer">질병관리청 · 고혈압</a></p>
     </div>
    </details>
-   <details id="topic-hypertension-food" hidden open>
-    <summary>식단</summary>
+   <details id="topic-hypertension-lifestyle" hidden open>
+    <summary>약물치료 외</summary>
     <div class="guide-body">
-     <p>국·찌개는 건더기 위주로 먹고 국물은 남기세요. 양념과 소스는 따로 받아 조금씩 찍어 드세요.</p>
-     <p>김치·젓갈·가공육의 양을 줄이고, 신선한 채소와 두부·생선 같은 반찬을 챙기세요. 포장식품은 영양정보의 나트륨을 비교하세요.</p>
-     <p>외식할 때는 덜 짜게 조리해 달라고 요청하세요. 콩팥병이 있거나 칼륨 제한을 안내받았다면 저염 소금이나 칼륨 보충제를 쓰기 전에 의료진에게 확인하세요.</p>
-     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6855" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/diet">다이어트 식단 자료</a></p>
-    </div>
-   </details>
-   <details id="topic-hypertension-activity" hidden open>
-    <summary>운동과 생활습관</summary>
-    <div class="guide-body">
+     <p>생활습관을 바꾸면 혈압약 한 가지 정도의 효과를 볼 수 있습니다. 약을 먹는 분도 함께 실천하면 약의 양이나 개수를 줄이는 데 도움이 됩니다. 약을 대신하는 것은 아니니, 드시던 약은 스스로 끊지 마세요.</p>
+     <div class="injection-comparison diet-comparison" role="region" aria-label="무엇을 하면 혈압이 얼마나 내려가나요?" tabindex="0">
+      <table><caption>무엇을 하면 혈압이 얼마나 내려가나요?</caption>
+       <thead><tr><th scope="col">방법</th><th scope="col">목표</th><th scope="col">평균 효과 (위/아래, mmHg)</th></tr></thead>
+       <tbody>
+        <tr><th scope="row">싱겁게 먹기</th><td>소금 하루 5 g(1티스푼) 이하</td><td>5.1 / 2.7</td></tr>
+        <tr><th scope="row">체중 줄이기</th><td>체질량지수 25 미만</td><td>1 kg마다 1.1 / 0.9</td></tr>
+        <tr><th scope="row">술 줄이기</th><td>하루 2잔 미만</td><td>3.9 / 2.4</td></tr>
+        <tr><th scope="row">운동</th><td>하루 30~50분, 주 5일 이상</td><td>4.9 / 3.7</td></tr>
+        <tr><th scope="row">건강한 식사</th><td>채소·과일·생선·견과류 중심</td><td>11.4 / 5.5</td></tr>
+       </tbody>
+      </table>
+     </div>
+     <p>연구에서 나온 평균값이라 사람마다 다릅니다. 여러 가지를 함께 하면 효과가 더 커집니다.</p>
+     <h3>식사 · 싱겁게, 채소는 넉넉히</h3>
+     <ul>
+      <li>국·찌개·라면은 건더기 위주로 먹고 국물은 남기세요. 양념과 소스는 따로 받아 조금씩 찍어 드세요.</li>
+      <li>김치·젓갈·가공육의 양을 줄이고, 신선한 채소와 두부·생선 같은 반찬을 챙기세요. 포장식품은 영양정보의 나트륨을 비교하세요. 하루 나트륨 2,000 mg이 소금 5 g입니다.</li>
+      <li>외식할 때는 덜 짜게 조리해 달라고 요청하세요.</li>
+      <li>당뇨병이 있으면 과일을 너무 많이 먹지 않도록 하세요.</li>
+      <li>콩팥병이 있거나 칼륨 제한을 안내받았다면 저염 소금이나 칼륨 보충제를 쓰기 전에 의료진에게 확인하세요.</li>
+     </ul>
+     <h3>체중 · 먼저 4~5 kg부터</h3>
+     <p>과체중이라면 4~5 kg 감량을 첫 목표로 하세요. 허리둘레는 남자 90 cm, 여자 85 cm 미만이 목표입니다. <a href="/diet">다이어트 식단 자료</a></p>
      <section aria-labelledby="hypertension-exercise-visual-title">
-      <h3 id="hypertension-exercise-visual-title">그림으로 보는 고혈압 운동법</h3>
+      <h3 id="hypertension-exercise-visual-title">운동 · 걷기와 가벼운 근력운동</h3>
+      <p>숨이 조금 차지만 대화할 수 있는 운동을 <strong>주간 합계 150분</strong> 하고, 근력운동을 주 2~3일 곁들이세요. 한 번에 30분이 부담스러우면 10분씩 나눠도 됩니다. 무릎이 불편하면 평지 걷기, 실내 자전거, 수중 걷기부터 시작하세요.</p>
       <h4>걷기 · 천천히 시작하고 천천히 마치세요</h4>
       <ol class="bp-exercise-cards bp-exercise-walk">
        <li><strong>준비운동 · 5~10분</strong><svg viewBox="0 0 100 88" aria-hidden="true"><rect x="1" y="1" width="98" height="86" rx="10" fill="#edf5ef"/><path d="M8 80H92" stroke="#afc6b4" stroke-width="2"/><g transform="translate(10 0)"><g fill="none" stroke="#214b43" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="19" r="5.5" fill="#f4c7a2"/><path d="M40 26l-2 25m2-20-7 12-7 2m14-14 9 12 7-2M38 51 31 66 23 75m15-24 10 14 4 10"/></g></g></svg><p>평지에서 편한 속도로 걷고 몸을 풉니다.</p></li>
        <li><strong>본운동 · 대화할 수 있는 빠르기</strong><svg viewBox="0 0 100 88" aria-hidden="true"><rect x="1" y="1" width="98" height="86" rx="10" fill="#edf5ef"/><path d="M8 80H92" stroke="#afc6b4" stroke-width="2"/><g transform="translate(10 0)"><g fill="none" stroke="#214b43" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="19" r="5.5" fill="#f4c7a2"/><path d="M40 26l-3 25m2-20-12 12-8 2m20-14 12 12 9-3M37 51 24 68 13 74m24-23 15 12 9 12"/></g></g></svg><p>숨은 조금 차지만 문장으로 말할 수 있는 정도입니다.</p></li>
        <li><strong>정리운동 · 5~10분</strong><svg viewBox="0 0 100 88" aria-hidden="true"><rect x="1" y="1" width="98" height="86" rx="10" fill="#edf5ef"/><path d="M8 80H92" stroke="#afc6b4" stroke-width="2"/><g transform="translate(10 0)"><g fill="none" stroke="#214b43" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="19" r="5.5" fill="#f4c7a2"/><path d="M40 26l-2 25m2-20-7 12-7 2m14-14 9 12 7-2M38 51 31 66 23 75m15-24 10 14 4 10"/></g></g></svg><p>걸음을 늦추며 호흡을 가라앉힙니다.</p></li>
       </ol>
-      <p><strong>목표</strong> · 처음에는 5~10분씩 나눠 걷고, 적응하면 중간 강도 운동을 주 150분까지 늘려보세요.</p>
       <h4>근력운동 · 준비 자세에서 움직였다가 천천히 돌아오세요</h4>
       <ul class="bp-exercise-cards bp-exercise-strength">
        <li><strong>의자에서 일어나기</strong><svg viewBox="0 0 188 88" aria-hidden="true"><rect x="1" y="1" width="186" height="86" rx="10" fill="#edf5ef"/><path d="M8 80H180" stroke="#afc6b4" stroke-width="2"/><path d="M22 39v22h25m-23 0v19m21-19v19" stroke="#8b6c4d" stroke-width="3" fill="none"/><g fill="none" stroke="#214b43" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="32" r="5.5" fill="#f4c7a2"/><path d="M50 39l-5 20 16 2 2 16h8m-19-34 13 8"/></g><path d="M85 46h17m-6-5 6 5-6 5" stroke="#357158" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M115 39v22h25m-23 0v19m21-19v19" stroke="#8b6c4d" stroke-width="3" fill="none"/><g fill="none" stroke="#214b43" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="140" cy="21" r="5.5" fill="#f4c7a2"/><path d="M140 28v24m0-19 11 13m-11-13-10 14m10 5-8 24h-6m14-24 7 24h7"/></g></svg><p>앉은 자세에서 일어나고 천천히 다시 앉습니다. 필요하면 팔걸이를 잡으세요.</p></li>
@@ -526,27 +650,9 @@ html.large-text{font-size:118.75%}
        <li><strong>발뒤꿈치 들기</strong><svg viewBox="0 0 188 88" aria-hidden="true"><rect x="1" y="1" width="186" height="86" rx="10" fill="#edf5ef"/><path d="M8 80H180" stroke="#afc6b4" stroke-width="2"/><path d="M74 15v65m100-65v65" stroke="#8b6c4d" stroke-width="3"/><g fill="none" stroke="#214b43" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="47" cy="23" r="5.5" fill="#f4c7a2"/><path d="M47 30v25m0-20 12 7 15-2M47 55l-2 23h14"/></g><path d="M85 46h17m-6-5 6 5-6 5" stroke="#357158" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="none" stroke="#214b43" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="146" cy="19" r="5.5" fill="#f4c7a2"/><path d="M146 26v25m0-20 12 8 15-2M146 51l-1 22 13 5"/></g></svg><p>벽을 짚고 뒤꿈치를 천천히 들었다가 바닥으로 내립니다.</p></li>
        <li><strong>밴드 당기기</strong><svg viewBox="0 0 188 88" aria-hidden="true"><rect x="1" y="1" width="186" height="86" rx="10" fill="#edf5ef"/><path d="M8 80H180" stroke="#afc6b4" stroke-width="2"/><path d="M78 15v65m100-65v65" stroke="#8b6c4d" stroke-width="3"/><path d="M64 41h14m74 0h26" stroke="#ab563e" stroke-width="2.5"/><g fill="none" stroke="#214b43" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="24" r="5.5" fill="#f4c7a2"/><path d="M42 31v24m0-19 22 5M42 55l-6 22h8m-2-22 8 22h7"/></g><path d="M85 46h17m-6-5 6 5-6 5" stroke="#357158" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="none" stroke="#214b43" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="142" cy="24" r="5.5" fill="#f4c7a2"/><path d="M142 31v24m0-19-10 11 20-6M142 55l-7 22h8m-1-22 8 22h7"/></g></svg><p>밴드를 안전하게 고정하고 팔꿈치를 몸 옆으로 당긴 뒤 천천히 풉니다.</p></li>
       </ul>
-      <p><strong>호흡과 횟수</strong> · 힘을 쓸 때 숨을 내쉬고 돌아올 때 들이마십니다. 가벼운 강도로 주 2일, 각 동작 8~12회씩 1세트부터 시작하세요.</p>
+      <p><strong>호흡과 횟수</strong> · 힘을 쓸 때 숨을 내쉬고 돌아올 때 들이마십니다. 각 동작 8~12회씩 1세트부터 시작하고, 하루 이상 쉬어가며 하세요. 숨을 참거나 매우 무거운 무게를 들면 혈압이 크게 오를 수 있습니다.</p>
      </section>
-     <h3>혈압을 낮추는 운동의 기본</h3>
-     <p>평지 빠르게 걷기처럼 중간 강도의 유산소 운동을 <strong>주간 합계 150분</strong>을 목표로 하고, 가벼운 근력운동을 주 2~3일 곁들입니다. 많이 쉬었다면 짧게 시작해 몸 상태에 맞춰 시간을 늘리세요.</p>
-     <h3>유산소 운동 · 매일 하기 쉬운 운동부터</h3>
-     <ol>
-      <li><strong>준비운동 5~10분</strong> · 천천히 걷고 팔과 발목을 가볍게 움직입니다.</li>
-      <li><strong>본운동</strong> · 평지 빠르게 걷기, 실내 자전거, 수중 걷기 중 편한 운동을 고르세요. 중간 강도는 숨이 조금 차도 문장으로 대화할 수 있고, 노래하기는 힘든 정도입니다.</li>
-      <li><strong>정리운동 5~10분</strong> · 갑자기 멈추지 말고 천천히 움직이며 숨을 고릅니다. 어지러우면 안전한 곳에 앉으세요.</li>
-     </ol>
-     <p>한 번에 30분이 부담스러우면 5~10분씩 나눠도 됩니다. 무릎이 불편하다면 평지, 실내 자전거 또는 수중 걷기부터 시작하세요. 베타차단제를 복용하면 맥박이 평소처럼 오르지 않을 수 있으므로 대화 가능 여부와 몸의 느낌을 기준으로 삼으세요.</p>
-     <h3>근력운동 · 의자와 벽을 활용하세요</h3>
-     <p>주 2일, 하루 이상 쉬어가며 시작합니다. 각 동작은 편하게 할 수 있는 강도로 8~12회씩 1세트부터 하고, 적응하면 2세트까지 늘릴 수 있습니다. 동작 사이에는 숨이 편해질 때까지 쉬고, <strong>힘을 쓸 때 숨을 내쉬고 돌아올 때 들이마십니다.</strong></p>
-     <ul>
-      <li><strong>의자에서 일어나기</strong> · 안정된 의자에 앉아 발바닥을 바닥에 붙입니다. 앞으로 살짝 기울여 일어나고, 다시 천천히 앉습니다. 필요하면 팔걸이를 이용하세요.</li>
-      <li><strong>벽 밀기</strong> · 벽에 손을 대고 팔꿈치를 굽혀 몸을 벽 쪽으로 이동합니다. 숨을 내쉬며 벽을 밀어 돌아옵니다.</li>
-      <li><strong>발뒤꿈치 들기</strong> · 벽이나 튼튼한 의자를 잡고 발뒤꿈치를 천천히 들어 올렸다 내립니다.</li>
-      <li><strong>밴드 당기기</strong> · 밴드를 안전하게 고정하고, 허리를 편 채 팔꿈치를 몸 옆으로 당겼다가 천천히 풉니다.</li>
-     </ul>
-     <p>숨을 참거나 매우 무거운 무게를 들면 운동 중 혈압이 크게 오를 수 있습니다. 균형이 불안하다면 벽이나 의자를 잡을 수 있는 동작부터 하세요.</p>
-     <h3>4주 시작 계획</h3>
+     <h4>4주 시작 계획</h4>
      <ol>
       <li><strong>1주차</strong> · 편한 속도로 10분씩 주 4~5일 걷습니다.</li>
       <li><strong>2주차</strong> · 15분씩 주 5일 걷고, 가벼운 근력운동을 주 2일 시작합니다.</li>
@@ -554,45 +660,21 @@ html.large-text{font-size:118.75%}
       <li><strong>4주차 이후</strong> · 몸 상태가 편하면 30분씩 주 5일, 근력운동 주 2~3일을 목표로 합니다.</li>
      </ol>
      <p>주차는 예시입니다. 피로·통증이 오래가면 시간을 줄이거나 이전 주 계획을 더 오래 유지하세요.</p>
-     <h3>운동을 쉬고 진료팀과 상의할 때</h3>
+     <h4>운동을 쉬고 진료팀과 상의할 때</h4>
      <p>안정 시 혈압이 평소보다 크게 높거나 최근 약을 바꾼 뒤 어지럽다면 그날 운동을 미루고 진료팀에 문의하세요. 혈압이 잘 조절되지 않거나 심장질환이 있는 분은 고강도 운동이나 무거운 근력운동을 시작하기 전에 상의하세요.</p>
      <p>운동 중 가슴 통증, 평소와 다른 심한 숨참, 실신할 것 같은 느낌이 오면 즉시 멈추세요. 가슴 통증이 심하거나 숨쉬기 어렵거나 한쪽 마비·말 어눌함이 갑자기 생기면 119에 연락하세요.</p>
-     <h3>운동 효과를 돕는 생활습관</h3>
+     <p>베타차단제를 복용하면 맥박이 평소처럼 오르지 않을 수 있으므로, 대화할 수 있는지와 몸의 느낌을 기준으로 삼으세요.</p>
+     <h3>술과 담배</h3>
      <ul>
-      <li><strong>오래 앉아 있는 시간 줄이기</strong> · TV를 보거나 일할 때 중간에 일어나 집이나 사무실을 가볍게 걸으세요.</li>
-      <li><strong>싱겁게 먹기</strong> · 국물은 적게 먹고 소스·양념은 따로 덜어 쓰세요. 채소·통곡물·콩·생선을 활용하세요. 콩팥병이 있으면 칼륨 함량이 높은 소금 대체제는 먼저 의료진에게 확인하세요.</li>
-      <li><strong>체중과 수면 관리</strong> · 과체중이라면 지속할 수 있는 식사와 활동부터 조정하세요. 코골이와 낮 졸림이 심하면 수면무호흡 평가가 필요한지 상의하세요.</li>
-      <li><strong>금연하고 술 줄이기</strong> · 금연은 심장과 혈관을 보호합니다. 음주량과 횟수를 줄이세요.</li>
-      <li><strong>혈압과 운동 기록하기</strong> · 운동 종류, 시간, 몸 상태를 적으세요. 가정혈압은 운동 직후를 피하고 운동·카페인·흡연 후 최소 30분이 지난 다음 안정된 상태에서 측정합니다. 혈압약은 처방대로 복용하세요.</li>
+      <li><strong>술</strong> · 마신다면 하루 2잔 미만으로 줄이고, 끊는 편이 더 좋습니다. 여성이거나 체중이 적으면 더 적게 드세요.</li>
+      <li><strong>담배</strong> · 전자담배도 혈압과 맥박을 올립니다. 모두 끊고, 간접흡연도 피하세요.</li>
      </ul>
-     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5303" target="_blank" rel="noopener noreferrer">질병관리청 · 고혈압 환자의 운동요법</a> · <a href="https://academic.oup.com/eurheartj/article/45/38/3912/7741010" target="_blank" rel="noopener noreferrer">유럽심장학회 고혈압 진료지침</a></p>
-    </div>
-   </details>
-   <details id="topic-hypertension-urgent" hidden open>
-    <summary>언제 병원에 가나요?</summary>
-    <div class="guide-body">
-     <h3>증상이 없어도 혈압을 확인하세요</h3>
-     <p>고혈압은 대부분 증상이 없습니다. 건강검진에서 혈압이 높게 나왔거나 집에서 잰 혈압이 여러 날 높다면, 평소 몸이 편해도 외래 진료를 예약하세요. 가정혈압 평균이 <strong>위 혈압 135 또는 아래 혈압 85 mmHg 이상</strong>이면 기록을 가지고 상담하세요. 치료 중인 분의 목표는 개인별로 다를 수 있습니다.</p>
-     <h3>정기 진료를 받으면 좋은 때</h3>
-     <ul><li>검진에서 처음 높은 혈압이 나왔거나, 평소보다 높은 수치가 여러 번 나올 때</li><li>고혈압약을 시작하거나 바꾼 뒤 효과와 부작용을 확인할 때</li><li>혈압이 안정적이어도 정해진 진료일에 약과 혈압 기록을 점검할 때</li><li>당뇨병, 콩팥병, 심장질환이 있거나 최근 체중·복용약이 달라졌을 때</li></ul>
-     <p>처음 진단을 받았거나 약을 바꾼 시기에는 더 가까운 간격으로, 혈압이 안정되면 진료팀과 정한 간격으로 확인하세요. 외래에서는 혈압 목표와 약 복용 여부, 필요한 콩팥 기능·소변검사 등을 함께 살핍니다.</p>
-     <h3>두통이나 어지럼이 반복될 때</h3>
-     <p>두통, 어지럼, 두근거림은 혈압 외에도 여러 원인으로 생길 수 있습니다. 증상이 반복되면 발생 시간, 당시 혈압, 복용약을 적어 진료 때 보여주세요. 약을 바꾼 뒤 일어설 때 어지럽거나 발목이 붓는다면 복용량을 스스로 바꾸지 말고 의료진과 상의하세요.</p>
-     <p>진료 전 5~7일 동안 가능하면 아침과 저녁에 잰 혈압과 최근 검진 결과·약 목록을 가져오세요. <a href="/hypertension-measure">집에서 혈압 재는 방법</a></p>
-     <p><a href="https://kdca.go.kr/bbs/kdca/49/246722/download.do" target="_blank" rel="noopener noreferrer">질병관리청 · 일차 의료용 고혈압 권고안</a></p>
-    </div>
-   </details>
-   <details id="topic-hypertension-followup" hidden open>
-    <summary>합병증과 정기검사</summary>
-    <div class="guide-body">
-     <p>혈압이 높아도 증상이 없을 수 있습니다. 장기간 조절이 안 되면 뇌졸중, 심장병, 콩팥병의 위험이 커집니다.</p>
-     <p>진료 때 집에서 잰 혈압과 복용 중인 약 목록을 보여주세요. 의료진은 필요한 경우 혈액·소변검사로 콩팥 기능과 다른 위험요인을 살펴보고, 개인별 혈압 목표와 다음 진료일을 정합니다.</p>
-     <p>내 혈압 목표 ______ / ______ mmHg    다음 진료일 ______</p>
-     <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6765" target="_blank" rel="noopener noreferrer">참고 자료 보기</a></p>
-     <h3>즉시 도움을 받아야 하는 신호</h3>
-     <p>갑자기 가슴이 심하게 아프거나 숨쉬기 어렵거나, 한쪽 얼굴이나 팔에 힘이 빠지거나 말이 어눌해지면 혈압을 다시 재느라 기다리지 말고 119에 전화하세요.</p>
-     <p>응급 증상 없이 위 혈압이 180을 넘거나 아래 혈압이 120을 넘으면 가만히 앉아 1분 이상 기다린 뒤 다시 재세요. 다시 재도 그 정도로 높으면 바로 의료기관에 연락해 안내를 받으세요.</p>
-     <p><a href="https://www.heart.org/en/health-topics/high-blood-pressure/understanding-high-blood-pressure/monitoring-your-blood-pressure-at-home/" target="_blank" rel="noopener noreferrer">미국심장협회 · 가정혈압과 응급 대응</a></p>
+     <h3>잠과 스트레스</h3>
+     <ul>
+      <li>천천히 숨쉬기, 명상, 마음챙김처럼 긴장을 푸는 시간을 가지세요. 혈압을 조금 낮추는 데 도움이 될 수 있습니다.</li>
+      <li>코골이와 낮 졸림이 심하면 수면무호흡 검사가 필요한지 상의하세요.</li>
+     </ul>
+     <p><a href="https://www.koreanhypertension.org/reference/guide?mode=read&amp;idno=10446" target="_blank" rel="noopener noreferrer">대한고혈압학회 · 2026 고혈압 진료지침</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6855" target="_blank" rel="noopener noreferrer">질병관리청 · 식이영양</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5303" target="_blank" rel="noopener noreferrer">질병관리청 · 고혈압 환자의 운동요법</a></p>
     </div>
    </details>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
@@ -1414,7 +1496,7 @@ html.large-text{font-size:118.75%}
 <article id="print-material"></article>
 <script>
 const research = location.pathname === '/research';
-// Each topic has its own address (/hypertension-measure). Old /#topic links keep working.
+// Each topic has its own address (/hypertension-diagnosis). Old /#topic links keep working.
 function routeFromLocation() {
  if (research) return '';
  const path = decodeURIComponent(location.pathname.slice(1)).replace(/\/+$/, '');
@@ -1594,7 +1676,7 @@ const vaccineProducts = {
 };
 const productRoutes = new Map();
 // Old product-name routes kept working after switching to ingredient names.
-const legacyRoutes = {"vaccination-shingles-shingrix":"vaccination-shingles-recombinant","vaccination-shingles-skyzoster":"vaccination-shingles-live","vaccination-shingles-zostavax":"vaccination-shingles-live","vaccination-pneumococcal-prevenar13":"vaccination-pneumococcal-pcv13","vaccination-pneumococcal-vaxneuvance":"vaccination-pneumococcal-pcv15","vaccination-pneumococcal-prevenar20":"vaccination-pneumococcal-pcv20","vaccination-pneumococcal-capvaxive":"vaccination-pneumococcal-pcv21","vaccination-pneumococcal-pneumovax23":"vaccination-pneumococcal-ppsv23","vaccination-tetanus-adacel":"vaccination-tetanus-tdap","vaccination-tetanus-boostrix":"vaccination-tetanus-tdap","vaccination-tetanus-dt-booster":"vaccination-tetanus-td","vaccination-tetanus-gc-td":"vaccination-tetanus-td","vaccination-tetanus-boryung-dtap":"vaccination-tetanus-dtap","vaccination-tetanus-tetraxim":"vaccination-tetanus-dtap-ipv","vaccination-tetanus-infanrix-ipv":"vaccination-tetanus-dtap-ipv","vaccination-tetanus-pentaxim":"vaccination-tetanus-dtap-ipv-hib","vaccination-tetanus-infanrix-ipv-hib":"vaccination-tetanus-dtap-ipv-hib","vaccination-tetanus-hexaxim":"vaccination-tetanus-hexavalent","vaccination-hepatitis-b-euvax-b":"vaccination-hepatitis-b-recombinant","vaccination-hepatitis-b-hepammune":"vaccination-hepatitis-b-recombinant","vaccination-hepatitis-b-hexaxim":"vaccination-hepatitis-b-hexavalent","vaccination-hepatitis-a-havrix":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-vaqta":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-avaxim":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-boryung-hepa":"vaccination-hepatitis-a-inactivated","vaccination-rsv-arexvy":"vaccination-rsv-adult-vaccine","vaccination-rsv-mresvia":"vaccination-rsv-adult-vaccine","vaccination-rsv-abrysvo":"vaccination-rsv-maternal-vaccine","vaccination-rsv-beyfortus":"vaccination-rsv-nirsevimab","vaccination-rsv-enflonsia":"vaccination-rsv-clesrovimab","vaccination-rsv-synagis":"vaccination-rsv-palivizumab","vaccination-varicella-varicella-bary":"vaccination-varicella-live","vaccination-varicella-skyvaricella":"vaccination-varicella-live","vaccination-varicella-vari-l":"vaccination-varicella-live","diabetes-medicine-metformin-dia-bex":"diabetes-medicine-metformin-metformin","diabetes-medicine-metformin-dia-bex-xr":"diabetes-medicine-metformin-metformin","diabetes-medicine-metformin-glupa":"diabetes-medicine-metformin-metformin","diabetes-medicine-dpp4-januvia":"diabetes-medicine-dpp4-sitagliptin","diabetes-medicine-dpp4-trajenta":"diabetes-medicine-dpp4-linagliptin","diabetes-medicine-dpp4-zemiglo":"diabetes-medicine-dpp4-gemigliptin","diabetes-medicine-dpp4-tenelia":"diabetes-medicine-dpp4-teneligliptin","diabetes-medicine-dpp4-suganon":"diabetes-medicine-dpp4-evogliptin","diabetes-medicine-sglt2-jardiance":"diabetes-medicine-sglt2-empagliflozin","diabetes-medicine-sglt2-forsuga":"diabetes-medicine-sglt2-dapagliflozin","diabetes-medicine-sglt2-enblo":"diabetes-medicine-sglt2-enavogliflozin","diabetes-medicine-glp1-ozempic":"diabetes-medicine-glp1-semaglutide","diabetes-medicine-glp1-trulicity":"diabetes-medicine-glp1-dulaglutide","diabetes-medicine-gip-glp1-mounjaro":"diabetes-medicine-gip-glp1-tirzepatide","diabetes-medicine-sulfonylurea-amaryl":"diabetes-medicine-sulfonylurea-glimepiride","diabetes-medicine-sulfonylurea-glimel":"diabetes-medicine-sulfonylurea-glimepiride","diabetes-medicine-sulfonylurea-diamicron-mr":"diabetes-medicine-sulfonylurea-gliclazide","diabetes-medicine-tzd-actos":"diabetes-medicine-tzd-pioglitazone","diabetes-medicine-agi-basen":"diabetes-medicine-agi-voglibose","diabetes-medicine-insulin-lantus":"diabetes-medicine-insulin-insulin-glargine","diabetes-medicine-insulin-toujeo":"diabetes-medicine-insulin-insulin-glargine","diabetes-medicine-insulin-tresiba":"diabetes-medicine-insulin-insulin-degludec","diabetes-medicine-insulin-humalog":"diabetes-medicine-insulin-insulin-lispro","diabetes-medicine-insulin-apidra":"diabetes-medicine-insulin-insulin-glulisine","diabetes-medicine-combinations-trajenta-duo":"diabetes-medicine-combinations-linagliptin-metformin","diabetes-medicine-combinations-jardiance-duo":"diabetes-medicine-combinations-empagliflozin-metformin","diabetes-medicine-combinations-enblomet":"diabetes-medicine-combinations-enavogliflozin-metformin","diabetes-medicine-combinations-zemidapa":"diabetes-medicine-combinations-gemigliptin-dapagliflozin","dyslipidemia-medicine-statin-lipitor":"dyslipidemia-medicine-statin-atorvastatin","dyslipidemia-medicine-statin-crestor":"dyslipidemia-medicine-statin-rosuvastatin","dyslipidemia-medicine-statin-livaro":"dyslipidemia-medicine-statin-pitavastatin","dyslipidemia-medicine-ezetimibe-ezetrol":"dyslipidemia-medicine-ezetimibe-ezetimibe","dyslipidemia-medicine-combo-rosuzet":"dyslipidemia-medicine-combo-rosuvastatin-ezetimibe","dyslipidemia-medicine-combo-pevarozet":"dyslipidemia-medicine-combo-pitavastatin-ezetimibe","dyslipidemia-medicine-pcsk9-repatha":"dyslipidemia-medicine-pcsk9-evolocumab","dyslipidemia-medicine-pcsk9-praluent":"dyslipidemia-medicine-pcsk9-alirocumab","dyslipidemia-medicine-sirna-leqvio":"dyslipidemia-medicine-sirna-inclisiran","dyslipidemia-medicine-fibrate-lipidil":"dyslipidemia-medicine-fibrate-fenofibrate","dyslipidemia-medicine-omega3-omacor":"dyslipidemia-medicine-omega3-omega3-ethyl-esters","injection-wegovy":"injection-semaglutide","injection-mounjaro":"injection-tirzepatide","injection-saxenda":"injection-liraglutide","injection-epe":"injection-efpeglenatide"};
+const legacyRoutes = {"hypertension-measure":"hypertension-diagnosis","hypertension-urgent":"hypertension-diagnosis","hypertension-followup":"hypertension-medicine","hypertension-food":"hypertension-lifestyle","hypertension-activity":"hypertension-lifestyle","hypertension-medicine-arb":"hypertension-medicine","hypertension-medicine-acei":"hypertension-medicine","hypertension-medicine-ccb":"hypertension-medicine","hypertension-medicine-diuretics":"hypertension-medicine","vaccination-shingles-shingrix":"vaccination-shingles-recombinant","vaccination-shingles-skyzoster":"vaccination-shingles-live","vaccination-shingles-zostavax":"vaccination-shingles-live","vaccination-pneumococcal-prevenar13":"vaccination-pneumococcal-pcv13","vaccination-pneumococcal-vaxneuvance":"vaccination-pneumococcal-pcv15","vaccination-pneumococcal-prevenar20":"vaccination-pneumococcal-pcv20","vaccination-pneumococcal-capvaxive":"vaccination-pneumococcal-pcv21","vaccination-pneumococcal-pneumovax23":"vaccination-pneumococcal-ppsv23","vaccination-tetanus-adacel":"vaccination-tetanus-tdap","vaccination-tetanus-boostrix":"vaccination-tetanus-tdap","vaccination-tetanus-dt-booster":"vaccination-tetanus-td","vaccination-tetanus-gc-td":"vaccination-tetanus-td","vaccination-tetanus-boryung-dtap":"vaccination-tetanus-dtap","vaccination-tetanus-tetraxim":"vaccination-tetanus-dtap-ipv","vaccination-tetanus-infanrix-ipv":"vaccination-tetanus-dtap-ipv","vaccination-tetanus-pentaxim":"vaccination-tetanus-dtap-ipv-hib","vaccination-tetanus-infanrix-ipv-hib":"vaccination-tetanus-dtap-ipv-hib","vaccination-tetanus-hexaxim":"vaccination-tetanus-hexavalent","vaccination-hepatitis-b-euvax-b":"vaccination-hepatitis-b-recombinant","vaccination-hepatitis-b-hepammune":"vaccination-hepatitis-b-recombinant","vaccination-hepatitis-b-hexaxim":"vaccination-hepatitis-b-hexavalent","vaccination-hepatitis-a-havrix":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-vaqta":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-avaxim":"vaccination-hepatitis-a-inactivated","vaccination-hepatitis-a-boryung-hepa":"vaccination-hepatitis-a-inactivated","vaccination-rsv-arexvy":"vaccination-rsv-adult-vaccine","vaccination-rsv-mresvia":"vaccination-rsv-adult-vaccine","vaccination-rsv-abrysvo":"vaccination-rsv-maternal-vaccine","vaccination-rsv-beyfortus":"vaccination-rsv-nirsevimab","vaccination-rsv-enflonsia":"vaccination-rsv-clesrovimab","vaccination-rsv-synagis":"vaccination-rsv-palivizumab","vaccination-varicella-varicella-bary":"vaccination-varicella-live","vaccination-varicella-skyvaricella":"vaccination-varicella-live","vaccination-varicella-vari-l":"vaccination-varicella-live","diabetes-medicine-metformin-dia-bex":"diabetes-medicine-metformin-metformin","diabetes-medicine-metformin-dia-bex-xr":"diabetes-medicine-metformin-metformin","diabetes-medicine-metformin-glupa":"diabetes-medicine-metformin-metformin","diabetes-medicine-dpp4-januvia":"diabetes-medicine-dpp4-sitagliptin","diabetes-medicine-dpp4-trajenta":"diabetes-medicine-dpp4-linagliptin","diabetes-medicine-dpp4-zemiglo":"diabetes-medicine-dpp4-gemigliptin","diabetes-medicine-dpp4-tenelia":"diabetes-medicine-dpp4-teneligliptin","diabetes-medicine-dpp4-suganon":"diabetes-medicine-dpp4-evogliptin","diabetes-medicine-sglt2-jardiance":"diabetes-medicine-sglt2-empagliflozin","diabetes-medicine-sglt2-forsuga":"diabetes-medicine-sglt2-dapagliflozin","diabetes-medicine-sglt2-enblo":"diabetes-medicine-sglt2-enavogliflozin","diabetes-medicine-glp1-ozempic":"diabetes-medicine-glp1-semaglutide","diabetes-medicine-glp1-trulicity":"diabetes-medicine-glp1-dulaglutide","diabetes-medicine-gip-glp1-mounjaro":"diabetes-medicine-gip-glp1-tirzepatide","diabetes-medicine-sulfonylurea-amaryl":"diabetes-medicine-sulfonylurea-glimepiride","diabetes-medicine-sulfonylurea-glimel":"diabetes-medicine-sulfonylurea-glimepiride","diabetes-medicine-sulfonylurea-diamicron-mr":"diabetes-medicine-sulfonylurea-gliclazide","diabetes-medicine-tzd-actos":"diabetes-medicine-tzd-pioglitazone","diabetes-medicine-agi-basen":"diabetes-medicine-agi-voglibose","diabetes-medicine-insulin-lantus":"diabetes-medicine-insulin-insulin-glargine","diabetes-medicine-insulin-toujeo":"diabetes-medicine-insulin-insulin-glargine","diabetes-medicine-insulin-tresiba":"diabetes-medicine-insulin-insulin-degludec","diabetes-medicine-insulin-humalog":"diabetes-medicine-insulin-insulin-lispro","diabetes-medicine-insulin-apidra":"diabetes-medicine-insulin-insulin-glulisine","diabetes-medicine-combinations-trajenta-duo":"diabetes-medicine-combinations-linagliptin-metformin","diabetes-medicine-combinations-jardiance-duo":"diabetes-medicine-combinations-empagliflozin-metformin","diabetes-medicine-combinations-enblomet":"diabetes-medicine-combinations-enavogliflozin-metformin","diabetes-medicine-combinations-zemidapa":"diabetes-medicine-combinations-gemigliptin-dapagliflozin","dyslipidemia-medicine-statin-lipitor":"dyslipidemia-medicine-statin-atorvastatin","dyslipidemia-medicine-statin-crestor":"dyslipidemia-medicine-statin-rosuvastatin","dyslipidemia-medicine-statin-livaro":"dyslipidemia-medicine-statin-pitavastatin","dyslipidemia-medicine-ezetimibe-ezetrol":"dyslipidemia-medicine-ezetimibe-ezetimibe","dyslipidemia-medicine-combo-rosuzet":"dyslipidemia-medicine-combo-rosuvastatin-ezetimibe","dyslipidemia-medicine-combo-pevarozet":"dyslipidemia-medicine-combo-pitavastatin-ezetimibe","dyslipidemia-medicine-pcsk9-repatha":"dyslipidemia-medicine-pcsk9-evolocumab","dyslipidemia-medicine-pcsk9-praluent":"dyslipidemia-medicine-pcsk9-alirocumab","dyslipidemia-medicine-sirna-leqvio":"dyslipidemia-medicine-sirna-inclisiran","dyslipidemia-medicine-fibrate-lipidil":"dyslipidemia-medicine-fibrate-fenofibrate","dyslipidemia-medicine-omega3-omacor":"dyslipidemia-medicine-omega3-omega3-ethyl-esters","injection-wegovy":"injection-semaglutide","injection-mounjaro":"injection-tirzepatide","injection-saxenda":"injection-liraglutide","injection-epe":"injection-efpeglenatide"};
 const medicineMenus = new Map();
 const productMenus = new Map();
 
@@ -1975,14 +2057,6 @@ const lipidMedicines = [
   ]
  }
 ];
-const hypertensionMedicines = [...document.querySelectorAll('#topic-hypertension-medicine [data-drug-class]')].map(section => ({
- id: section.dataset.drugClass,
- name: section.dataset.drugTab,
- title: section.querySelector('h4').textContent,
- desc: [...section.querySelectorAll('li')].map(item => item.textContent.trim()).join('\n\n'),
- url: 'https://www.koreanhypertension.org/reference/guide?idno=10081&mode=read'
-}));
-productGuides.push(['hypertension-medicine', hypertensionMedicines]);
 productGuides.push(['diabetes-medicine', diabetesMedicines], ['dyslipidemia-medicine', lipidMedicines], ['injection', weightInjections]);
 
 const gastroscopyGuides = [
@@ -2319,8 +2393,7 @@ function drugSummary(topic, family, medicine) {
  return details;
 }
 for (const card of document.querySelectorAll('#topic-hypertension-medicine .hypertension-drug-class')) {
- const family = card.dataset.drugClass ?? (card.querySelector('h4').textContent.includes('베타') ? 'beta' : 'mra');
- card.append(drugSummary('hypertension-medicine', family));
+ card.append(drugSummary('hypertension-medicine', card.dataset.drugClass));
 }
 
 for (const [topic, products] of productGuides) {
@@ -2330,7 +2403,7 @@ for (const [topic, products] of productGuides) {
  const isGastroscopy = topic === 'endoscopy-gastroscopy';
  const isLipidResult = topic === 'dyslipidemia-results';
  const isColonoscopy = topic === 'endoscopy-colonoscopy';
- menu.setAttribute('aria-label', isGastroscopy ? '위내시경 하위 메뉴' : isColonoscopy ? '대장내시경 하위 메뉴' : isLipidResult ? '지질검사 항목' : overview.querySelector('summary').textContent + ((topic === 'hypertension-medicine' || products.some(product => product.medicines)) ? ' 계열별 안내' : ' 상품별 안내'));
+ menu.setAttribute('aria-label', isGastroscopy ? '위내시경 하위 메뉴' : isColonoscopy ? '대장내시경 하위 메뉴' : isLipidResult ? '지질검사 항목' : overview.querySelector('summary').textContent + (products.some(product => product.medicines) ? ' 계열별 안내' : ' 상품별 안내'));
  menu.hidden = true;
  const overviewLabel = (isGastroscopy || isColonoscopy) ? '검사 후 주의사항' : isLipidResult ? '한눈에 보기' : topic.startsWith('vaccination-') ? '접종 안내' : '약물 안내';
  const overviewLink = element('a', overviewLabel);
@@ -2659,7 +2732,7 @@ async function downloadMaterial(title, body) {
  printable.querySelector('[data-exercise-visual]')?.remove();
  printable.querySelectorAll('.helicobacter-visual svg').forEach(svg => svg.remove());
  printable.querySelector('[data-meal-plate]')?.remove();
- const measurementSource = body.closest('#topic-hypertension-measure')?.querySelector('.measurement-steps');
+ const measurementSource = body.closest('#topic-hypertension-diagnosis')?.querySelector('.measurement-steps');
  const measurementList = measurementSource ? printable.querySelector('.measurement-steps') : null;
  const measurementMarker = '\u0000';
  const measurementSteps = measurementList ? await Promise.all(Array.from(measurementSource.children, async row => ({

@@ -13,7 +13,7 @@ export const siteInfo = {
   reviewer: '강병모 대표원장 (내과 전문의)',
   // 주제별 최종 검토일 (YYYY-MM-DD). 내용을 고치면 해당 주제 날짜를 바꿔 주세요.
   updated: {
-    hypertension: '2026-12-10',
+    hypertension: '2026-12-28',
     diabetes: '2026-12-10',
     dyslipidemia: '2026-12-10',
     diet: '2026-12-10',
@@ -25,7 +25,7 @@ export const siteInfo = {
   },
   description: '백세내과의원 환자 교육자료. 고혈압, 당뇨, 고지혈증, 식단과 운동, 내시경, 예방접종을 진료 후 집에서 다시 읽을 수 있게 정리했습니다.',
   sections: {
-    hypertension: { title: '고혈압', description: '집에서 혈압 재는 법, 혈압약 복용, 식단과 운동, 병원에 가야 할 때를 쉽게 정리한 고혈압 환자 교육자료입니다.' },
+    hypertension: { title: '고혈압', description: '고혈압 진단 기준과 발생 원인, 혈압약 치료, 약 없이 혈압을 낮추는 생활습관을 쉽게 정리한 고혈압 환자 교육자료입니다.' },
     diabetes: { title: '당뇨', description: '자가혈당 측정, 당뇨약과 인슐린, 식단과 운동, 저혈당 대처를 쉽게 정리한 당뇨 환자 교육자료입니다.' },
     dyslipidemia: { title: '고지혈증', description: '콜레스테롤 검사 결과 읽는 법, LDL 목표, 콜레스테롤약 복용과 생활습관을 정리한 고지혈증 환자 교육자료입니다.' },
     diet: { title: '식단', description: '체중 관리를 위한 한 끼 식사 비율과 식단 구성 방법을 정리한 교육자료입니다.' },

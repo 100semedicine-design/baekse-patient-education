@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import { clinicMaterials } from './worker/clinic-materials.js';
 import { siteInfo } from './site-info.mjs';
-import { collectRoutes, headTags, sitemapXml, robotsTxt } from './seo.mjs';
+import { collectRoutes, collectRedirects, headTags, sitemapXml, robotsTxt } from './seo.mjs';
 import { createHash } from 'node:crypto';
 
 fs.mkdirSync('dist/server',{recursive:true});
@@ -43,6 +43,6 @@ fs.writeFileSync('dist/client/_headers',`/assets/*
   Cache-Control: public, max-age=86400
   X-Content-Type-Options: nosniff
 `);
-const constants={ADMIN_HTML:adminHtml,HTML_HEAD:htmlHead,HTML_REST:htmlRest,ROUTE_HEADS:routeHeads,BUILD_TAG:buildTag,
+const constants={ADMIN_HTML:adminHtml,HTML_HEAD:htmlHead,HTML_REST:htmlRest,ROUTE_HEADS:routeHeads,MOVED_ROUTES:collectRedirects(filledHtml, routes),BUILD_TAG:buildTag,
  ROBOTS_TXT:robotsTxt(siteInfo),SITEMAP_XML:sitemapXml(routes,siteInfo),CANONICAL_ORIGIN:siteInfo.origin,REDIRECT_HOSTS:siteInfo.redirectHosts||[]};
 fs.writeFileSync('dist/server/site-data.js',Object.entries(constants).map(([name,value])=>'export const '+name+'='+JSON.stringify(value)+';').join('\n')+'\n');
