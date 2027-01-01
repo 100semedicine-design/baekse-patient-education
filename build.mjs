@@ -14,7 +14,12 @@ const exerciseGuides = exerciseGuideIds.map(id => {
  return { id, title, content, url };
 });
 const exerciseGuideJson = JSON.stringify(exerciseGuides).replaceAll('<', '\\u003c');
+// 움직이는 운동 그림: 브라우저용 코드는 페이지에 그대로 넣고, 멈춘 그림은 같은 코드로 미리 그려 둡니다.
+const motionJs = fs.readFileSync('exercise-motion.js','utf8');
+const stillSvg = new Function(motionJs.split('// ---------- 움직이기 ----------')[0] + '\nreturn stillSvg;')();
 const publicHtml=fs.readFileSync('public.html','utf8')
+ .replace(/<!-- MOTION:([a-z]+) -->/g, (_, kind) => stillSvg(kind))
+ .replace('/* EXERCISE_MOTION */', () => '{\n' + motionJs + '}')
  .replace('[/* PUBLIC_EXERCISE_GUIDES */]', () => exerciseGuideJson)
  .replace('{/* SITE_INFO */}', () => JSON.stringify({ reviewer: siteInfo.reviewer, updated: siteInfo.updated, phone: siteInfo.phone }).replaceAll('<', '\\u003c'));
 const escapeHtml = value => String(value).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);

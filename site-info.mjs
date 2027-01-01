@@ -13,11 +13,11 @@ export const siteInfo = {
   reviewer: '강병모 대표원장 (내과 전문의)',
   // 주제별 최종 검토일 (YYYY-MM-DD). 내용을 고치면 해당 주제 날짜를 바꿔 주세요.
   updated: {
-    hypertension: '2026-12-28',
+    hypertension: '2027-01-02',
     diabetes: '2026-12-28',
     dyslipidemia: '2026-12-28',
     diet: '2026-12-10',
-    exercise: '2026-12-10',
+    exercise: '2027-01-02',
     injection: '2026-12-10',
     endoscopy: '2026-12-10',
     vaccination: '2026-12-10',

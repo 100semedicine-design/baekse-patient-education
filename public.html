@@ -101,6 +101,28 @@ main{width:100%;padding:0}
 .colon-cancer-example{min-width:0}.colon-cancer-example .colon-clinical-photo{margin-top:.65rem}@media screen and (max-width:32rem){.colon-visual .gastric-depth-diagram:has(.colon-cancer-example){grid-template-columns:1fr}}.colon-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.75rem}.colon-photos figure{margin:.4rem 0}.colon-clinical-photo{max-width:40rem}.colon-visual .borrmann-crop img{max-height:none;object-fit:fill}.colon-single-diagram{max-width:26rem}.colon-single-diagram svg{display:block;width:100%}.colon-single-diagram svg text{font-size:13px;fill:#292520}.colon-visual .gastric-shape-diagram li p{font-size:.9rem}@media print{.colon-single-diagram svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .borrmann-photo-grid{display:grid;grid-template-columns:minmax(0,38rem);gap:1rem}.borrmann-photo-grid figure{margin:.35rem 0}.borrmann-photo-grid figcaption{margin:.3rem 0}.borrmann-photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.borrmann-photo-pair span{display:block;font-size:.85rem;margin-top:.25rem}.borrmann-photo-grid>figure>img{max-width:29.5rem}.borrmann-crop{position:relative;overflow:hidden;border-radius:.45rem}.borrmann-crop img{position:absolute;max-width:none;max-height:none;object-fit:fill;border-radius:0}.borrmann-photo-grid .borrmann-crop img{max-height:none;object-fit:fill}
 .bp-exercise-cards{display:grid;gap:.65rem;padding:0;list-style:none}.bp-exercise-walk{grid-template-columns:repeat(3,minmax(0,1fr))}.bp-exercise-strength{grid-template-columns:repeat(2,minmax(0,1fr))}.bp-exercise-cards li{min-width:0;margin:0;padding:.65rem;border:1px solid var(--line);border-radius:.45rem;break-inside:avoid}.bp-exercise-cards svg{display:block;width:100%;height:auto;margin:.35rem 0}.bp-exercise-walk svg{max-width:9rem}.bp-exercise-strength svg{max-width:18rem}.bp-exercise-cards p{margin:.25rem 0 0}@media screen and (max-width:32rem){.bp-exercise-walk,.bp-exercise-strength{grid-template-columns:1fr}}@media print{.bp-exercise-cards svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* 움직이는 운동 그림. 인쇄할 때와 '움직임 줄이기' 설정에서는 멈춘 그림만 보입니다. */
+.motion-live,.motion-bar{display:none}
+.bp-exercise-cards .motion-still{border-radius:.6rem;background:#f0f3f8}
+@media screen{
+.motion-started .motion-live{display:block}.motion-started .motion-still{display:none!important}
+.motion-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.6rem 0 .8rem}
+.motion-bar button{min-height:2.75rem;padding:.4rem 1rem;border:1px solid var(--line-strong);border-radius:.6rem;background:#fff;color:var(--ink);font:inherit;font-weight:650;cursor:pointer}
+.motion-bar button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.motion-bar button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.motion-bar span{color:var(--muted);font-size:.95rem}
+.motion-live svg{width:100%;height:auto;border-radius:.6rem;background:#f0f3f8}
+.bp-exercise-cards .motion-live svg{max-width:none}.bp-exercise-strength .motion-live,.bp-exercise-strength .motion-still{max-width:24rem}.bp-exercise-walk .motion-live,.bp-exercise-walk .motion-still{max-width:16rem}
+.bp-exercise-cards .motion-cue,.motion-cue{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem .6rem;min-height:2rem;margin:.45rem 0 .35rem;color:var(--accent);line-height:1.4}
+.motion-cue b{font-size:1.05rem}.motion-breath{color:var(--ink);font-size:.95rem}
+.motion-count,.motion-beat{display:inline-flex;gap:.3rem}.motion-count i,.motion-beat i{display:grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:50%;background:var(--tint);color:var(--muted);font-size:.9rem;font-style:normal;font-weight:700}
+.motion-beat i{width:1.1rem;height:.7rem}.motion-count i[data-on],.motion-beat i[data-on]{background:var(--accent);color:#fff}
+.motion-started .chair-motion{display:grid;grid-template-columns:minmax(0,26rem) minmax(0,1fr);gap:1rem 1.4rem;align-items:center;margin:0 0 1rem}
+.chair-motion canvas{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:.7rem;background:#eadfd3 url(/assets/chair-webtoon-sit.webp) center/cover}
+.chair-motion .motion-cue{flex-direction:column;align-items:flex-start;min-height:7.6rem;margin:0 0 .6rem}.chair-motion .motion-cue b{font-size:1.45rem}.chair-motion .motion-count i{width:2.1rem;height:2.1rem;font-size:1.1rem}.chair-motion .motion-breath{font-size:1.1rem}
+.chair-motion-note{margin:0;color:var(--muted)}
+}
+@media screen and (max-width:38rem){.motion-started .chair-motion{grid-template-columns:minmax(0,1fr)}.chair-motion .motion-cue{flex-direction:row;align-items:center;min-height:2.3rem}.chair-motion .motion-cue b{font-size:1.25rem}.chair-motion .motion-count i{width:1.8rem;height:1.8rem;font-size:1rem}}
 .gastric-treatment-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style-position:inside;padding:0}.gastric-treatment-steps li{margin:0;padding:.65rem;border:1px solid var(--line);border-radius:.45rem;break-inside:avoid}.gastric-treatment-steps svg{display:block;width:100%;height:auto}.gastric-treatment-steps p{margin:.25rem 0 0}@media screen and (max-width:34rem){.gastric-treatment-steps{grid-template-columns:1fr}.gastric-treatment-steps svg{max-width:15rem}}@media print{.gastric-treatment-steps svg{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 .gastric-borrmann-diagram ul{grid-template-columns:repeat(2,minmax(0,1fr))}.gastric-borrmann-diagram svg{max-width:15rem}
 @media screen and (max-width:36rem){.gastric-shape-diagram ul{grid-template-columns:repeat(2,minmax(0,1fr))}.gastric-depth-diagram figure{padding:.45rem}.gastric-depth-diagram svg text{font-size:15px}}
@@ -454,6 +476,8 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
     <div class="guide-body">
      <section class="exercise-visual" aria-labelledby="chair-rise-title" data-exercise-visual>
       <h3 id="chair-rise-title">그림으로 보는 의자에서 일어나기</h3>
+      <div data-motion-bar></div>
+      <div data-chair-motion></div>
       <ol class="exercise-frames" role="list">
        <li><img src="/assets/chair-webtoon-sit.webp" alt="두 발을 바닥에 붙이고 의자 앞쪽에 앉은 모습" width="600" height="600" decoding="async" loading="lazy"><div class="exercise-frame-caption"><span class="exercise-frame-no" aria-hidden="true">1</span><strong>앉아서 준비</strong><p>의자 앞쪽에 앉아 두 발을 바닥에 붙여요.</p></div></li>
        <li><img src="/assets/chair-webtoon-stand.webp" alt="두 발을 바닥에 붙인 채 의자 앞에서 일어선 모습" width="600" height="600" decoding="async" loading="lazy"><div class="exercise-frame-caption"><span class="exercise-frame-no" aria-hidden="true">2</span><strong>천천히 일어서기</strong><p>상체를 살짝 앞으로 기울여 일어서요.</p></div></li>
@@ -739,19 +763,21 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
       <h3 id="hypertension-exercise-visual-title">운동 · 걷기와 가벼운 근력운동</h3>
       <p>숨이 조금 차지만 대화할 수 있는 운동을 <strong>주간 합계 150분</strong> 하고, 근력운동을 주 2~3일 곁들이세요. 한 번에 30분이 부담스러우면 10분씩 나눠도 됩니다. 무릎이 불편하면 평지 걷기, 실내 자전거, 수중 걷기부터 시작하세요.</p>
       <h4>걷기 · 천천히 시작하고 천천히 마치세요</h4>
+      <div data-motion-bar></div>
       <ol class="bp-exercise-cards bp-exercise-walk">
-       <li><strong>준비운동 · 5~10분</strong><svg viewBox="0 0 100 88" aria-hidden="true"><rect x="1" y="1" width="98" height="86" rx="10" fill="#f0f3f8"/><path d="M8 80H92" stroke="#bccadf" stroke-width="2"/><g transform="translate(10 0)"><g fill="none" stroke="#2b3a55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="19" r="5.5" fill="#f4c7a2"/><path d="M40 26l-2 25m2-20-7 12-7 2m14-14 9 12 7-2M38 51 31 66 23 75m15-24 10 14 4 10"/></g></g></svg><p>평지에서 편한 속도로 걷고 몸을 풉니다.</p></li>
-       <li><strong>본운동 · 대화할 수 있는 빠르기</strong><svg viewBox="0 0 100 88" aria-hidden="true"><rect x="1" y="1" width="98" height="86" rx="10" fill="#f0f3f8"/><path d="M8 80H92" stroke="#bccadf" stroke-width="2"/><g transform="translate(10 0)"><g fill="none" stroke="#2b3a55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="19" r="5.5" fill="#f4c7a2"/><path d="M40 26l-3 25m2-20-12 12-8 2m20-14 12 12 9-3M37 51 24 68 13 74m24-23 15 12 9 12"/></g></g></svg><p>숨은 조금 차지만 문장으로 말할 수 있는 정도입니다.</p></li>
-       <li><strong>정리운동 · 5~10분</strong><svg viewBox="0 0 100 88" aria-hidden="true"><rect x="1" y="1" width="98" height="86" rx="10" fill="#f0f3f8"/><path d="M8 80H92" stroke="#bccadf" stroke-width="2"/><g transform="translate(10 0)"><g fill="none" stroke="#2b3a55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="40" cy="19" r="5.5" fill="#f4c7a2"/><path d="M40 26l-2 25m2-20-7 12-7 2m14-14 9 12 7-2M38 51 31 66 23 75m15-24 10 14 4 10"/></g></g></svg><p>걸음을 늦추며 호흡을 가라앉힙니다.</p></li>
+       <li><strong>준비운동 · 5~10분</strong><!-- MOTION:warm --><p>평지에서 편한 속도로 걷고 몸을 풉니다.</p></li>
+       <li><strong>본운동 · 대화할 수 있는 빠르기</strong><!-- MOTION:main --><p>숨은 조금 차지만 문장으로 말할 수 있는 정도입니다. 걸음 수로는 1분에 100걸음 정도가 기준입니다.</p></li>
+       <li><strong>정리운동 · 5~10분</strong><!-- MOTION:cool --><p>걸음을 늦추며 호흡을 가라앉힙니다.</p></li>
       </ol>
       <h4>근력운동 · 준비 자세에서 움직였다가 천천히 돌아오세요</h4>
+      <div data-motion-bar></div>
       <ul class="bp-exercise-cards bp-exercise-strength">
-       <li><strong>의자에서 일어나기</strong><svg viewBox="0 0 188 88" aria-hidden="true"><rect x="1" y="1" width="186" height="86" rx="10" fill="#f0f3f8"/><path d="M8 80H180" stroke="#bccadf" stroke-width="2"/><path d="M22 39v22h25m-23 0v19m21-19v19" stroke="#8b6c4d" stroke-width="3" fill="none"/><g fill="none" stroke="#2b3a55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="32" r="5.5" fill="#f4c7a2"/><path d="M50 39l-5 20 16 2 2 16h8m-19-34 13 8"/></g><path d="M85 46h17m-6-5 6 5-6 5" stroke="#3f6fb0" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M115 39v22h25m-23 0v19m21-19v19" stroke="#8b6c4d" stroke-width="3" fill="none"/><g fill="none" stroke="#2b3a55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="140" cy="21" r="5.5" fill="#f4c7a2"/><path d="M140 28v24m0-19 11 13m-11-13-10 14m10 5-8 24h-6m14-24 7 24h7"/></g></svg><p>앉은 자세에서 일어나고 천천히 다시 앉습니다. 필요하면 팔걸이를 잡으세요.</p></li>
-       <li><strong>벽 밀기</strong><svg viewBox="0 0 188 88" aria-hidden="true"><rect x="1" y="1" width="186" height="86" rx="10" fill="#f0f3f8"/><path d="M8 80H180" stroke="#bccadf" stroke-width="2"/><path d="M75 15v65m100-65v65" stroke="#8b6c4d" stroke-width="3"/><g fill="none" stroke="#2b3a55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="43" cy="27" r="5.5" fill="#f4c7a2"/><path d="M43 34 34 55 25 78h9m7-41 13 10 20-9"/></g><path d="M85 46h17m-6-5 6 5-6 5" stroke="#3f6fb0" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="none" stroke="#2b3a55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="137" cy="25" r="5.5" fill="#f4c7a2"/><path d="M137 32l-9 22-10 24h9m11-42 17 2 19-1"/></g></svg><p>손을 벽에 대고 팔꿈치를 굽혔다가 숨을 내쉬며 벽을 밉니다.</p></li>
-       <li><strong>발뒤꿈치 들기</strong><svg viewBox="0 0 188 88" aria-hidden="true"><rect x="1" y="1" width="186" height="86" rx="10" fill="#f0f3f8"/><path d="M8 80H180" stroke="#bccadf" stroke-width="2"/><path d="M74 15v65m100-65v65" stroke="#8b6c4d" stroke-width="3"/><g fill="none" stroke="#2b3a55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="47" cy="23" r="5.5" fill="#f4c7a2"/><path d="M47 30v25m0-20 12 7 15-2M47 55l-2 23h14"/></g><path d="M85 46h17m-6-5 6 5-6 5" stroke="#3f6fb0" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="none" stroke="#2b3a55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="146" cy="19" r="5.5" fill="#f4c7a2"/><path d="M146 26v25m0-20 12 8 15-2M146 51l-1 22 13 5"/></g></svg><p>벽을 짚고 뒤꿈치를 천천히 들었다가 바닥으로 내립니다.</p></li>
-       <li><strong>밴드 당기기</strong><svg viewBox="0 0 188 88" aria-hidden="true"><rect x="1" y="1" width="186" height="86" rx="10" fill="#f0f3f8"/><path d="M8 80H180" stroke="#bccadf" stroke-width="2"/><path d="M78 15v65m100-65v65" stroke="#8b6c4d" stroke-width="3"/><path d="M64 41h14m74 0h26" stroke="#ab563e" stroke-width="2.5"/><g fill="none" stroke="#2b3a55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="24" r="5.5" fill="#f4c7a2"/><path d="M42 31v24m0-19 22 5M42 55l-6 22h8m-2-22 8 22h7"/></g><path d="M85 46h17m-6-5 6 5-6 5" stroke="#3f6fb0" stroke-width="2" fill="none" stroke-linecap="round"/><g fill="none" stroke="#2b3a55" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="142" cy="24" r="5.5" fill="#f4c7a2"/><path d="M142 31v24m0-19-10 11 20-6M142 55l-7 22h8m-1-22 8 22h7"/></g></svg><p>밴드를 안전하게 고정하고 팔꿈치를 몸 옆으로 당긴 뒤 천천히 풉니다.</p></li>
+       <li><strong>의자에서 일어나기</strong><!-- MOTION:chair --><p>앉은 자세에서 일어나고 천천히 다시 앉습니다. 필요하면 팔걸이를 잡으세요.</p></li>
+       <li><strong>벽 밀기</strong><!-- MOTION:wall --><p>손을 벽에 대고 팔꿈치를 굽혔다가 숨을 내쉬며 벽을 밉니다.</p></li>
+       <li><strong>발뒤꿈치 들기</strong><!-- MOTION:heel --><p>벽을 짚고 뒤꿈치를 천천히 들었다가 바닥으로 내립니다.</p></li>
+       <li><strong>밴드 당기기</strong><!-- MOTION:band --><p>밴드를 안전하게 고정하고 팔꿈치를 몸 옆으로 당긴 뒤 천천히 풉니다.</p></li>
       </ul>
-      <p><strong>호흡과 횟수</strong> · 힘을 쓸 때 숨을 내쉬고 돌아올 때 들이마십니다. 각 동작 8~12회씩 1세트부터 시작하고, 하루 이상 쉬어가며 하세요. 숨을 참거나 매우 무거운 무게를 들면 혈압이 크게 오를 수 있습니다.</p>
+      <p><strong>호흡과 횟수</strong> · 힘을 쓸 때 숨을 내쉬고 돌아올 때 들이마십니다. 속도는 힘을 쓸 때 3초, 멈춰서 1초, 돌아올 때 3초로 천천히 합니다. 각 동작 8~12회씩 1세트부터 시작하고, 하루 이상 쉬어가며 하세요. 숨을 참거나 매우 무거운 무게를 들면 혈압이 크게 오를 수 있습니다.</p>
      </section>
      <h4>4주 시작 계획</h4>
      <ol>
@@ -775,7 +801,7 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
       <li>천천히 숨쉬기, 명상, 마음챙김처럼 긴장을 푸는 시간을 가지세요. 혈압을 조금 낮추는 데 도움이 될 수 있습니다.</li>
       <li>코골이와 낮 졸림이 심하면 수면무호흡 검사가 필요한지 상의하세요.</li>
      </ul>
-     <p><a href="https://www.koreanhypertension.org/reference/guide?mode=read&amp;idno=10446" target="_blank" rel="noopener noreferrer">대한고혈압학회 · 2026 고혈압 진료지침</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6855" target="_blank" rel="noopener noreferrer">질병관리청 · 식이영양</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5303" target="_blank" rel="noopener noreferrer">질병관리청 · 고혈압 환자의 운동요법</a></p>
+     <p><a href="https://www.koreanhypertension.org/reference/guide?mode=read&amp;idno=10446" target="_blank" rel="noopener noreferrer">대한고혈압학회 · 2026 고혈압 진료지침</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6855" target="_blank" rel="noopener noreferrer">질병관리청 · 식이영양</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5303" target="_blank" rel="noopener noreferrer">질병관리청 · 고혈압 환자의 운동요법</a> · <a href="https://doi.org/10.1186/s12966-021-01199-4" target="_blank" rel="noopener noreferrer">CADENCE-Adults 연구 · 61~85세의 걸음 빠르기(영문)</a> · <a href="https://geriatrictoolkit.missouri.edu/consumer/Exercise_and_Physical_ActivityYour_Everyday_Guide_from_The_NIA.pdf" target="_blank" rel="noopener noreferrer">미국 국립노화연구소 · 운동 안내서(영문)</a></p>
     </div>
    </details>
    <div data-materials role="status">교육자료를 불러오는 중입니다.</div>
@@ -2756,6 +2782,7 @@ function printMaterial(title, body) {
  const sheet = document.getElementById('print-material');
  const copy = body.cloneNode(true);
  copy.querySelector('.lipid-form')?.remove();
+ copy.querySelectorAll('[data-motion-ui]').forEach(node => node.remove());
  const note = element('p', printNote());
  note.className = 'print-note';
  sheet.replaceChildren(element('p', '백세내과의원'), element('h1', title), copy, note);
@@ -2839,6 +2866,7 @@ async function downloadMaterial(title, body) {
  }
  const printable = body.cloneNode(true);
  printable.querySelector('.lipid-form')?.remove();
+ printable.querySelectorAll('[data-motion-ui]').forEach(node => node.remove());
  printable.querySelector('[data-exercise-visual]')?.remove();
  printable.querySelectorAll('.helicobacter-visual svg').forEach(svg => svg.remove());
  printable.querySelector('[data-meal-plate]')?.remove();
@@ -2994,6 +3022,7 @@ for (const topic of topicLinks) {
  guide.append(materialActions(topic.textContent, body));
 }
 
+/* EXERCISE_MOTION */
 const exerciseGuides = [/* PUBLIC_EXERCISE_GUIDES */];
 const exerciseGuideIds = new Set(exerciseGuides.map(item => item.id));
 if (!research) {
@@ -3063,7 +3092,7 @@ function buildSearchIndex() {
   if (!node) return;
   const parts = [];
   const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, {
-   acceptNode: text => text.parentElement.closest('summary, nav, button, script, style, .material-actions, .review-note') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+   acceptNode: text => text.parentElement.closest('summary, nav, button, script, style, .material-actions, .review-note, [data-motion-ui]') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
   });
   while (walker.nextNode()) parts.push(walker.currentNode.nodeValue);
   const text = parts.join(' ').replace(/\s+/g, ' ').trim();
