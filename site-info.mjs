@@ -14,9 +14,9 @@ export const siteInfo = {
   // 주제별 최종 검토일 (YYYY-MM-DD). 내용을 고치면 해당 주제 날짜를 바꿔 주세요.
   updated: {
     hypertension: '2027-01-02',
-    diabetes: '2026-12-28',
-    dyslipidemia: '2026-12-28',
-    diet: '2026-12-10',
+    diabetes: '2027-01-02',
+    dyslipidemia: '2027-01-02',
+    diet: '2027-01-02',
     exercise: '2027-01-02',
     injection: '2026-12-10',
     endoscopy: '2026-12-10',

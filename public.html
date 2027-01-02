@@ -50,16 +50,22 @@ main{width:100%;padding:0}
  #print-material .content{color:inherit}
 }
 .meal-figure{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr);align-items:center;gap:1.25rem;margin:1rem 0;padding:1rem;background:var(--wash);border-radius:.75rem;break-inside:avoid}
-.meal-plate{width:min(100%,16rem);aspect-ratio:1;margin-inline:auto;border:5px solid #fff;box-shadow:0 0 0 1px var(--line-strong);border-radius:50%;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px;background:#fff;print-color-adjust:exact}
-.meal-plate span{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;font-size:clamp(.85rem,3vw,1rem);line-height:1.25}
-.meal-plate strong{font-size:1.35rem}
-.meal-vegetables{grid-row:span 2;background:#cae7d3;color:#15482d}
-.meal-protein{background:#f6d9ce;color:#682f22}
-.meal-carbs{background:#f6e7b9;color:#564010}
+/* 식단 그림. 이름표는 그림 위에 글자로 올려서 크게 보기와 인쇄에서도 또렷합니다. */
+.food-art{position:relative;overflow:hidden;border-radius:.7rem;background:#edf1f6}
+.food-art img{display:block;width:100%;height:auto}
+.food-art b{position:absolute;transform:translate(-50%,-50%);padding:.12rem .6rem;border-radius:2rem;background:#fff;color:#1c1d21;font-size:.95rem;font-weight:700;line-height:1.45;white-space:nowrap;box-shadow:0 1px 4px rgba(28,38,58,.28);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.food-art .food-veg{background:#d3ecd0;color:#15482d}.food-art .food-pro{background:#fbdccd;color:#682f22}.food-art .food-carb{background:#fbeab4;color:#564010}
+.meal-figure.food-plate{grid-template-columns:minmax(0,22rem) minmax(0,1fr)}
+.food-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:1rem 0 1.2rem}
+.food-card{min-width:0;margin:0;padding:.65rem;border:1px solid var(--line);border-radius:.9rem;background:#fff;break-inside:avoid}
+.food-card figcaption{padding:.6rem .25rem .1rem}.food-card figcaption strong{display:block;font-size:1.08rem;line-height:1.45}.food-card figcaption p{margin:.15rem 0 0;line-height:1.6}
+.food-less figcaption strong{color:#a33a1c}.food-more figcaption strong{color:#1d6a36}
+.food-wide{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.4rem 1.1rem;align-items:center}
+@media screen and (max-width:40rem){.food-cards,.meal-figure.food-plate,.food-wide{grid-template-columns:minmax(0,1fr)}.food-wide{display:block;grid-column:auto}.food-art b{font-size:.88rem;padding-inline:.5rem}}
+@media print{.meal-figure.food-plate{grid-template-columns:66mm 1fr}.food-cards{gap:3mm}.food-card{padding:2mm}.food-art b{font-size:8.5pt;padding:0 1.6mm;box-shadow:none;border:1px solid #c9d0da}}
 .meal-figure ul{padding-left:1.25rem;margin:.4rem 0}
 .meal-figure li+li{margin-top:.55rem}
 @media(max-width:34rem){.meal-figure{grid-template-columns:1fr}}
-@media print{.meal-figure{grid-template-columns:44mm 1fr}.meal-plate{width:42mm}}
 @media screen{
  .meal-drink-example{display:grid;grid-template-columns:minmax(0,1fr) clamp(4.75rem,25%,9rem);align-items:center;gap:.75rem;width:min(100%,26rem);margin-top:.65rem;padding:.5rem .5rem .5rem .75rem;border:1px solid var(--line);border-radius:.7rem;background:var(--wash)}
  .meal-drink-example img{display:block;width:100%;height:auto;border-radius:.4rem}
@@ -422,6 +428,13 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
        </tbody>
       </table>
      </div>
+     <h3>한 끼를 그림으로 비교해 보세요</h3>
+     <div class="food-cards">
+      <figure class="food-card"><div class="food-art" data-food="지중해식 한 끼"><img src="/assets/diet-meal-med.webp" width="1200" height="909" loading="lazy" decoding="async" alt="잡곡밥 한 공기, 구운 고등어 한 토막, 콩이 들어간 큰 채소 샐러드, 작은 종지의 올리브유와 견과류를 차린 지중해식 한 끼"><span aria-hidden="true"><b style="left:21.4%;top:43.6%">고등어</b><b style="left:18.7%;top:92.9%">잡곡밥</b><b style="left:69.1%;top:70.9%">채소·콩 샐러드</b><b style="left:49.3%;top:94.5%">올리브유</b><b style="left:74.3%;top:94.5%">견과류</b></span></div><figcaption><strong>지중해식 한 끼</strong>
+       <p>잡곡밥, 고등어, 채소·콩 샐러드입니다. 올리브유나 견과류는 조금만 곁들입니다.</p></figcaption></figure>
+      <figure class="food-card"><div class="food-art" data-food="저탄수화물·고지방식 한 끼"><img src="/assets/diet-meal-lchf.webp" width="1200" height="909" loading="lazy" decoding="async" alt="평소보다 적게 담은 잡곡밥, 구운 두부와 삶은 달걀, 큰 채소 샐러드, 작은 종지의 들기름과 견과류를 차린 저탄수화물·고지방식 한 끼"><span aria-hidden="true"><b style="left:21.4%;top:43.6%">두부·달걀</b><b style="left:18.7%;top:92.9%">밥은 적게</b><b style="left:69.1%;top:70.9%">채소</b><b style="left:49.3%;top:94.5%">들기름</b><b style="left:74.3%;top:94.5%">견과류</b></span></div><figcaption><strong>저탄수화물·고지방식 한 끼</strong>
+       <p>밥은 평소보다 적게 담고 두부·달걀과 채소를 먹습니다. 점선은 평소 밥의 양입니다.</p></figcaption></figure>
+     </div>
      <p>지중해식은 가공육과 단 음료를 줄이는 방식입니다. 저탄수화물식의 단기 감량 효과가 장기에도 더 크다는 근거는 제한적입니다. 탄수화물을 매우 엄격하게 제한하는 방식은 케토제닉 식단이라고 합니다.</p>
      <p>체중을 줄이는 데는 전체 섭취량과 오래 이어갈 수 있는지가 중요합니다. LCHF를 선택한다면 단 음료와 정제 탄수화물부터 줄이고, 지방은 견과류·들기름·생선 등 불포화지방이 많은 식품을 고르세요.</p>
      <p>인슐린이나 설포닐우레아를 사용하면 탄수화물을 갑자기 줄일 때 저혈당 위험이 있습니다. SGLT2 억제제를 복용하는 분은 케토산증 위험 때문에 케토제닉 식단을 피하고 식단 변경 전에 진료팀과 상의하세요.</p>
@@ -433,16 +446,23 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
     <div class="guide-body">
      <p>오늘 한 끼에 채소, 단백질 반찬, 밥을 함께 담아보세요.</p>
      <h3>한 끼 식사 비율</h3>
-     <ul>
-      <li><strong>채소 1/2</strong> · 시금치, 양배추, 오이, 버섯</li>
-      <li><strong>단백질 반찬 1/4</strong> · 두부, 달걀, 생선, 닭고기</li>
-      <li><strong>밥 등 1/4</strong> · 밥, 감자, 고구마</li>
-     </ul>
+     <figure class="meal-figure food-plate">
+      <div class="food-art" data-food="한 끼 식사 비율"><img src="/assets/diet-plate-ratio.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="접시의 왼쪽 절반에는 시금치, 양배추, 버섯, 오이를, 오른쪽 위 4분의 1에는 생선, 두부, 달걀을, 오른쪽 아래 4분의 1에는 잡곡밥을 담은 그림"><span aria-hidden="true"><b class="food-veg" style="left:13.5%;top:7%">채소 ½</b><b class="food-pro" style="left:84%;top:7%">단백질 ¼</b><b class="food-carb" style="left:86.5%;top:93%">밥 등 ¼</b></span></div>
+      <figcaption>
+       <ul>
+        <li><strong>채소 1/2</strong> · 시금치, 양배추, 오이, 버섯</li>
+        <li><strong>단백질 반찬 1/4</strong> · 두부, 달걀, 생선, 닭고기</li>
+        <li><strong>밥 등 1/4</strong> · 밥, 감자, 고구마</li>
+       </ul>
+      </figcaption>
+     </figure>
      <h3>이렇게 차려보세요</h3>
-     <ul>
-      <li><strong>집에서</strong> · 잡곡밥 + 구운 두부 + 시금치나물과 오이</li>
-      <li><strong>편의점에서</strong> · 즉석밥 + 삶은 달걀 + 채소 샐러드</li>
-     </ul>
+     <div class="food-cards">
+      <figure class="food-card"><div class="food-art" data-food="집에서 차린 한 끼"><img src="/assets/diet-plate-home.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="접시의 왼쪽 절반에는 시금치나물과 오이를, 오른쪽 위 4분의 1에는 구운 두부를, 오른쪽 아래 4분의 1에는 잡곡밥을 담은 그림"><span aria-hidden="true"><b class="food-veg" style="left:13.5%;top:7%">채소 ½</b><b class="food-pro" style="left:84%;top:7%">단백질 ¼</b><b class="food-carb" style="left:86.5%;top:93%">밥 등 ¼</b></span></div><figcaption><strong>집에서</strong>
+       <p>잡곡밥 + 구운 두부 + 시금치나물과 오이</p></figcaption></figure>
+      <figure class="food-card"><div class="food-art" data-food="편의점에서 고른 한 끼"><img src="/assets/diet-plate-store.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="접시의 왼쪽 절반에는 채소 샐러드를, 오른쪽 위 4분의 1에는 반으로 자른 삶은 달걀을, 오른쪽 아래 4분의 1에는 즉석밥을 담은 그림"><span aria-hidden="true"><b class="food-veg" style="left:13.5%;top:7%">채소 ½</b><b class="food-pro" style="left:84%;top:7%">단백질 ¼</b><b class="food-carb" style="left:86.5%;top:93%">밥 등 ¼</b></span></div><figcaption><strong>편의점에서</strong>
+       <p>즉석밥 + 삶은 달걀 + 채소 샐러드</p></figcaption></figure>
+     </div>
      <p>음료는 물이나 무가당 차를 골라보세요.</p>
      <p>오늘 실천할 한 끼를 골라보세요. 아침, 점심, 저녁 중 한 끼부터 시작해 보세요.</p>
      <p>의료진에게 식사량이나 식품 선택을 안내받았다면 그 계획을 따르세요.</p>
@@ -779,6 +799,18 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
      </div>
      <p>연구에서 나온 평균값이라 사람마다 다릅니다. 여러 가지를 함께 하면 효과가 더 커집니다.</p>
      <h3>식사 · 싱겁게, 채소는 넉넉히</h3>
+     <div class="food-cards">
+      <figure class="food-card food-wide"><div class="food-art" data-food="하루 소금은 1티스푼 이하"><img src="/assets/salt-spoon.webp" width="1200" height="651" loading="lazy" decoding="async" alt="소금 5 g을 담은 찻숟가락 하나"><span aria-hidden="true"><b style="left:30.7%;top:84.2%">소금 5 g</b></span></div><figcaption><strong>하루 소금은 5 g(1티스푼) 이하</strong>
+       <p>국, 반찬, 양념에 든 소금을 모두 더한 양입니다. 나트륨으로는 2,000 mg입니다.</p></figcaption></figure>
+      <figure class="food-card"><div class="food-art" data-food="국물은 남기기"><img src="/assets/salt-soup.webp" width="1200" height="651" loading="lazy" decoding="async" alt="왼쪽은 두부와 채소 건더기가 든 찌개, 오른쪽은 건더기를 먹고 국물만 남긴 그릇"><span aria-hidden="true"><b style="left:24.6%;top:91.1%">건더기는 먹고</b><b style="left:75.4%;top:91.1%">국물은 남기고</b></span></div><figcaption><strong>국물은 남기세요</strong>
+       <p>국·찌개·라면은 건더기 위주로 드세요.</p></figcaption></figure>
+      <figure class="food-card"><div class="food-art" data-food="소스는 따로 받아 찍기"><img src="/assets/salt-sauce.webp" width="1200" height="651" loading="lazy" decoding="async" alt="양념 없이 담은 구운 두부 접시와, 두부 한 조각을 작은 간장 종지에 살짝 찍는 젓가락"><span aria-hidden="true"><b style="left:30.7%;top:91.1%">양념 없이</b><b style="left:72.1%;top:88.4%">소스는 따로</b></span></div><figcaption><strong>소스는 따로 받으세요</strong>
+       <p>양념과 소스는 조금씩 찍어 드세요.</p></figcaption></figure>
+      <figure class="food-card food-less"><div class="food-art" data-food="양을 줄일 반찬"><img src="/assets/salt-less.webp" width="1200" height="651" loading="lazy" decoding="async" alt="김치, 젓갈, 햄과 소시지를 담은 접시"><span aria-hidden="true"><b style="left:21.4%;top:90%">김치</b><b style="left:51.2%;top:73.7%">젓갈</b><b style="left:79.7%;top:90%">가공육</b></span></div><figcaption><strong>양을 줄일 반찬</strong>
+       <p>김치, 젓갈, 가공육</p></figcaption></figure>
+      <figure class="food-card food-more"><div class="food-art" data-food="챙겨 먹을 반찬"><img src="/assets/salt-more.webp" width="1200" height="651" loading="lazy" decoding="async" alt="신선한 채소, 구운 두부, 구운 생선을 담은 접시"><span aria-hidden="true"><b style="left:21.4%;top:90.8%">신선한 채소</b><b style="left:51.9%;top:75%">두부</b><b style="left:80.3%;top:88.2%">생선</b></span></div><figcaption><strong>챙겨 먹을 반찬</strong>
+       <p>신선한 채소, 두부, 생선</p></figcaption></figure>
+     </div>
      <ul>
       <li>국·찌개·라면은 건더기 위주로 먹고 국물은 남기세요. 양념과 소스는 따로 받아 조금씩 찍어 드세요.</li>
       <li>김치·젓갈·가공육의 양을 줄이고, 신선한 채소와 두부·생선 같은 반찬을 챙기세요. 포장식품은 영양정보의 나트륨을 비교하세요. 하루 나트륨 2,000 mg이 소금 5 g입니다.</li>
@@ -884,12 +916,8 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
     <div class="guide-body">
      <p>식사와 운동은 약을 쓰는 분도 함께 하는 치료입니다. 약을 대신하는 것은 아니니, 드시던 약이나 인슐린은 스스로 끊지 마세요.</p>
      <h3>식사 · 한 접시로 보는 당뇨 식단</h3>
-     <figure class="meal-figure">
-      <div class="meal-plate" data-meal-plate aria-hidden="true">
-       <span class="meal-vegetables"><strong>½</strong>채소</span>
-       <span class="meal-protein"><strong>¼</strong>단백질</span>
-       <span class="meal-carbs"><strong>¼</strong>밥 등</span>
-      </div>
+     <figure class="meal-figure food-plate">
+      <div class="food-art" data-food="한 접시로 보는 당뇨 식단"><img src="/assets/diet-plate-diabetes.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="접시의 왼쪽 절반에는 시금치, 양배추, 브로콜리, 오이를, 오른쪽 위 4분의 1에는 구운 생선과 두부를, 오른쪽 아래 4분의 1에는 잡곡밥을 담은 그림"><span aria-hidden="true"><b class="food-veg" style="left:13.5%;top:7%">채소 ½</b><b class="food-pro" style="left:84%;top:7%">단백질 ¼</b><b class="food-carb" style="left:86.5%;top:93%">밥 등 ¼</b></span></div>
       <figcaption>
        <ul>
         <li><strong>절반은 전분이 적은 채소</strong> · 시금치, 오이, 양배추, 브로콜리</li>
@@ -899,6 +927,10 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
       </figcaption>
      </figure>
      <p><strong>한 끼 예시</strong> · 시금치나물과 오이 + 구운 두부 + 잡곡밥. <span class="meal-drink-example"><span>음료는 물이나 무가당 차를 고르세요.</span><img src="/assets/diet-water-tea.webp" width="1448" height="1086" loading="lazy" decoding="async" alt=""></span></p>
+     <div class="food-cards">
+      <figure class="food-card food-wide"><div class="food-art" data-food="밥과 감자를 함께 먹을 때"><img src="/assets/diet-plate-share.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="접시의 왼쪽 절반은 시금치나물과 오이, 오른쪽 위 4분의 1은 구운 두부이고, 오른쪽 아래 4분의 1 안에 잡곡밥과 감자를 나눠 담은 그림"><span aria-hidden="true"><b class="food-veg" style="left:13.5%;top:7%">채소 ½</b><b class="food-pro" style="left:84%;top:7%">단백질 ¼</b><b class="food-carb" style="left:82%;top:93%">밥 + 감자 ¼</b></span></div><figcaption><strong>밥과 감자를 함께 먹을 때</strong>
+       <p>감자를 따로 더하지 않고, 밥과 함께 4분의 1 칸에 나눠 담습니다.</p></figcaption></figure>
+     </div>
      <p>밥과 감자를 함께 먹는다면 같은 탄수화물 칸에 나눠 담아보세요. 이 그림은 음식의 비율을 보여줍니다. 한 끼 식사량과 간식은 혈당약, 활동량, 콩팥 상태에 맞춰 의료진과 정하세요.</p>
      <p>참고 자료 · <a href="https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html" target="_blank" rel="noopener noreferrer">미국 CDC 한 접시 식단</a> · <a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=5305" target="_blank" rel="noopener noreferrer">질병관리청 당뇨병 안내</a></p>
      <h3>운동 · 평지 걷기부터</h3>
@@ -1016,6 +1048,16 @@ body:not(.is-library-home) .hero{padding-block:1.1rem .5rem}
     <div class="guide-body">
      <p>식사와 운동, 금연은 약을 드시는 분도 함께 하는 치료입니다. 약을 대신하는 것은 아니니, 드시던 약은 스스로 끊지 마세요.</p>
      <h3>식사 · 기름진 고기 대신 생선과 콩</h3>
+     <div class="food-cards">
+      <figure class="food-card food-less"><div class="food-art" data-food="자주 먹는다면 줄이기"><img src="/assets/lipid-less.webp" width="1200" height="651" loading="lazy" decoding="async" alt="삼겹살, 버터, 햄과 소시지를 담은 접시"><span aria-hidden="true"><b style="left:21.4%;top:90.8%">삼겹살</b><b style="left:51.9%;top:75%">버터</b><b style="left:80.3%;top:88.2%">가공육</b></span></div><figcaption><strong>자주 먹는다면 줄이세요</strong>
+       <p>삼겹살, 버터, 가공육</p></figcaption></figure>
+      <figure class="food-card food-more"><div class="food-art" data-food="이렇게 바꿔 먹기"><img src="/assets/lipid-more.webp" width="1200" height="651" loading="lazy" decoding="async" alt="구운 생선, 콩, 두부, 기름기 적은 살코기를 담은 접시"><span aria-hidden="true"><b style="left:20.7%;top:90%">생선</b><b style="left:60.1%;top:12.1%">콩</b><b style="left:50%;top:91.8%">두부</b><b style="left:79.9%;top:90.8%">살코기</b></span></div><figcaption><strong>이렇게 바꿔 보세요</strong>
+       <p>생선, 콩, 두부, 기름기 적은 고기</p></figcaption></figure>
+      <figure class="food-card food-more"><div class="food-art" data-food="식이섬유가 많은 음식"><img src="/assets/lipid-fiber.webp" width="1200" height="651" loading="lazy" decoding="async" alt="채소 샐러드, 잡곡밥, 콩을 담은 그릇"><span aria-hidden="true"><b style="left:21.4%;top:90.8%">채소</b><b style="left:56.3%;top:84.2%">통곡물</b><b style="left:84.6%;top:79.7%">콩</b></span></div><figcaption><strong>식이섬유를 챙기세요</strong>
+       <p>채소, 통곡물, 콩</p></figcaption></figure>
+      <figure class="food-card food-less"><div class="food-art" data-food="중성지방이 높다면 먼저 줄이기"><img src="/assets/tg-less.webp" width="1200" height="651" loading="lazy" decoding="async" alt="맥주, 콜라처럼 단 음료, 도넛과 쿠키"><span aria-hidden="true"><b style="left:15.4%;top:88.4%">술</b><b style="left:42.1%;top:88.4%">단 음료</b><b style="left:75.7%;top:88.4%">달콤한 간식</b></span></div><figcaption><strong>중성지방이 높다면 이것부터</strong>
+       <p>술, 단 음료, 달콤한 간식을 먼저 줄이세요.</p></figcaption></figure>
+     </div>
      <p>삼겹살·버터·가공육을 자주 먹는다면 생선·콩·두부나 기름기 적은 고기로 바꿔 보세요. 채소, 통곡물, 콩처럼 식이섬유가 많은 음식을 챙기세요.</p>
      <p>중성지방이 높다면 술과 단 음료, 달콤한 간식부터 줄이세요. 중성지방이 매우 높아 별도 식단을 안내받았다면 그 계획을 따르세요.</p>
      <p><a href="https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6714" target="_blank" rel="noopener noreferrer">참고 자료 보기</a> · <a href="/diet">다이어트 식단 자료</a></p>
@@ -2807,7 +2849,7 @@ function loadPdfDependencies() {
  return pdfDependencies;
 }
 
-function printMaterial(title, body) {
+async function printMaterial(title, body) {
  const sheet = document.getElementById('print-material');
  const copy = body.cloneNode(true);
  copy.querySelector('.lipid-form')?.remove();
@@ -2815,6 +2857,13 @@ function printMaterial(title, body) {
  const note = element('p', printNote());
  note.className = 'print-note';
  sheet.replaceChildren(element('p', '백세내과의원'), element('h1', title), copy, note);
+ // 식단 그림은 화면에 가까워질 때 불러오므로, 인쇄하기 전에 먼저 다 불러옵니다.
+ const pictures = Array.from(copy.querySelectorAll('.food-art img'));
+ for (const picture of pictures) picture.setAttribute('loading', 'eager');
+ if (pictures.length) await Promise.race([
+  Promise.all(pictures.map(picture => picture.decode().catch(() => {}))),
+  new Promise(resolve => setTimeout(resolve, 5000))
+ ]);
  document.body.classList.add('printing-material');
  window.print();
 }
@@ -2847,6 +2896,37 @@ async function renderMeasurementFigure(svg) {
  }
 }
 
+// 식단 그림과 이름표를 한 장으로 합쳐 PDF에 넣습니다.
+async function renderFoodFigure(art) {
+ const source = art.querySelector('img');
+ const image = new Image();
+ image.src = source.getAttribute('src');
+ await image.decode();
+ const canvas = document.createElement('canvas');
+ canvas.width = 900;
+ canvas.height = Math.round(900 * image.naturalHeight / image.naturalWidth);
+ const context = canvas.getContext('2d');
+ if (!context) throw Error('Could not render food picture');
+ context.drawImage(image, 0, 0, canvas.width, canvas.height);
+ context.font = '700 34px "Pretendard Variable", sans-serif';
+ context.textAlign = 'center';
+ context.textBaseline = 'middle';
+ for (const label of art.querySelectorAll('b')) {
+  const width = context.measureText(label.textContent).width + 36;
+  const x = Math.min(canvas.width - width / 2 - 6, Math.max(width / 2 + 6, canvas.width * parseFloat(label.style.left) / 100));
+  const y = canvas.height * parseFloat(label.style.top) / 100;
+  context.fillStyle = '#fff';
+  context.beginPath();
+  context.roundRect(x - width / 2, y - 26, width, 52, 26);
+  context.fill();
+  context.strokeStyle = '#c9d0da';
+  context.stroke();
+  context.fillStyle = '#1c1d21';
+  context.fillText(label.textContent, x, y + 2);
+ }
+ return { jpeg: canvas.toDataURL('image/jpeg', .86), ratio: canvas.height / canvas.width, title: art.dataset.food };
+}
+
 async function downloadMaterial(title, body) {
  const [JsPDF, font] = await loadPdfDependencies();
  const pdf = new JsPDF({ format: 'a4', compress: true, putOnlyUsedFonts: true });
@@ -2875,30 +2955,12 @@ async function downloadMaterial(title, body) {
  write('백세내과의원', 10, 7);
  write(title, 19, 10);
  y += 4;
- const plate = body.querySelector('[data-meal-plate]');
- if (plate) {
-  const x = 17;
-  const w = 45;
-  const h = 34;
-  const parts = [
-   [x, y, w, h, '#cae7d3', '1/2 채소'],
-   [x + w, y, w, h / 2, '#f6d9ce', '1/4 단백질'],
-   [x + w, y + h / 2, w, h / 2, '#f6e7b9', '1/4 밥 등']
-  ];
-  pdf.setFontSize(11);
-  for (const [left, top, width, height, color, text] of parts) {
-   pdf.setFillColor(color);
-   pdf.rect(left, top, width, height, 'F');
-   pdf.text(text, left + width / 2, top + height / 2 + 1, { align: 'center' });
-  }
-  y += h + 7;
- }
  const printable = body.cloneNode(true);
  printable.querySelector('.lipid-form')?.remove();
  printable.querySelectorAll('[data-motion-ui]').forEach(node => node.remove());
  printable.querySelector('[data-exercise-visual]')?.remove();
  printable.querySelectorAll('.helicobacter-visual svg').forEach(svg => svg.remove());
- printable.querySelector('[data-meal-plate]')?.remove();
+ printable.querySelectorAll('.food-art').forEach(node => node.remove());
  const measurementSource = body.closest('#topic-hypertension-diagnosis')?.querySelector('.measurement-steps');
  const measurementList = measurementSource ? printable.querySelector('.measurement-steps') : null;
  const measurementMarker = '\u0000';
@@ -2957,6 +3019,24 @@ async function downloadMaterial(title, body) {
   write(after.trim(), 12, 6);
  } else {
   write(bodyText, 12, 6);
+ }
+ const foodPictures = await Promise.all(Array.from(body.querySelectorAll('.food-art'), renderFoodFigure));
+ if (foodPictures.length) {
+  const width = 86;
+  const rowHeight = index => Math.max(...foodPictures.slice(index, index + 2).map(picture => width * picture.ratio)) + 11;
+  y += 6;
+  if (y + 9 + rowHeight(0) > 284) { pdf.addPage(); y = 18; }
+  write('그림으로 보기', 14, 9);
+  for (let index = 0; index < foodPictures.length; index += 2) {
+   if (y + rowHeight(index) > 284) { pdf.addPage(); y = 18; }
+   pdf.setFontSize(11);
+   foodPictures.slice(index, index + 2).forEach((picture, column) => {
+    const x = 17 + column * (width + 4);
+    pdf.text(picture.title, x, y);
+    pdf.addImage(picture.jpeg, 'JPEG', x, y + 2.5, width, width * picture.ratio);
+   });
+   y += rowHeight(index);
+  }
  }
  y += 4;
  write(printNote(), 9, 5);
